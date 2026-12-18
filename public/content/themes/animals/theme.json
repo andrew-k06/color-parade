@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "animals",
+  "kind": "collection",
+  "name": "Animals",
+  "contentVersion": "2026.12.1",
+  "priority": 0,
+  "skin": {
+    "accent": "#FFB347",
+    "accentText": "#4A3728",
+    "paper": "#FFFFFF",
+    "splashColor": "#7A4A2A",
+    "icon": "🦁",
+    "tileBg": "linear-gradient(135deg,#FFD166,#FFF3B0)"
+  },
+  "palette": [
+    "#FFB347",
+    "#D4A373",
+    "#7A4A2A",
+    "#A9746E",
+    "#FFD166",
+    "#2E8B57",
+    "#A7C957",
+    "#48CAE4",
+    "#FF5C8A",
+    "#FFFFFF",
+    "#6B7280",
+    "#1E1030"
+  ],
+  "pages": [
+    {
+      "id": "lion",
+      "file": "pages/lion.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A smiling lion with a big mane",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "elephant",
+      "file": "pages/elephant.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "A happy elephant spraying water",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "giraffe",
+      "file": "pages/giraffe.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A tall giraffe eating leaves",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "panda-bamboo",
+      "file": "pages/panda-bamboo.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A panda munching bamboo",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "owl-night",
+      "file": "pages/owl-night.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A wise owl on a branch under the moon",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "jungle-friends",
+      "file": "pages/jungle-friends.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "A monkey, parrot, and snake in the jungle",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "paw",
+      "file": "stickers/paw.svg",
+      "alt": "paw"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "sun",
+      "file": "stickers/sun.svg",
+      "alt": "sun"
+    },
+    {
+      "id": "flower",
+      "file": "stickers/flower.svg",
+      "alt": "flower"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "heart",
+      "file": "stickers/heart.svg",
+      "alt": "heart"
+    }
+  ]
+}

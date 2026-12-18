@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "halloween",
+  "kind": "holiday",
+  "name": "Halloween",
+  "contentVersion": "2026.12.1",
+  "priority": 50,
+  "schedule": {
+    "type": "fixed",
+    "start": "10-01",
+    "end": "10-31"
+  },
+  "skin": {
+    "accent": "#FF7A1A",
+    "accentText": "#1E1030",
+    "paper": "#FFFFFF",
+    "splashColor": "#2B1640",
+    "icon": "🎃",
+    "tileBg": "linear-gradient(135deg,#FFB347,#FFE5B4)"
+  },
+  "palette": [
+    "#FF7A1A",
+    "#FFB347",
+    "#FFE066",
+    "#7BD389",
+    "#2E8B57",
+    "#8E5CF7",
+    "#5B2A86",
+    "#1E1030",
+    "#FFFFFF",
+    "#B0B0B0",
+    "#7A4A2A",
+    "#FF5C8A"
+  ],
+  "pages": [
+    {
+      "id": "friendly-pumpkin",
+      "file": "pages/friendly-pumpkin.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A smiling pumpkin in the patch",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "happy-ghost",
+      "file": "pages/happy-ghost.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 10,
+      "alt": "A friendly waving ghost",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "witch-cat",
+      "file": "pages/witch-cat.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A cat wearing a witch hat on a pumpkin",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "candy-basket",
+      "file": "pages/candy-basket.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A basket overflowing with candy",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "friendly-haunted-house",
+      "file": "pages/friendly-haunted-house.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 66,
+      "alt": "A silly haunted house with pumpkins and bats",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trick-or-treat",
+      "file": "pages/trick-or-treat.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "Pumpkins, candy, and stars for trick or treat night",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "bat",
+      "file": "stickers/bat.svg",
+      "alt": "bat"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "moon",
+      "file": "stickers/moon.svg",
+      "alt": "moon"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "candy",
+      "file": "stickers/candy.svg",
+      "alt": "candy"
+    },
+    {
+      "id": "paw",
+      "file": "stickers/paw.svg",
+      "alt": "paw"
+    }
+  ]
+}

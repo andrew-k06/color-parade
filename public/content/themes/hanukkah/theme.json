@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "hanukkah",
+  "kind": "holiday",
+  "name": "Hanukkah",
+  "contentVersion": "2026.12.1",
+  "priority": 55,
+  "schedule": {
+    "type": "byYear",
+    "windows": {
+      "2026": {
+        "start": "2026-12-04",
+        "end": "2026-12-12"
+      },
+      "2027": {
+        "start": "2027-12-24",
+        "end": "2028-01-01"
+      }
+    }
+  },
+  "skin": {
+    "accent": "#1D4ED8",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#0B2545",
+    "icon": "🕎",
+    "tileBg": "linear-gradient(135deg,#A2D2FF,#E2EAFC)"
+  },
+  "palette": [
+    "#1D4ED8",
+    "#3A86FF",
+    "#90E0EF",
+    "#FFD166",
+    "#FFFFFF",
+    "#C0C0C0",
+    "#FFE066",
+    "#8E5CF7",
+    "#06D6A0",
+    "#FFB347",
+    "#0B2545",
+    "#B0B0B0"
+  ],
+  "pages": [
+    {
+      "id": "dreidel",
+      "file": "pages/dreidel.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 10,
+      "alt": "A big spinning dreidel with stars",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "menorah",
+      "file": "pages/menorah.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 18,
+      "alt": "A menorah with nine glowing candles",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "star-banner",
+      "file": "pages/star-banner.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A Star of David with a festive banner and gifts",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "latkes-plate",
+      "file": "pages/latkes-plate.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "A plate of latkes with a fork and cup",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "hanukkah-night",
+      "file": "pages/hanukkah-night.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A cozy window with a menorah on a snowy night",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "gelt-dreidels",
+      "file": "pages/gelt-dreidels.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "Dreidels, coins, and stars to color",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "dreidel",
+      "file": "stickers/dreidel.svg",
+      "alt": "dreidel"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "gift",
+      "file": "stickers/gift.svg",
+      "alt": "gift"
+    },
+    {
+      "id": "moon",
+      "file": "stickers/moon.svg",
+      "alt": "moon"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "candy",
+      "file": "stickers/candy.svg",
+      "alt": "candy"
+    }
+  ]
+}

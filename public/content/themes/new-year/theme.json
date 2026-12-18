@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "new-year",
+  "kind": "holiday",
+  "name": "New Year",
+  "contentVersion": "2026.12.1",
+  "priority": 60,
+  "schedule": {
+    "type": "fixed",
+    "start": "12-30",
+    "end": "01-03"
+  },
+  "skin": {
+    "accent": "#8E5CF7",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#1E1030",
+    "icon": "🎉",
+    "tileBg": "linear-gradient(135deg,#C8B6FF,#FFD6FF)"
+  },
+  "palette": [
+    "#8E5CF7",
+    "#FFD166",
+    "#FF5C8A",
+    "#48CAE4",
+    "#FFE066",
+    "#1E1030",
+    "#FFFFFF",
+    "#06D6A0",
+    "#FF7A1A",
+    "#B388EB",
+    "#3A86FF",
+    "#C0C0C0"
+  ],
+  "pages": [
+    {
+      "id": "party-hat",
+      "file": "pages/party-hat.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A big party hat with streamers and stars",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "balloons",
+      "file": "pages/balloons.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "Three happy balloons floating in the sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "fireworks",
+      "file": "pages/fireworks.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "Fireworks bursting over the city at night",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "midnight-clock",
+      "file": "pages/midnight-clock.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "A big clock striking midnight with stars around it",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "confetti-party",
+      "file": "pages/confetti-party.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A party table with cake, banner, and confetti",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "countdown-rocket",
+      "file": "pages/countdown-rocket.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A celebration rocket with streamers, stars, and balloons",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "balloon",
+      "file": "stickers/balloon.svg",
+      "alt": "balloon"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "gift",
+      "file": "stickers/gift.svg",
+      "alt": "gift"
+    },
+    {
+      "id": "moon",
+      "file": "stickers/moon.svg",
+      "alt": "moon"
+    },
+    {
+      "id": "sun",
+      "file": "stickers/sun.svg",
+      "alt": "sun"
+    }
+  ]
+}

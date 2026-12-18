@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "farm",
+  "kind": "collection",
+  "name": "On the Farm",
+  "contentVersion": "2026.12.1",
+  "priority": 0,
+  "skin": {
+    "accent": "#A7C957",
+    "accentText": "#1B4332",
+    "paper": "#FFFFFF",
+    "splashColor": "#7A4A2A",
+    "icon": "🚜",
+    "tileBg": "linear-gradient(135deg,#CCD5AE,#FEFAE0)"
+  },
+  "palette": [
+    "#A7C957",
+    "#2E8B57",
+    "#D7263D",
+    "#FFD166",
+    "#7A4A2A",
+    "#D4A373",
+    "#FF8FAB",
+    "#48CAE4",
+    "#FFFFFF",
+    "#FFB347",
+    "#6B7280",
+    "#1E1030"
+  ],
+  "pages": [
+    {
+      "id": "big-barn",
+      "file": "pages/big-barn.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "A big red barn with doors and hay",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "happy-cow",
+      "file": "pages/happy-cow.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "A happy cow in the meadow",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "pig-in-mud",
+      "file": "pages/pig-in-mud.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "A pig splashing in a mud puddle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "hen-and-chicks",
+      "file": "pages/hen-and-chicks.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A mother hen with her little chicks",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "tractor-field",
+      "file": "pages/tractor-field.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A tractor working in the field rows",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "farm-friends",
+      "file": "pages/farm-friends.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "Farm animals together by the fence",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "apple",
+      "file": "stickers/apple.svg",
+      "alt": "apple"
+    },
+    {
+      "id": "flower",
+      "file": "stickers/flower.svg",
+      "alt": "flower"
+    },
+    {
+      "id": "sun",
+      "file": "stickers/sun.svg",
+      "alt": "sun"
+    },
+    {
+      "id": "paw",
+      "file": "stickers/paw.svg",
+      "alt": "paw"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    }
+  ]
+}

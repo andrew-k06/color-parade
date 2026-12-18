@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "ocean",
+  "kind": "collection",
+  "name": "Under the Sea",
+  "contentVersion": "2026.12.1",
+  "priority": 0,
+  "skin": {
+    "accent": "#0096C7",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#023E8A",
+    "icon": "🐳",
+    "tileBg": "linear-gradient(135deg,#90E0EF,#CAF0F8)"
+  },
+  "palette": [
+    "#0096C7",
+    "#48CAE4",
+    "#90E0EF",
+    "#023E8A",
+    "#06D6A0",
+    "#00F5D4",
+    "#FF5C8A",
+    "#FFD166",
+    "#FF7A1A",
+    "#FFFFFF",
+    "#8E5CF7",
+    "#1B998B"
+  ],
+  "pages": [
+    {
+      "id": "whale",
+      "file": "pages/whale.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A happy whale spouting water",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "smiley-fish",
+      "file": "pages/smiley-fish.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A big smiling fish blowing bubbles",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "octopus",
+      "file": "pages/octopus.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A friendly octopus waving all its arms",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "sea-turtle",
+      "file": "pages/sea-turtle.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A sea turtle swimming over coral",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "coral-reef",
+      "file": "pages/coral-reef.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "A coral reef full of fish and sea plants",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "submarine",
+      "file": "pages/submarine.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A yellow submarine exploring the deep sea",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "fish",
+      "file": "stickers/fish.svg",
+      "alt": "fish"
+    },
+    {
+      "id": "shell",
+      "file": "stickers/shell.svg",
+      "alt": "shell"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "sun",
+      "file": "stickers/sun.svg",
+      "alt": "sun"
+    },
+    {
+      "id": "heart",
+      "file": "stickers/heart.svg",
+      "alt": "heart"
+    }
+  ]
+}

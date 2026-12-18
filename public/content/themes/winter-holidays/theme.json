@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "winter-holidays",
+  "kind": "holiday",
+  "name": "Winter Holidays",
+  "contentVersion": "2026.12.1",
+  "priority": 50,
+  "schedule": {
+    "type": "fixed",
+    "start": "12-01",
+    "end": "12-31"
+  },
+  "skin": {
+    "accent": "#D7263D",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#1B3B5F",
+    "icon": "🎄",
+    "tileBg": "linear-gradient(135deg,#B3E5FC,#E1F5FE)"
+  },
+  "palette": [
+    "#D7263D",
+    "#2E8B57",
+    "#1B998B",
+    "#FFD166",
+    "#FFFFFF",
+    "#90E0EF",
+    "#1D4ED8",
+    "#7A4A2A",
+    "#FFB347",
+    "#B388EB",
+    "#B0B0B0",
+    "#1E1030"
+  ],
+  "pages": [
+    {
+      "id": "snowman",
+      "file": "pages/snowman.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "A smiling snowman with a hat and scarf",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "christmas-tree",
+      "file": "pages/christmas-tree.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 16,
+      "alt": "A decorated tree with a star on top",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "gingerbread-house",
+      "file": "pages/gingerbread-house.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "A gingerbread house with candy decorations",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "sleigh-gifts",
+      "file": "pages/sleigh-gifts.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A sleigh full of presents in the snow",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "winter-village",
+      "file": "pages/winter-village.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "A snowy village with houses, trees, and a moon",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "reindeer-forest",
+      "file": "pages/reindeer-forest.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "A friendly reindeer in a snowy forest",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "snowflake",
+      "file": "stickers/snowflake.svg",
+      "alt": "snowflake"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "gift",
+      "file": "stickers/gift.svg",
+      "alt": "gift"
+    },
+    {
+      "id": "moon",
+      "file": "stickers/moon.svg",
+      "alt": "moon"
+    },
+    {
+      "id": "heart",
+      "file": "stickers/heart.svg",
+      "alt": "heart"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    }
+  ]
+}

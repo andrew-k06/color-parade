@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "dinosaurs",
+  "kind": "collection",
+  "name": "Dinosaurs",
+  "contentVersion": "2026.12.1",
+  "priority": 0,
+  "skin": {
+    "accent": "#2E8B57",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#1B4332",
+    "icon": "🦕",
+    "tileBg": "linear-gradient(135deg,#A7C957,#D8F3DC)"
+  },
+  "palette": [
+    "#2E8B57",
+    "#A7C957",
+    "#7BD389",
+    "#7A4A2A",
+    "#D4A373",
+    "#FF7A1A",
+    "#FFD166",
+    "#48CAE4",
+    "#8E5CF7",
+    "#FFFFFF",
+    "#6B7280",
+    "#EF476F"
+  ],
+  "pages": [
+    {
+      "id": "t-rex",
+      "file": "pages/t-rex.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "A friendly T-rex smiling",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "dino-egg",
+      "file": "pages/dino-egg.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A baby dinosaur hatching from an egg",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "triceratops",
+      "file": "pages/triceratops.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A triceratops with three horns among plants",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "long-neck",
+      "file": "pages/long-neck.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A long-neck dinosaur reaching tall trees",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "volcano-valley",
+      "file": "pages/volcano-valley.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "Dinosaurs near a volcano with palm trees",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "dino-family",
+      "file": "pages/dino-family.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A dinosaur family walking together",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "dino",
+      "file": "stickers/dino.svg",
+      "alt": "dino"
+    },
+    {
+      "id": "paw",
+      "file": "stickers/paw.svg",
+      "alt": "paw"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "sun",
+      "file": "stickers/sun.svg",
+      "alt": "sun"
+    },
+    {
+      "id": "flower",
+      "file": "stickers/flower.svg",
+      "alt": "flower"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    }
+  ]
+}

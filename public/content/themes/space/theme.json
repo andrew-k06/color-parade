@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "space",
+  "kind": "collection",
+  "name": "Space",
+  "contentVersion": "2026.12.1",
+  "priority": 0,
+  "skin": {
+    "accent": "#3A86FF",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#1E1030",
+    "icon": "🚀",
+    "tileBg": "linear-gradient(135deg,#B8C0FF,#E2EAFC)"
+  },
+  "palette": [
+    "#3A86FF",
+    "#1D4ED8",
+    "#8E5CF7",
+    "#FF5C8A",
+    "#FFD166",
+    "#FFE066",
+    "#48CAE4",
+    "#06D6A0",
+    "#FF7A1A",
+    "#FFFFFF",
+    "#B0B0B0",
+    "#1E1030"
+  ],
+  "pages": [
+    {
+      "id": "rocket",
+      "file": "pages/rocket.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 12,
+      "alt": "A rocket blasting off to the stars",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "ringed-planet",
+      "file": "pages/ringed-planet.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 10,
+      "alt": "A smiling planet with big rings",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "astronaut",
+      "file": "pages/astronaut.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "An astronaut waving in space",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "moon-base",
+      "file": "pages/moon-base.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A base on the moon with a flag and crater holes",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "space-parade",
+      "file": "pages/space-parade.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "Rockets, planets, and a comet parade across space",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "friendly-ufo",
+      "file": "pages/friendly-ufo.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A friendly alien waving from a flying saucer",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "rocket",
+      "file": "stickers/rocket.svg",
+      "alt": "rocket"
+    },
+    {
+      "id": "planet",
+      "file": "stickers/planet.svg",
+      "alt": "planet"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "moon",
+      "file": "stickers/moon.svg",
+      "alt": "moon"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "sun",
+      "file": "stickers/sun.svg",
+      "alt": "sun"
+    }
+  ]
+}

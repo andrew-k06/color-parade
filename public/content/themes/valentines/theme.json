@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "valentines",
+  "kind": "holiday",
+  "name": "Valentine's Day",
+  "contentVersion": "2026.12.1",
+  "priority": 50,
+  "schedule": {
+    "type": "fixed",
+    "start": "02-01",
+    "end": "02-14"
+  },
+  "skin": {
+    "accent": "#FF5C8A",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#C9184A",
+    "icon": "💝",
+    "tileBg": "linear-gradient(135deg,#FFC2D1,#FFE5EC)"
+  },
+  "palette": [
+    "#FF5C8A",
+    "#C9184A",
+    "#FF8FAB",
+    "#FFC2D1",
+    "#FFFFFF",
+    "#FFD166",
+    "#B388EB",
+    "#FF0000",
+    "#FF7A1A",
+    "#7BD389",
+    "#8E5CF7",
+    "#FFE066"
+  ],
+  "pages": [
+    {
+      "id": "big-heart",
+      "file": "pages/big-heart.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 10,
+      "alt": "A big heart surrounded by little hearts",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-bug",
+      "file": "pages/love-bug.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 14,
+      "alt": "A happy ladybug with heart spots",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "flower-bouquet",
+      "file": "pages/flower-bouquet.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A bouquet of flowers tied with a bow",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "valentine-card",
+      "file": "pages/valentine-card.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A valentine card popping out of an envelope",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "heart-butterflies",
+      "file": "pages/heart-butterflies.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "Butterflies with heart wings in a garden",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-town",
+      "file": "pages/love-town.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "A street of houses decorated with hearts",
+      "addedOn": "2026-12-18"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "heart",
+      "file": "stickers/heart.svg",
+      "alt": "heart"
+    },
+    {
+      "id": "flower",
+      "file": "stickers/flower.svg",
+      "alt": "flower"
+    },
+    {
+      "id": "smiley",
+      "file": "stickers/smiley.svg",
+      "alt": "smiley"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "balloon",
+      "file": "stickers/balloon.svg",
+      "alt": "balloon"
+    },
+    {
+      "id": "candy",
+      "file": "stickers/candy.svg",
+      "alt": "candy"
+    }
+  ]
+}
