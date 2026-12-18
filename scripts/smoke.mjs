@@ -3,7 +3,8 @@
 // and off-origin requests. Run: node scripts/smoke.mjs (after `vite preview --port 4876`)
 import { chromium } from 'playwright-core'
 
-const BASE = 'http://localhost:4876/color-parade/'
+const BASE = process.env.SMOKE_URL ?? 'http://localhost:4876/color-parade/'
+const ORIGIN = new URL(BASE).origin
 const errors = []
 const offOrigin = []
 
@@ -21,7 +22,7 @@ page.on('console', (m) => {
 })
 page.on('request', (r) => {
   const u = new URL(r.url())
-  if (u.origin !== 'http://localhost:4876') offOrigin.push(r.url())
+  if (u.origin !== ORIGIN) offOrigin.push(r.url())
 })
 
 const step = async (name, fn) => {
