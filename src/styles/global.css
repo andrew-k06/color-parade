@@ -64,6 +64,12 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* screen roots are flex children of #root; without min-height:0 they
+   overflow and get clipped, killing inner scroll areas */
+#root > * {
+  min-height: 0;
+}
+
 #root {
   height: 100dvh;
   width: 100%;
@@ -175,6 +181,9 @@ img {
 .scroll-y {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  /* flex children default to min-height:auto, which clips instead of scrolls */
+  min-height: 0;
+  min-width: 0;
 }
 
 /* Canvas screen must never scroll or zoom the page */
