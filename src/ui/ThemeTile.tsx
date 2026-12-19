@@ -7,52 +7,61 @@ interface Props {
   badge?: string
 }
 
-/** Theme/collection tile showing the icon and name on the theme's tile background. */
+/** Theme/collection tile: theme color field inside an ink-outlined card. */
 export default function ThemeTile({ theme, size = 'small', onTap, badge }: Props) {
   const large = size === 'large'
   return (
     <button
+      className="kid-btn"
       aria-label={`Open ${theme.name}`}
       onClick={onTap}
       style={{
         position: 'relative',
-        width: large ? '100%' : 150,
-        minWidth: large ? undefined : 150,
-        height: large ? 200 : 150,
-        borderRadius: 'var(--radius)',
-        background: theme.skin.tileBg,
-        boxShadow: 'var(--shadow)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 8,
-        color: theme.skin.accentText,
+        width: large ? '100%' : 156,
+        minWidth: large ? undefined : 156,
+        height: large ? 200 : 156,
+        borderRadius: 'var(--radius-lg)',
+        boxShadow: large ? 'var(--shadow-pop-lg)' : 'var(--shadow-pop)',
+        padding: 7,
         flexShrink: 0,
-        transition: 'transform 0.12s ease',
       }}
     >
-      <span aria-hidden="true" style={{ fontSize: large ? 84 : 56, lineHeight: 1 }}>
-        {theme.skin.icon}
-      </span>
       <span
         style={{
-          fontSize: large ? 30 : 18,
-          fontWeight: 800,
-          textShadow: '0 1px 4px rgba(0,0,0,0.25)',
+          width: '100%',
+          height: '100%',
+          borderRadius: 'calc(var(--radius-lg) - 9px)',
+          background: theme.skin.tileBg,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          color: theme.skin.accentText,
         }}
       >
-        {theme.name}
+        <span aria-hidden="true" style={{ fontSize: large ? 72 : 48, lineHeight: 1 }}>
+          {theme.skin.icon}
+        </span>
+        <span
+          className="cp-display"
+          style={{
+            fontSize: large ? 28 : 17,
+            textShadow: '0 1px 4px rgba(38,32,59,0.3)',
+          }}
+        >
+          {theme.name}
+        </span>
       </span>
       {badge && (
         <span
           aria-hidden="true"
           style={{
             position: 'absolute',
-            top: 8,
-            right: 10,
-            fontSize: large ? 32 : 24,
-            filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))',
+            top: -8,
+            right: -6,
+            fontSize: large ? 28 : 22,
+            filter: 'drop-shadow(0 1px 2px rgba(38,32,59,0.3))',
           }}
         >
           {badge}

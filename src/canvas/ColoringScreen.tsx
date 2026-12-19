@@ -25,6 +25,7 @@ import {
   loadImage,
   STICKER_BASE_PX,
   toBlobAsync,
+  toInkLayer,
   writeRect,
 } from './engine'
 import { getArtwork, saveArtwork } from '../storage/artworks'
@@ -68,6 +69,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   const [brushSize, setBrushSize] = useState<BrushSize>('medium')
   const [stayInLines, setStayInLines] = useState(settings.stayInLines)
   const [moreColors, setMoreColors] = useState(false)
+  const [recent, setRecent] = useState<string[]>([])
   const [trayOpen, setTrayOpen] = useState(false)
   const [stickers, setStickers] = useState<StickerInstance[]>([])
   const [selectedSticker, setSelectedSticker] = useState<string | null>(null)
@@ -137,6 +139,8 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
         lctx.drawImage(img, 0, 0, W, H)
         const regions = await getRegionData(`${themeId}/${pageId}@${theme.contentVersion}`, line)
         if (cancelled) return
+        // after labeling, strip the SVG's white fills so paint shows through
+        toInkLayer(line)
         regionsRef.current = regions
         if (artworkId) {
           const rec = await getArtwork(artworkId)
@@ -528,6 +532,13 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
     markDirty()
   }
 
+  // ---------- color picking ----------
+  const pickColor = (hex: string, commit = true) => {
+    setColor(hex)
+    if (tool === 'eraser') setTool('fill')
+    if (commit) setRecent((r) => [hex, ...r.filter((c) => c !== hex)].slice(0, 8))
+  }
+
   // ---------- done / back ----------
   const onDone = async () => {
     everTouchedRef.current = true
@@ -558,13 +569,16 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
 
   const toolbar = (
     <div
+      className="cp-card"
       style={{
         display: 'flex',
         flexDirection: toolbarVertical ? 'column' : 'row',
-        gap: 10,
-        padding: 10,
+        gap: 8,
+        padding: 8,
+        margin: toolbarVertical ? '0 10px' : '0 10px 6px',
         alignItems: 'center',
         justifyContent: 'center',
+        alignSelf: 'center',
         flexWrap: 'wrap',
       }}
     >
@@ -604,7 +618,6 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
         aria-label="Stay in the lines"
         aria-pressed={stayInLines}
         onClick={() => setStayInLines((v) => !v)}
-        style={{ opacity: stayInLines ? 1 : 0.5 }}
       >
         🛟
       </button>
@@ -668,18 +681,18 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
           style={{
             background:
               clearProgress > 0
-                ? `conic-gradient(var(--accent) ${clearProgress * 360}deg, #fff ${clearProgress * 360}deg)`
-                : '#fff',
+                ? `conic-gradient(var(--accent) ${clearProgress * 360}deg, var(--paper) ${clearProgress * 360}deg)`
+                : 'var(--paper)',
           }}
         >
           🗑️
         </button>
         <div style={{ flex: 1 }} />
         <button
-          className="kid-btn"
+          className="kid-btn selected"
           aria-label="Done"
           onClick={() => void onDone()}
-          style={{ background: 'var(--accent)', color: 'var(--accent-text)', paddingInline: 24 }}
+          style={{ paddingInline: 24 }}
         >
           ⭐
         </button>
@@ -701,7 +714,13 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
         >
           <div
             className="canvas-stage"
-            style={{ width: cssW, height: cssH, background: theme.skin.paper, borderRadius: 8, boxShadow: 'var(--shadow)' }}
+            style={{
+              width: cssW,
+              height: cssH,
+              background: theme.skin.paper,
+              borderRadius: 6,
+              boxShadow: '0 0 0 var(--line-w) var(--ink), var(--shadow-pop-lg)',
+            }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUpOrCancel}
@@ -746,8 +765,8 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
                           height: 36,
                           borderRadius: '50%',
                           background: 'var(--accent)',
-                          border: '3px solid #fff',
-                          boxShadow: 'var(--shadow)',
+                          border: '3px solid var(--paper)',
+                          boxShadow: 'var(--shadow-pop)',
                           touchAction: 'none',
                         }}
                         onPointerDown={(e) => onStickerPointerDown(e, s.id, 'resize')}
@@ -808,8 +827,9 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
             width: 90,
             height: 90,
             borderRadius: '50%',
-            background: '#fff',
-            boxShadow: 'var(--shadow)',
+            background: 'var(--paper)',
+            border: 'var(--line-w) solid var(--ink)',
+            boxShadow: 'var(--shadow-pop-lg)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -823,7 +843,10 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
 
       {/* sticker tray */}
       {trayOpen && (
-        <div style={{ display: 'flex', gap: 8, padding: '4px 10px', overflowX: 'auto' }}>
+        <div
+          className="cp-card"
+          style={{ display: 'flex', gap: 8, padding: 8, margin: '0 10px 6px', overflowX: 'auto' }}
+        >
           {theme.stickers.map((st) => (
             <button
               key={st.id}
@@ -838,68 +861,339 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
         </div>
       )}
 
-      {/* palette */}
-      <div style={{ display: 'flex', gap: 8, padding: 10, overflowX: 'auto', alignItems: 'center', position: 'relative' }}>
+      {/* palette strip (fast path) */}
+      <div
+        style={{
+          display: 'flex',
+          gap: 10,
+          padding: '8px 12px 12px',
+          overflowX: 'auto',
+          alignItems: 'center',
+          position: 'relative',
+        }}
+      >
         {theme.palette.map((hex, i) => (
-          <button
-            key={hex + i}
-            className={'kid-btn' + (color === hex ? ' selected' : '')}
-            aria-label={`Color ${hex}`}
-            aria-pressed={color === hex}
-            onClick={() => {
-              setColor(hex)
-              if (tool === 'eraser') setTool('fill')
-            }}
-            style={{
-              background: hex,
-              minWidth: 64,
-              transform: color === hex ? 'scale(1.1)' : undefined,
-              border: hex.toUpperCase() === '#FFFFFF' ? '2px solid #ddd' : 'none',
-            }}
-          />
+          <Swatch key={hex + i} hex={hex} size={56} selected={color === hex} onPick={() => pickColor(hex)} />
         ))}
-        <button className="kid-btn" aria-label="More colors" onClick={() => setMoreColors((v) => !v)}>
-          🌈
+        <button
+          className={'kid-btn' + (moreColors ? ' selected' : '')}
+          aria-label="More colors"
+          aria-expanded={moreColors}
+          onClick={() => setMoreColors((v) => !v)}
+          style={{ minWidth: 56, minHeight: 56 }}
+        >
+          🎨
         </button>
         {moreColors && (
           <div
+            className="cp-card"
             style={{
               position: 'absolute',
               bottom: 86,
               right: 10,
-              background: '#fff',
-              borderRadius: 16,
-              boxShadow: 'var(--shadow)',
-              padding: 12,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(8, 52px)',
-              gap: 8,
+              padding: 14,
+              width: 'min(92vw, 452px)',
               zIndex: 40,
-              maxHeight: '50vh',
+              maxHeight: 'min(68vh, 560px)',
               overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 10,
             }}
           >
-            {EXTRA_COLORS.map((c) => (
-              <button
-                key={c.hex}
-                aria-label={c.name}
-                onClick={() => {
-                  setColor(c.hex)
-                  setMoreColors(false)
-                  if (tool === 'eraser') setTool('fill')
-                }}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span
+                aria-hidden
                 style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 12,
-                  background: c.hex,
-                  border: c.hex.toUpperCase() === '#FFFFFF' ? '2px solid #ddd' : 'none',
-                  outline: color === c.hex ? '4px solid var(--accent)' : 'none',
+                  width: 28,
+                  height: 28,
+                  borderRadius: '50%',
+                  background: color,
+                  border: '2px solid var(--ink)',
+                  flexShrink: 0,
                 }}
               />
-            ))}
+              <span className="cp-label">Colors</span>
+              <div style={{ flex: 1 }} />
+              <button
+                aria-label="Close colors"
+                onClick={() => setMoreColors(false)}
+                style={{ minWidth: 44, minHeight: 44, fontSize: 20, color: 'var(--ink-soft)' }}
+              >
+                ✕
+              </button>
+            </div>
+            {recent.length > 0 && (
+              <>
+                <span className="cp-label">Recent</span>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {recent.map((hex) => (
+                    <Swatch key={hex} hex={hex} size={44} selected={color === hex} onPick={() => pickColor(hex)} />
+                  ))}
+                </div>
+              </>
+            )}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 44px)', gap: 8, justifyContent: 'center' }}>
+              {EXTRA_COLORS.map((c) => (
+                <Swatch
+                  key={c.hex}
+                  hex={c.hex}
+                  size={44}
+                  label={c.name}
+                  selected={color === c.hex}
+                  onPick={() => pickColor(c.hex)}
+                />
+              ))}
+            </div>
+            <span className="cp-label">Custom</span>
+            <ColorStudio color={color} onPick={pickColor} />
           </div>
         )}
+      </div>
+    </div>
+  )
+}
+
+// ---------- color studio ----------
+
+function Swatch({
+  hex,
+  size,
+  selected,
+  onPick,
+  label,
+}: {
+  hex: string
+  size: number
+  selected: boolean
+  onPick: () => void
+  label?: string
+}) {
+  return (
+    <button
+      aria-label={label ?? `Color ${hex}`}
+      aria-pressed={selected}
+      onClick={onPick}
+      style={{
+        width: size,
+        height: size,
+        minWidth: size,
+        borderRadius: 999,
+        background: hex,
+        border: '2px solid var(--ink)',
+        boxShadow: selected ? '0 0 0 3px var(--paper), 0 0 0 5.5px var(--ink)' : 'var(--shadow-pop)',
+        transform: selected ? 'scale(1.06)' : undefined,
+        transition: 'transform 0.1s ease, box-shadow 0.1s ease',
+        flexShrink: 0,
+      }}
+    />
+  )
+}
+
+function clamp01(v: number) {
+  return Math.min(1, Math.max(0, v))
+}
+
+function hsvToHex(h: number, s: number, v: number): string {
+  const c = v * s
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
+  const m = v - c
+  let rgb: [number, number, number]
+  if (h < 60) rgb = [c, x, 0]
+  else if (h < 120) rgb = [x, c, 0]
+  else if (h < 180) rgb = [0, c, x]
+  else if (h < 240) rgb = [0, x, c]
+  else if (h < 300) rgb = [x, 0, c]
+  else rgb = [c, 0, x]
+  const to2 = (n: number) =>
+    Math.round((n + m) * 255)
+      .toString(16)
+      .padStart(2, '0')
+  return ('#' + to2(rgb[0]) + to2(rgb[1]) + to2(rgb[2])).toUpperCase()
+}
+
+function hexToHsv(hex: string): { h: number; s: number; v: number } {
+  const [r8, g8, b8] = hexToRgb(hex)
+  const r = r8 / 255
+  const g = g8 / 255
+  const b = b8 / 255
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const d = max - min
+  let h = 0
+  if (d > 0) {
+    if (max === r) h = 60 * (((g - b) / d) % 6)
+    else if (max === g) h = 60 * ((b - r) / d + 2)
+    else h = 60 * ((r - g) / d + 4)
+  }
+  if (h < 0) h += 360
+  return { h, s: max === 0 ? 0 : d / max, v: max }
+}
+
+const HUE_TRACK =
+  'linear-gradient(90deg, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)'
+
+/** Hue slider + saturation/value square. Live-updates the color; commits to recents on release. */
+function ColorStudio({ color, onPick }: { color: string; onPick: (hex: string, commit?: boolean) => void }) {
+  const init = hexToHsv(color)
+  const [hue, setHue] = useState(init.h)
+  const [sv, setSv] = useState({ s: init.s, v: init.v })
+  const lastEmitted = useRef(color)
+  const squareRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const dragging = useRef<'hue' | 'sv' | null>(null)
+
+  // follow external picks (palette strip, grid, recent)
+  useEffect(() => {
+    if (color !== lastEmitted.current) {
+      const hsv = hexToHsv(color)
+      if (hsv.s > 0.001 && hsv.v > 0.001) setHue(hsv.h)
+      setSv({ s: hsv.s, v: hsv.v })
+      lastEmitted.current = color
+    }
+  }, [color])
+
+  // repaint the SV square when hue changes
+  useEffect(() => {
+    const cv = canvasRef.current
+    if (!cv) return
+    const ctx = cv.getContext('2d')!
+    const { width: w, height: h } = cv
+    ctx.fillStyle = `hsl(${hue}, 100%, 50%)`
+    ctx.fillRect(0, 0, w, h)
+    const gw = ctx.createLinearGradient(0, 0, w, 0)
+    gw.addColorStop(0, '#ffffff')
+    gw.addColorStop(1, 'rgba(255,255,255,0)')
+    ctx.fillStyle = gw
+    ctx.fillRect(0, 0, w, h)
+    const gb = ctx.createLinearGradient(0, 0, 0, h)
+    gb.addColorStop(0, 'rgba(0,0,0,0)')
+    gb.addColorStop(1, '#000000')
+    ctx.fillStyle = gb
+    ctx.fillRect(0, 0, w, h)
+  }, [hue])
+
+  const emit = (h: number, s: number, v: number, commit: boolean) => {
+    const hex = hsvToHex(h, s, v)
+    lastEmitted.current = hex
+    onPick(hex, commit)
+  }
+
+  const hueFromEvent = (clientX: number) => {
+    const r = trackRef.current!.getBoundingClientRect()
+    return clamp01((clientX - r.left) / r.width) * 360
+  }
+  const svFromEvent = (clientX: number, clientY: number) => {
+    const r = squareRef.current!.getBoundingClientRect()
+    return { s: clamp01((clientX - r.left) / r.width), v: 1 - clamp01((clientY - r.top) / r.height) }
+  }
+
+  const onHueDown = (e: React.PointerEvent) => {
+    dragging.current = 'hue'
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    const h = hueFromEvent(e.clientX)
+    setHue(h)
+    emit(h, sv.s, sv.v, false)
+  }
+  const onSvDown = (e: React.PointerEvent) => {
+    dragging.current = 'sv'
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    const p = svFromEvent(e.clientX, e.clientY)
+    setSv(p)
+    emit(hue, p.s, p.v, false)
+  }
+  const onMove = (e: React.PointerEvent) => {
+    if (dragging.current === 'hue') {
+      const h = hueFromEvent(e.clientX)
+      setHue(h)
+      emit(h, sv.s, sv.v, false)
+    } else if (dragging.current === 'sv') {
+      const p = svFromEvent(e.clientX, e.clientY)
+      setSv(p)
+      emit(hue, p.s, p.v, false)
+    }
+  }
+  const onUp = () => {
+    if (!dragging.current) return
+    dragging.current = null
+    emit(hue, sv.s, sv.v, true)
+  }
+
+  const current = hsvToHex(hue, sv.s, sv.v)
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div
+        ref={trackRef}
+        role="slider"
+        aria-label="Hue"
+        aria-valuemin={0}
+        aria-valuemax={360}
+        aria-valuenow={Math.round(hue)}
+        onPointerDown={onHueDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        style={{
+          position: 'relative',
+          height: 28,
+          borderRadius: 999,
+          border: '2px solid var(--ink)',
+          background: HUE_TRACK,
+          touchAction: 'none',
+        }}
+      >
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            left: `calc(${(hue / 360) * 100}% - 14px)`,
+            top: -4,
+            width: 28,
+            height: 32,
+            borderRadius: 999,
+            background: `hsl(${hue}, 100%, 50%)`,
+            border: '2.5px solid var(--paper)',
+            boxShadow: '0 0 0 2px var(--ink), var(--shadow-pop)',
+            pointerEvents: 'none',
+          }}
+        />
+      </div>
+      <div
+        ref={squareRef}
+        role="slider"
+        aria-label="Shade"
+        aria-valuetext={current}
+        onPointerDown={onSvDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        style={{
+          position: 'relative',
+          height: 150,
+          borderRadius: 'var(--radius-sm)',
+          border: '2px solid var(--ink)',
+          overflow: 'hidden',
+          touchAction: 'none',
+        }}
+      >
+        <canvas ref={canvasRef} width={256} height={150} style={{ width: '100%', height: '100%', display: 'block' }} />
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            left: `calc(${sv.s * 100}% - 12px)`,
+            top: `calc(${(1 - sv.v) * 100}% - 12px)`,
+            width: 24,
+            height: 24,
+            borderRadius: '50%',
+            background: current,
+            border: '2.5px solid var(--paper)',
+            boxShadow: '0 0 0 2px var(--ink)',
+            pointerEvents: 'none',
+          }}
+        />
       </div>
     </div>
   )

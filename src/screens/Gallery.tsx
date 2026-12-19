@@ -49,22 +49,21 @@ function ArtCard({
   return (
     <div style={{ position: 'relative', animation: armed ? 'wiggle 0.4s ease-in-out infinite' : undefined }}>
       <button
+        className="kid-btn"
         aria-label={armed ? 'Artwork selected for deleting, tap to cancel' : 'Open artwork to keep coloring'}
         {...press}
         style={{
           width: '100%',
           aspectRatio: rec.orientation === 'landscape' ? '4 / 3' : '3 / 4',
-          borderRadius: 18,
-          background: '#fff',
-          boxShadow: 'var(--shadow)',
-          padding: 6,
+          borderRadius: 'var(--radius-lg)',
+          padding: 8,
           display: 'block',
         }}
       >
         <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }} />
       </button>
       {rec.done && (
-        <span aria-hidden="true" style={{ position: 'absolute', top: 6, right: 8, fontSize: 24 }}>
+        <span aria-hidden="true" style={{ position: 'absolute', top: 8, right: 10, fontSize: 20 }}>
           ⭐
         </span>
       )}
@@ -117,20 +116,22 @@ export default function Gallery() {
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-      <TopBar title="My Art" emoji="🖼️" />
+      <TopBar title="Your art" />
       {arts && arts.length === 0 && (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
-          <div aria-hidden="true" style={{ fontSize: 80 }}>🎨</div>
-          <div style={{ fontSize: 26, fontWeight: 800 }}>No art yet!</div>
+          <div aria-hidden="true" style={{ fontSize: 64 }}>🎨</div>
+          <div className="cp-display" style={{ fontSize: 24 }}>
+            Nothing here yet
+          </div>
           <button
-            className="kid-btn"
-            style={{ padding: '0 26px', fontSize: 22, fontWeight: 800 }}
+            className="cp-chip"
+            style={{ fontSize: 18 }}
             onClick={() => {
               play('pop')
               navigate({ name: 'home' })
             }}
           >
-            Let's color something! 🖍️
+            Start coloring
           </button>
         </div>
       )}
@@ -140,8 +141,8 @@ export default function Gallery() {
           flex: 1,
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-          gap: 16,
-          padding: '4px 16px 24px',
+          gap: 18,
+          padding: '6px 20px 28px',
           alignContent: 'start',
         }}
         onPointerDown={(e) => {

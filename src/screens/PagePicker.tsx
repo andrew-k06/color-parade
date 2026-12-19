@@ -7,7 +7,8 @@ import TopBar from '../ui/TopBar'
 import { useLongPress } from '../ui/useLongPress'
 import type { PageDef } from '../types'
 
-const STARS: Record<1 | 2 | 3, string> = { 1: '⭐', 2: '⭐⭐', 3: '⭐⭐⭐' }
+const STARS: Record<1 | 2 | 3, string> = { 1: '★', 2: '★★', 3: '★★★' }
+const DIFF_NAME: Record<1 | 2 | 3, string> = { 1: 'easy', 2: 'medium', 3: 'detailed' }
 
 function PageCard({
   themeId,
@@ -41,15 +42,14 @@ function PageCard({
   return (
     <div style={{ position: 'relative' }}>
       <button
+        className="kid-btn"
         aria-label={`Color ${page.alt}${inProgressId ? ', in progress' : ''}`}
         {...press}
         style={{
           width: '100%',
           aspectRatio: page.orientation === 'landscape' ? '4 / 3' : '3 / 4',
-          borderRadius: 18,
-          background: '#fff',
-          boxShadow: 'var(--shadow)',
-          padding: 8,
+          borderRadius: 'var(--radius-lg)',
+          padding: 10,
           display: 'block',
         }}
       >
@@ -61,7 +61,7 @@ function PageCard({
         />
       </button>
       {inProgressId && (
-        <span aria-hidden="true" style={{ position: 'absolute', top: 6, left: 8, fontSize: 26 }}>
+        <span aria-hidden="true" style={{ position: 'absolute', top: 8, left: 10, fontSize: 22 }}>
           💧
         </span>
       )}
@@ -72,37 +72,48 @@ function PageCard({
           play('pop')
           onToggleFavorite()
         }}
-        style={{ position: 'absolute', top: 2, right: 2, width: 44, height: 44, fontSize: 24 }}
+        style={{ position: 'absolute', top: 4, right: 4, width: 44, height: 44, fontSize: 22 }}
       >
-        {favorite ? '❤️' : '🤍'}
+        <span aria-hidden="true" style={{ opacity: favorite ? 1 : 0.9 }}>
+          {favorite ? '❤️' : '🤍'}
+        </span>
       </button>
-      <span aria-hidden="true" style={{ position: 'absolute', bottom: 6, right: 10, fontSize: 13 }}>
+      <span
+        className="cp-label"
+        aria-hidden="true"
+        style={{ position: 'absolute', bottom: 10, right: 14, fontSize: 12, color: 'var(--ink-faint)' }}
+      >
         {STARS[page.difficulty]}
       </span>
       {askFresh && (
         <div
           role="dialog"
-          aria-label="Keep coloring or start fresh?"
+          aria-label="Keep going or start fresh?"
           style={{
             position: 'absolute',
             inset: 0,
-            borderRadius: 18,
-            background: 'rgba(255,255,255,0.95)',
+            borderRadius: 'var(--radius-lg)',
+            border: 'var(--line-w) solid var(--ink)',
+            background: 'var(--paper)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 10,
+            gap: 12,
             zIndex: 2,
           }}
         >
-          <button className="kid-btn" style={{ width: '85%', fontSize: 18, fontWeight: 800 }} onClick={() => open(inProgressId)}>
-            💧 Keep coloring
+          <button className="cp-chip" style={{ width: '82%', justifyContent: 'center' }} onClick={() => open(inProgressId)}>
+            Keep going
           </button>
-          <button className="kid-btn" style={{ width: '85%', fontSize: 18, fontWeight: 800 }} onClick={() => open(undefined)}>
-            ✨ Start fresh
+          <button className="cp-chip" style={{ width: '82%', justifyContent: 'center' }} onClick={() => open(undefined)}>
+            Start fresh
           </button>
-          <button aria-label="Cancel" style={{ fontSize: 16, opacity: 0.6, minHeight: 44 }} onClick={() => setAskFresh(false)}>
+          <button
+            aria-label="Cancel"
+            style={{ fontSize: 15, color: 'var(--ink-soft)', minHeight: 44 }}
+            onClick={() => setAskFresh(false)}
+          >
             ✕
           </button>
         </div>
@@ -153,29 +164,21 @@ export default function PagePicker({ themeId }: { themeId: string }) {
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          background: theme.skin.tileBg,
           '--accent': theme.skin.accent,
           '--accent-text': theme.skin.accentText,
         } as React.CSSProperties
       }
     >
       <TopBar title={theme.name} emoji={theme.skin.icon} />
-      <div style={{ display: 'flex', gap: 10, padding: '0 16px 10px' }}>
+      <div style={{ display: 'flex', gap: 10, padding: '0 20px 12px' }}>
         {([1, 2, 3] as const).map((d) => (
           <button
             key={d}
-            aria-label={`Show ${d === 1 ? 'easy' : d === 2 ? 'medium' : 'detailed'} pages`}
+            className={`cp-chip${filter.has(d) ? ' selected' : ''}`}
+            aria-label={`Show ${DIFF_NAME[d]} pages`}
             aria-pressed={filter.has(d)}
             onClick={() => toggle(d)}
-            style={{
-              minHeight: 64,
-              padding: '0 20px',
-              borderRadius: 32,
-              fontSize: 20,
-              background: filter.has(d) ? 'var(--accent)' : 'rgba(255,255,255,0.85)',
-              color: filter.has(d) ? 'var(--accent-text)' : 'var(--ink)',
-              boxShadow: 'var(--shadow)',
-            }}
+            style={{ minHeight: 56, fontSize: 17 }}
           >
             {STARS[d]}
           </button>
@@ -187,8 +190,8 @@ export default function PagePicker({ themeId }: { themeId: string }) {
           flex: 1,
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
-          gap: 16,
-          padding: '4px 16px 24px',
+          gap: 18,
+          padding: '6px 20px 28px',
           alignContent: 'start',
         }}
       >

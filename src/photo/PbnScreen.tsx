@@ -639,7 +639,7 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
     const targets = targetsOf(l)
     const { regions } = l
     const img = new ImageData(regions.width, regions.height)
-    const [r, g, b] = hexToRgb('#FFD166')
+    const [r, g, b] = hexToRgb('#FF7A1A')
     for (let i = 0; i < regions.regionMap.length; i++) {
       const id = regions.regionMap[i]
       if (id && targets[id - 1] === idx && !matchedRef.current[id - 1]) {
@@ -689,7 +689,10 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
 
   if (!loaded) {
     return (
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48 }}>🖼️…</div>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ fontSize: 44 }}>🖼️</div>
+        <div className="cp-label">LOADING</div>
+      </div>
     )
   }
 
@@ -713,15 +716,15 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
         <button className="kid-btn" aria-label="Undo" disabled={!historyRef.current.canUndo} style={{ opacity: historyRef.current.canUndo ? 1 : 0.4 }} onClick={undo}>↩️</button>
         <button className="kid-btn" aria-label="Redo" disabled={!historyRef.current.canRedo} style={{ opacity: historyRef.current.canRedo ? 1 : 0.4 }} onClick={redo}>↪️</button>
         {tracking && (
-          <div aria-label={`${progress.matched} of ${progress.total} shapes done`} style={{ flex: 1, height: 26, borderRadius: 13, background: '#fff', boxShadow: 'var(--shadow)', overflow: 'hidden' }}>
-            <div style={{ width: `${(progress.matched / Math.max(1, progress.total)) * 100}%`, height: '100%', background: 'linear-gradient(90deg,#7BD389,#48CAE4)', transition: 'width 0.3s ease' }} />
+          <div aria-label={`${progress.matched} of ${progress.total} shapes done`} style={{ flex: 1, height: 24, borderRadius: 12, background: 'var(--paper)', border: 'var(--line-w) solid var(--ink)', overflow: 'hidden' }}>
+            <div style={{ width: `${(progress.matched / Math.max(1, progress.total)) * 100}%`, height: '100%', background: 'var(--accent)', transition: 'width 0.3s ease' }} />
           </div>
         )}
         {!tracking && <div style={{ flex: 1 }} />}
         {zoom > 1 && (
           <button className="kid-btn" aria-label="Fit page" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }) }}>🔍</button>
         )}
-        <button className="kid-btn" aria-label="Done" style={{ background: 'var(--accent)', color: '#fff' }} onClick={() => void finishAndExit()}>✓</button>
+        <button className="kid-btn" aria-label="Done" style={{ background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={() => void finishAndExit()}>✓</button>
       </div>
 
       <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
@@ -741,8 +744,8 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
           {tool !== 'fill' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center' }}>
               {(['small', 'medium', 'large'] as BrushSize[]).map((s) => (
-                <button key={s} aria-label={`${s} brush`} onClick={() => setBrushSize(s)} style={{ width: 44, height: 44, borderRadius: 22, background: brushSize === s ? 'var(--accent)' : '#fff', boxShadow: 'var(--shadow)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <div style={{ width: s === 'small' ? 8 : s === 'medium' ? 16 : 26, height: s === 'small' ? 8 : s === 'medium' ? 16 : 26, borderRadius: '50%', background: brushSize === s ? '#fff' : 'var(--ink)' }} />
+                <button key={s} aria-label={`${s} brush`} onClick={() => setBrushSize(s)} style={{ width: 44, height: 44, borderRadius: 22, background: brushSize === s ? 'var(--accent)' : 'var(--paper)', border: 'var(--line-w) solid var(--ink)', boxShadow: 'var(--shadow-pop)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: s === 'small' ? 8 : s === 'medium' ? 16 : 26, height: s === 'small' ? 8 : s === 'medium' ? 16 : 26, borderRadius: '50%', background: brushSize === s ? 'var(--accent-text)' : 'var(--ink)' }} />
                 </button>
               ))}
             </div>
@@ -758,9 +761,11 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
               width: dispSize.w,
               height: dispSize.h,
               transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-              background: '#ffffff',
-              borderRadius: 8,
-              boxShadow: 'var(--shadow)',
+              background: 'var(--paper)',
+              borderRadius: 'var(--radius-sm)',
+              // outline (not border) keeps getBoundingClientRect → canvas coordinate mapping exact
+              outline: 'var(--line-w) solid var(--ink)',
+              boxShadow: 'var(--shadow-pop-lg)',
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -795,13 +800,15 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
                   height: 64,
                   borderRadius: 32,
                   background: hex,
-                  boxShadow: 'var(--shadow)',
-                  border: paletteIdx === i ? '5px solid var(--ink)' : '3px solid #fff',
-                  fontSize: 24,
-                  fontWeight: 800,
+                  border: 'var(--line-w) solid var(--ink)',
+                  boxShadow: paletteIdx === i ? '0 0 0 3px var(--ink), var(--shadow-pop)' : 'var(--shadow-pop)',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 23,
+                  fontWeight: 750,
                   color: '#fff',
-                  textShadow: '0 1px 3px rgba(0,0,0,0.55)',
-                  transform: paletteIdx === i ? 'scale(1.1)' : 'none',
+                  textShadow: '0 1px 3px rgba(38,32,59,0.6)',
+                  transform: paletteIdx === i ? 'translateY(-3px)' : 'none',
+                  transition: 'transform 0.1s ease, box-shadow 0.1s ease',
                   animation: pulseSwatch === i ? 'wiggle 0.5s ease 2' : undefined,
                 }}
               >
@@ -816,7 +823,7 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
                 key={c.hex}
                 aria-label={c.name}
                 onClick={() => { setFreeColor(c.hex); play('pop') }}
-                style={{ minWidth: 56, height: 56, borderRadius: 28, background: c.hex, boxShadow: 'var(--shadow)', border: freeColor === c.hex ? '5px solid var(--ink)' : '3px solid #fff', transform: freeColor === c.hex ? 'scale(1.12)' : 'none' }}
+                style={{ minWidth: 56, height: 56, borderRadius: 28, background: c.hex, border: 'var(--line-w) solid var(--ink)', boxShadow: freeColor === c.hex ? '0 0 0 3px var(--ink), var(--shadow-pop)' : 'var(--shadow-pop)', transform: freeColor === c.hex ? 'translateY(-3px)' : 'none', transition: 'transform 0.1s ease, box-shadow 0.1s ease' }}
               />
             ))}
             <button className="kid-btn" aria-label="More colors" onClick={() => setShowMore((m) => !m)} style={{ minWidth: 64 }}>

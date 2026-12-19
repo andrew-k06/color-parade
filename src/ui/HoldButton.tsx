@@ -50,8 +50,9 @@ export default function HoldButton({ label, onComplete, duration = 1500, size = 
         width: size,
         height: size,
         borderRadius: '50%',
-        background: '#fff',
-        boxShadow: 'var(--shadow)',
+        background: 'var(--paper)',
+        border: 'var(--line-w) solid var(--ink)',
+        boxShadow: 'var(--shadow-pop)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -75,7 +76,7 @@ export default function HoldButton({ label, onComplete, duration = 1500, size = 
         style={{ position: 'absolute', inset: 0, transform: 'rotate(-90deg)', pointerEvents: 'none' }}
         aria-hidden="true"
       >
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#eee" strokeWidth={5} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(38,32,59,0.12)" strokeWidth={5} />
         <circle
           cx={size / 2}
           cy={size / 2}

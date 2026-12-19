@@ -1,4 +1,18 @@
-/* Color Parade global styles — iPad-first, kid-sized targets */
+/* ============================================================
+   Color Parade design system — "the UI is a coloring book"
+   Art-studio treatment for kids & tweens: white cards drawn with
+   ink outlines, hard offset shadows like printed stickers, theme
+   accents "color in" the outlined shapes at runtime.
+   Single light theme by design: the whole world is drawing paper.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-var.woff2') format('woff2');
+}
 
 * {
   margin: 0;
@@ -7,13 +21,31 @@
 }
 
 :root {
-  --accent: #ff7a1a;
-  --accent-text: #ffffff;
+  /* color */
+  --ink: #26203b; /* deep plum ink — every outline, every heading */
+  --ink-soft: #655d85;
+  --ink-faint: #a49cc0;
   --paper: #ffffff;
-  --bg: #fdf6ec;
-  --ink: #3a2e4a;
-  --radius: 22px;
-  --shadow: 0 4px 14px rgba(60, 40, 90, 0.14);
+  --ground: #f1eff6; /* cool lavender-gray construction paper */
+  --accent: #ff7a1a; /* parade orange; theme skins override at runtime */
+  --accent-text: #ffffff;
+
+  /* structure */
+  --line-w: 2.5px;
+  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-pop: 0 3px 0 rgba(38, 32, 59, 0.18);
+  --shadow-pop-lg: 0 5px 0 rgba(38, 32, 59, 0.18);
+  --shadow-soft: 0 6px 24px rgba(38, 32, 59, 0.1);
+
+  /* type */
+  --font-display: 'Bricolage Grotesque', ui-rounded, -apple-system, sans-serif;
+  --font-body: ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* legacy aliases (older components) */
+  --bg: var(--ground);
+  --shadow: var(--shadow-pop);
 }
 
 html,
@@ -23,8 +55,8 @@ body {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: var(--bg);
+  font-family: var(--font-body);
+  background: var(--ground);
   color: var(--ink);
   user-select: none;
   -webkit-user-select: none;
@@ -53,29 +85,91 @@ button {
   touch-action: manipulation;
 }
 
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 img {
   -webkit-user-drag: none;
 }
 
-/* Kid-sized button */
+/* ---------- type roles ---------- */
+
+.cp-display {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.cp-label {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- the outlined-card language ---------- */
+
+.cp-card {
+  background: var(--paper);
+  border: var(--line-w) solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop-lg);
+}
+
+.cp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 16px;
+  background: var(--paper);
+  border: var(--line-w) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 15px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.cp-chip:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 rgba(38, 32, 59, 0.18);
+}
+.cp-chip.selected {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--ink);
+}
+
+/* kid-sized button, restyled: outlined sticker that presses down */
 .kid-btn {
   min-width: 64px;
   min-height: 64px;
   border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow);
+  background: var(--paper);
+  border: var(--line-w) solid var(--ink);
+  box-shadow: var(--shadow-pop);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
-  transition: transform 0.12s ease;
+  font-size: 28px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
 }
 .kid-btn:active {
-  transform: scale(0.92);
+  transform: translateY(3px);
+  box-shadow: 0 0 0 rgba(38, 32, 59, 0.18);
 }
 .kid-btn.selected {
-  outline: 5px solid var(--accent);
-  outline-offset: -2px;
+  outline: none;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 3px 0 rgba(38, 32, 59, 0.35);
 }
 
 .scroll-y {

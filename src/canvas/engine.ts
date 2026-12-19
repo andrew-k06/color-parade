@@ -23,6 +23,29 @@ export async function rasterizeSvg(url: string, width: number, height: number): 
   return canvas
 }
 
+/**
+ * Convert a rasterized page to an ink-only layer: dark line pixels stay (recolored
+ * to `ink`, alpha scaled by darkness so anti-aliasing survives), everything else —
+ * including the SVG's opaque white construction fills — becomes transparent.
+ * Without this, white fills sit above the paint layer and hide the kid's coloring.
+ */
+export function toInkLayer(canvas: HTMLCanvasElement, ink: [number, number, number] = [44, 37, 69]): void {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
+  const im = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const d = im.data
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3]
+    if (a === 0) continue
+    const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]
+    d[i] = ink[0]
+    d[i + 1] = ink[1]
+    d[i + 2] = ink[2]
+    // darkness drives alpha; 1.6 boost keeps anti-aliased edges crisp
+    d[i + 3] = Math.min(255, Math.round((a / 255) * (1 - lum / 255) * 1.6 * 255))
+  }
+  ctx.putImageData(im, 0, 0)
+}
+
 /** Get region data for a page, from the IndexedDB cache or by computing it in the worker. */
 export async function getRegionData(cacheKey: string, lineArt: HTMLCanvasElement): Promise<RegionData> {
   const db = await getDB()

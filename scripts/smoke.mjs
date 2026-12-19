@@ -71,10 +71,39 @@ await step('tap to fill paints pixels', async () => {
   if (!painted) throw new Error('no painted pixels detected on any canvas layer')
 })
 
+await step('fill is actually VISIBLE through the line-art layer', async () => {
+  // Composite all canvas layers in DOM order and sample around the tap point.
+  // Catches the white-fill occlusion bug where paint lands but is hidden.
+  const visible = await page.evaluate(() => {
+    const canvases = [...document.querySelectorAll('.canvas-stage canvas')]
+    if (canvases.length < 2) return 'too few canvas layers'
+    const W = canvases[0].width
+    const H = canvases[0].height
+    const tmp = document.createElement('canvas')
+    tmp.width = W
+    tmp.height = H
+    const ctx2 = tmp.getContext('2d')
+    ctx2.fillStyle = '#fff'
+    ctx2.fillRect(0, 0, W, H)
+    for (const c of canvases) ctx2.drawImage(c, 0, 0)
+    // sample a grid around the center; require some non-white, non-ink color
+    for (let dy = -80; dy <= 80; dy += 16) {
+      for (let dx = -80; dx <= 80; dx += 16) {
+        const d = ctx2.getImageData(W / 2 + dx, H / 2 + dy, 1, 1).data
+        const isWhite = d[0] > 242 && d[1] > 242 && d[2] > 242
+        const isInk = d[0] < 90 && d[1] < 90 && d[2] < 110
+        if (!isWhite && !isInk) return true
+      }
+    }
+    return 'center area is only white/ink — fill not visible'
+  })
+  if (visible !== true) throw new Error(String(visible))
+})
+
 await step('gallery shows saved art', async () => {
   await page.waitForTimeout(2000) // autosave debounce
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  const btn = page.getByRole('button', { name: /my art/i })
+  const btn = page.getByRole('button', { name: /my art|your art/i })
   await btn.first().click()
   await page.waitForTimeout(1000)
   const imgs = await page.locator('img[src^="blob:"]').count()

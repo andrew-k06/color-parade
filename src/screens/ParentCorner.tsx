@@ -35,6 +35,8 @@ function makeChallenge() {
   return { target, options: shuffle([...options]) }
 }
 
+const HAIRLINE = '1.5px solid rgba(38, 32, 59, 0.14)'
+
 // ---------- gate ----------
 
 function ParentGate({ onPass }: { onPass: () => void }) {
@@ -67,31 +69,24 @@ function ParentGate({ onPass }: { onPass: () => void }) {
   }
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 24, padding: 20 }}>
-      <div aria-hidden="true" style={{ fontSize: 56 }}>🔒</div>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26, padding: 20 }}>
       {locked ? (
-        <div style={{ fontSize: 22, fontWeight: 700, textAlign: 'center' }}>
-          Try again in {Math.ceil((lockedUntil - now) / 1000)} seconds
+        <div className="cp-display" style={{ fontSize: 22, textAlign: 'center' }}>
+          Locked — try again in {Math.ceil((lockedUntil - now) / 1000)}s
         </div>
       ) : (
         <>
-          <div style={{ fontSize: 24, fontWeight: 800, textAlign: 'center' }}>
-            For grown-ups: tap the number <em>{numberToWords(challenge.target)}</em>
+          <div className="cp-label">For grown-ups</div>
+          <div className="cp-display" style={{ fontSize: 26, textAlign: 'center' }}>
+            Tap the number <em>{numberToWords(challenge.target)}</em>
           </div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
             {challenge.options.map((n) => (
               <button
                 key={n}
+                className="kid-btn cp-display"
                 onClick={() => pick(n)}
-                style={{
-                  width: 80,
-                  height: 64,
-                  borderRadius: 16,
-                  fontSize: 28,
-                  fontWeight: 800,
-                  background: '#fff',
-                  boxShadow: 'var(--shadow)',
-                }}
+                style={{ width: 84, height: 64, borderRadius: 'var(--radius)', fontSize: 26 }}
               >
                 {n}
               </button>
@@ -105,34 +100,55 @@ function ParentGate({ onPass }: { onPass: () => void }) {
 
 // ---------- settings rows ----------
 
-function ToggleRow({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+function ToggleRow({
+  label,
+  value,
+  onChange,
+  last,
+}: {
+  label: string
+  value: boolean
+  onChange: (v: boolean) => void
+  last?: boolean
+}) {
   return (
-    <label style={{ display: 'flex', alignItems: 'center', minHeight: 48, gap: 12, padding: '4px 0' }}>
-      <span style={{ flex: 1, fontSize: 17 }}>{label}</span>
+    <label
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        minHeight: 52,
+        gap: 12,
+        padding: '6px 0',
+        borderBottom: last ? 'none' : HAIRLINE,
+      }}
+    >
+      <span style={{ flex: 1, fontSize: 16 }}>{label}</span>
       <button
         role="switch"
         aria-checked={value}
         aria-label={label}
         onClick={() => onChange(!value)}
         style={{
-          width: 64,
-          height: 36,
-          borderRadius: 18,
-          background: value ? 'var(--accent)' : '#ccc',
+          width: 60,
+          height: 34,
+          borderRadius: 17,
+          border: 'var(--line-w) solid var(--ink)',
+          background: value ? 'var(--accent)' : 'var(--paper)',
           position: 'relative',
           transition: 'background 0.15s',
+          flexShrink: 0,
         }}
       >
         <span
           style={{
             position: 'absolute',
-            top: 3,
-            left: value ? 32 : 3,
-            width: 30,
-            height: 30,
+            top: 2,
+            left: value ? 28 : 2,
+            width: 25,
+            height: 25,
             borderRadius: '50%',
-            background: '#fff',
-            transition: 'left 0.15s',
+            background: value ? 'var(--paper)' : 'var(--ink-faint)',
+            transition: 'left 0.15s, background 0.15s',
           }}
         />
       </button>
@@ -142,8 +158,10 @@ function ToggleRow({ label, value, onChange }: { label: string; value: boolean; 
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section style={{ background: '#fff', borderRadius: 18, boxShadow: 'var(--shadow)', padding: '14px 18px', marginBottom: 16 }}>
-      <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 8 }}>{title}</h2>
+    <section className="cp-card" style={{ padding: '16px 20px', marginBottom: 18 }}>
+      <h2 className="cp-label" style={{ marginBottom: 10 }}>
+        {title}
+      </h2>
       {children}
     </section>
   )
@@ -181,7 +199,7 @@ export default function ParentCorner() {
   if (!passed) {
     return (
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <TopBar title="Parent corner" emoji="⚙️" />
+        <TopBar title="Parent corner" />
         <ParentGate onPass={() => setPassed(true)} />
       </div>
     )
@@ -191,30 +209,28 @@ export default function ParentCorner() {
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-      <TopBar title="Parent corner" emoji="⚙️" />
-      <div className="scroll-y" style={{ flex: 1, padding: '4px 18px 30px', maxWidth: 640, width: '100%', margin: '0 auto' }}>
+      <TopBar title="Parent corner" />
+      <div className="scroll-y" style={{ flex: 1, padding: '6px 20px 32px', maxWidth: 680, width: '100%', margin: '0 auto' }}>
         <Section title="Settings">
-          {toggles.map(({ key, label }) => (
-            <ToggleRow key={key} label={label} value={settings[key] as boolean} onChange={(v) => updateSetting(key, v as never)} />
+          {toggles.map(({ key, label }, i) => (
+            <ToggleRow
+              key={key}
+              label={label}
+              value={settings[key] as boolean}
+              onChange={(v) => updateSetting(key, v as never)}
+              last={i === toggles.length - 1}
+            />
           ))}
-          <div style={{ marginTop: 10 }}>
-            <div style={{ fontSize: 17, marginBottom: 6 }}>Paint-by-numbers matching</div>
+          <div style={{ marginTop: 14, paddingTop: 14, borderTop: HAIRLINE }}>
+            <div style={{ fontSize: 16, marginBottom: 8 }}>Paint-by-numbers matching</div>
             <div style={{ display: 'flex', gap: 8 }}>
               {(['gentle', 'strict', 'free'] as PbnMatchMode[]).map((m) => (
                 <button
                   key={m}
+                  className={`cp-chip${settings.pbnMatchMode === m ? ' selected' : ''}`}
                   aria-pressed={settings.pbnMatchMode === m}
                   onClick={() => updateSetting('pbnMatchMode', m)}
-                  style={{
-                    flex: 1,
-                    minHeight: 44,
-                    borderRadius: 12,
-                    fontSize: 16,
-                    fontWeight: 700,
-                    textTransform: 'capitalize',
-                    background: settings.pbnMatchMode === m ? 'var(--accent)' : '#eee',
-                    color: settings.pbnMatchMode === m ? 'var(--accent-text)' : 'var(--ink)',
-                  }}
+                  style={{ flex: 1, justifyContent: 'center', textTransform: 'capitalize' }}
                 >
                   {m}
                 </button>
@@ -225,14 +241,14 @@ export default function ParentCorner() {
 
         <Section title="Install on this iPad">
           {standalone ? (
-            <div style={{ fontSize: 17 }}>✅ Installed! You're using the Home Screen app.</div>
+            <div style={{ fontSize: 16 }}>Installed — you're using the Home Screen app.</div>
           ) : (
-            <ol style={{ fontSize: 17, lineHeight: 1.9, paddingLeft: 22 }}>
+            <ol style={{ fontSize: 16, lineHeight: 1.9, paddingLeft: 22 }}>
               <li>
                 Tap the <strong>Share</strong> button <span aria-hidden="true">⬆️</span> in Safari's toolbar
               </li>
               <li>
-                Scroll and tap <strong>Add to Home Screen</strong> <span aria-hidden="true">➕</span>
+                Scroll and tap <strong>Add to Home Screen</strong>
               </li>
               <li>
                 Tap <strong>Add</strong> — Color Parade opens full screen and works offline
@@ -244,7 +260,16 @@ export default function ParentCorner() {
         <Section title="Storage">
           {storage ? (
             <>
-              <div style={{ height: 14, borderRadius: 7, background: '#eee', overflow: 'hidden', margin: '6px 0' }}>
+              <div
+                style={{
+                  height: 14,
+                  borderRadius: 7,
+                  border: '1.5px solid var(--ink)',
+                  background: 'var(--ground)',
+                  overflow: 'hidden',
+                  margin: '6px 0',
+                }}
+              >
                 <div
                   style={{
                     width: `${Math.min(100, pct ?? 0)}%`,
@@ -253,19 +278,19 @@ export default function ParentCorner() {
                   }}
                 />
               </div>
-              <div style={{ fontSize: 15 }}>
+              <div style={{ fontSize: 15, color: 'var(--ink-soft)' }}>
                 {(storage.usage / 1048576).toFixed(1)} MB used
                 {storage.quota > 0 && ` of ${(storage.quota / 1048576).toFixed(0)} MB available`}
-                {(pct ?? 0) >= 80 && ' — getting full! Consider deleting old art.'}
+                {(pct ?? 0) >= 80 && ' — getting full. Consider deleting old art.'}
               </div>
             </>
           ) : (
-            <div style={{ fontSize: 15 }}>Storage info not available.</div>
+            <div style={{ fontSize: 15, color: 'var(--ink-soft)' }}>Storage info not available.</div>
           )}
         </Section>
 
         <Section title="Privacy">
-          <p style={{ fontSize: 17, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 16, lineHeight: 1.6 }}>
             Color Parade collects <strong>nothing</strong>. No accounts, no names, no emails, no tracking, no ads, no
             third-party services. Artwork, settings, and Photo Magic photos stay in this iPad's browser storage and
             never leave the device. Photos are stripped of location data the moment they're imported.
@@ -275,28 +300,29 @@ export default function ParentCorner() {
         <Section title="Reset">
           {confirmReset === 0 && (
             <button
+              className="cp-chip"
               onClick={() => setConfirmReset(1)}
-              style={{ minHeight: 44, padding: '0 18px', borderRadius: 12, background: '#fde8e8', color: '#B91C1C', fontSize: 16, fontWeight: 700 }}
+              style={{ color: '#B91C1C', borderColor: '#B91C1C' }}
             >
               Delete all art and settings…
             </button>
           )}
           {confirmReset === 1 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ fontSize: 16 }}>This permanently deletes every saved artwork, photo page, and setting. Are you sure?</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ fontSize: 15 }}>
+                This permanently deletes every saved artwork, photo page, and setting. Are you sure?
+              </div>
               <div style={{ display: 'flex', gap: 10 }}>
                 <button
+                  className="cp-chip"
                   onClick={() => {
                     void resetAllData().then(() => location.reload())
                   }}
-                  style={{ minHeight: 44, padding: '0 18px', borderRadius: 12, background: '#E8453C', color: '#fff', fontSize: 16, fontWeight: 800 }}
+                  style={{ background: '#E8453C', color: '#fff', borderColor: 'var(--ink)' }}
                 >
                   Yes, delete everything
                 </button>
-                <button
-                  onClick={() => setConfirmReset(0)}
-                  style={{ minHeight: 44, padding: '0 18px', borderRadius: 12, background: '#eee', fontSize: 16, fontWeight: 700 }}
-                >
+                <button className="cp-chip" onClick={() => setConfirmReset(0)}>
                   Cancel
                 </button>
               </div>
@@ -304,7 +330,9 @@ export default function ParentCorner() {
           )}
         </Section>
 
-        <div style={{ fontSize: 13, opacity: 0.6, textAlign: 'center' }}>Color Parade v1.0 · made with ❤️ for little artists</div>
+        <div className="cp-label" style={{ textAlign: 'center', fontSize: 11 }}>
+          Color Parade v1.0
+        </div>
       </div>
     </div>
   )
