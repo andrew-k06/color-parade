@@ -3,7 +3,7 @@
   "id": "dinosaurs",
   "kind": "collection",
   "name": "Dinosaurs",
-  "contentVersion": "2026.12.2",
+  "contentVersion": "2026.12.3",
   "priority": 0,
   "skin": {
     "accent": "#2E8B57",
@@ -29,922 +29,922 @@
   ],
   "pages": [
     {
-      "id": "t-rex-01",
-      "file": "pages/t-rex-01.svg",
+      "id": "trex-volcano-01",
+      "file": "pages/trex-volcano-01.svg",
       "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 17,
-      "alt": "A friendly T-rex smiling",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "t-rex-02",
-      "file": "pages/t-rex-02.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 17,
-      "alt": "A friendly T-rex smiling, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "t-rex-03",
-      "file": "pages/t-rex-03.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A friendly T-rex smiling, inside a frame with leafs in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "dino-egg-01",
-      "file": "pages/dino-egg-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "A baby dinosaur hatching from an egg",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "dino-egg-02",
-      "file": "pages/dino-egg-02.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "A baby dinosaur hatching from an egg, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "dino-egg-03",
-      "file": "pages/dino-egg-03.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A baby dinosaur hatching from an egg, inside a frame with dinos in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "triceratops-01",
-      "file": "pages/triceratops-01.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A triceratops with three horns among plants",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "triceratops-02",
-      "file": "pages/triceratops-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A triceratops with three horns among plants, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "triceratops-03",
-      "file": "pages/triceratops-03.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A triceratops with three horns among plants, inside a frame with suns in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "long-neck-01",
-      "file": "pages/long-neck-01.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 34,
-      "alt": "A long-neck dinosaur reaching tall trees",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "long-neck-02",
-      "file": "pages/long-neck-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 34,
-      "alt": "A long-neck dinosaur reaching tall trees, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "long-neck-03",
-      "file": "pages/long-neck-03.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A long-neck dinosaur reaching tall trees, inside a frame with trees in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "volcano-valley-01",
-      "file": "pages/volcano-valley-01.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "Dinosaurs near a volcano with palm trees",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "volcano-valley-02",
-      "file": "pages/volcano-valley-02.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "Dinosaurs near a volcano with palm trees, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "volcano-valley-03",
-      "file": "pages/volcano-valley-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 50,
-      "alt": "Dinosaurs near a volcano with palm trees, inside a frame with leafs in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "dino-family-01",
-      "file": "pages/dino-family-01.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A dinosaur family walking together",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "dino-family-02",
-      "file": "pages/dino-family-02.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A dinosaur family walking together, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "dino-family-03",
-      "file": "pages/dino-family-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 57,
-      "alt": "A dinosaur family walking together, inside a frame with eggs in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-01",
-      "file": "pages/mandala-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 60,
-      "alt": "A big sun mandala with rings of teeth and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-02",
-      "file": "pages/mandala-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "A big egg mandala with rings of checker and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-03",
-      "file": "pages/mandala-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 64,
-      "alt": "A big egg mandala with rings of teeth and checker",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-04",
-      "file": "pages/mandala-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 53,
-      "alt": "A big dino mandala with rings of checker and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-05",
-      "file": "pages/mandala-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 57,
-      "alt": "A big paw mandala with rings of teeth and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-06",
-      "file": "pages/mandala-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 72,
-      "alt": "A big egg mandala with rings of checker and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-07",
-      "file": "pages/mandala-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A big paw mandala with rings of petals and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-08",
-      "file": "pages/mandala-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "A big leaf mandala with rings of petals and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-09",
-      "file": "pages/mandala-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 73,
-      "alt": "A big sun mandala with rings of petals and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-10",
-      "file": "pages/mandala-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "A big egg mandala with rings of cells and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-11",
-      "file": "pages/mandala-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 61,
-      "alt": "A big sun mandala with rings of teeth and checker",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-12",
-      "file": "pages/mandala-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 82,
-      "alt": "A big paw mandala with rings of cells and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-01",
-      "file": "pages/burst-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "A stained-glass sunburst with a tree in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-02",
-      "file": "pages/burst-02.svg",
-      "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 49,
-      "alt": "A stained-glass sunburst with a sun in the middle",
-      "addedOn": "2026-12-18"
+      "alt": "A roaring T-rex near an erupting volcano",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-03",
-      "file": "pages/burst-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a sun in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-04",
-      "file": "pages/burst-04.svg",
+      "id": "triceratops-family-01",
+      "file": "pages/triceratops-family-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "A stained-glass sunburst with a sun in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 57,
+      "alt": "A triceratops parent with a baby in the meadow",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-05",
-      "file": "pages/burst-05.svg",
-      "difficulty": 2,
+      "id": "longneck-lake-01",
+      "file": "pages/longneck-lake-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "A long-neck dinosaur by a mountain lake with lily pads",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "raptor-chase-01",
+      "file": "pages/raptor-chase-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A raptor races after a butterfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "nest-hatching-01",
+      "file": "pages/nest-hatching-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A baby dinosaur hatching in a nest of 2 eggs while mama watches",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "ptero-sky-01",
+      "file": "pages/ptero-sky-01.svg",
+      "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 51,
-      "alt": "A stained-glass sunburst with a tree in the middle",
-      "addedOn": "2026-12-18"
+      "alt": "Two pterodactyls soar between tall mesa cliffs",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-06",
-      "file": "pages/burst-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "A stained-glass sunburst with a paw in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-07",
-      "file": "pages/burst-07.svg",
+      "id": "stego-meadow-01",
+      "file": "pages/stego-meadow-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 34,
-      "alt": "A stained-glass sunburst with a paw in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 54,
+      "alt": "A stegosaurus grazing in a flower meadow",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-08",
-      "file": "pages/burst-08.svg",
+      "id": "fossil-dig-01",
+      "file": "pages/fossil-dig-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dino-parade-01",
+      "file": "pages/dino-parade-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "A parade of 2 dinosaurs marching together",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swamp-01",
+      "file": "pages/swamp-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-01",
+      "file": "pages/cave-bones-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A baby dinosaur peeking out of a bone cave at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-01",
+      "file": "pages/baby-butterfly-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-01",
+      "file": "pages/geo-mandala-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A big sun mandala with rings of cells and teeth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-02",
+      "file": "pages/geo-burst-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 49,
       "alt": "A stained-glass sunburst with a leaf in the middle",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-09",
-      "file": "pages/burst-09.svg",
+      "id": "geo-patchwork-03",
+      "file": "pages/geo-patchwork-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 155,
+      "alt": "A 5 by 4 patchwork quilt of 8 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-04",
+      "file": "pages/geo-bands-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 69,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "trex-volcano-02",
+      "file": "pages/trex-volcano-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 78,
+      "alt": "A roaring T-rex near an erupting volcano",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "triceratops-family-02",
+      "file": "pages/triceratops-family-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 103,
+      "alt": "A triceratops parent with two babies in the meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "longneck-lake-02",
+      "file": "pages/longneck-lake-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "A long-neck dinosaur and a young one by a mountain lake with lily pads",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "raptor-chase-02",
+      "file": "pages/raptor-chase-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 82,
+      "alt": "Two raptors race after a butterfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "nest-hatching-02",
+      "file": "pages/nest-hatching-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 66,
+      "alt": "A baby dinosaur hatching in a nest of 3 eggs while mama watches",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "ptero-sky-02",
+      "file": "pages/ptero-sky-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 93,
+      "alt": "Three pterodactyls soar between tall mesa cliffs",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "stego-meadow-02",
+      "file": "pages/stego-meadow-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 94,
+      "alt": "A stegosaurus grazing in a flower meadow with a butterfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "fossil-dig-02",
+      "file": "pages/fossil-dig-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 76,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dino-parade-02",
+      "file": "pages/dino-parade-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 107,
+      "alt": "A parade of 3 dinosaurs marching together",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swamp-02",
+      "file": "pages/swamp-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 85,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-02",
+      "file": "pages/cave-bones-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 84,
+      "alt": "A baby dinosaur peeking out of a bone cave",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-02",
+      "file": "pages/baby-butterfly-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 84,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-05",
+      "file": "pages/geo-mandala-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 83,
+      "alt": "A big egg mandala with rings of petals and cells",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-06",
+      "file": "pages/geo-burst-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A stained-glass sunburst with a leaf in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-07",
+      "file": "pages/geo-patchwork-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-08",
+      "file": "pages/geo-bands-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "trex-volcano-03",
+      "file": "pages/trex-volcano-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 94,
+      "alt": "A roaring T-rex near a sleeping volcano at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "triceratops-family-03",
+      "file": "pages/triceratops-family-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 141,
+      "alt": "A triceratops parent with two babies under the stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "longneck-lake-03",
+      "file": "pages/longneck-lake-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 114,
+      "alt": "A long-neck dinosaur and a young one by a mountain lake with lily pads at dusk",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "raptor-chase-03",
+      "file": "pages/raptor-chase-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 114,
+      "alt": "Two raptors race after a butterfly in the evening",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "nest-hatching-03",
+      "file": "pages/nest-hatching-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 100,
+      "alt": "A baby dinosaur hatching in a nest of 3 eggs while mama watches at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "ptero-sky-03",
+      "file": "pages/ptero-sky-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 96,
+      "alt": "Three pterodactyls soar between tall mesa cliffs under the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "stego-meadow-03",
+      "file": "pages/stego-meadow-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 129,
+      "alt": "A stegosaurus grazing in a flower meadow with a butterfly at dusk",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "fossil-dig-03",
+      "file": "pages/fossil-dig-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 101,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints at sundown",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dino-parade-03",
+      "file": "pages/dino-parade-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 125,
+      "alt": "A parade of 3 dinosaurs marching together at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swamp-03",
+      "file": "pages/swamp-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 102,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly at dusk",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-03",
+      "file": "pages/cave-bones-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 98,
+      "alt": "A baby dinosaur peeking out of a bone cave at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-03",
+      "file": "pages/baby-butterfly-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 112,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell in the evening",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-09",
+      "file": "pages/geo-mandala-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A big tree mandala with rings of wedges and petals",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-10",
+      "file": "pages/geo-burst-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A stained-glass sunburst with a tree in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-11",
+      "file": "pages/geo-patchwork-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "A 4 by 3 patchwork quilt of 7 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-12",
+      "file": "pages/geo-bands-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "trex-volcano-04",
+      "file": "pages/trex-volcano-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A roaring T-rex near an erupting volcano",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "triceratops-family-04",
+      "file": "pages/triceratops-family-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "A triceratops parent with a baby in the meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "longneck-lake-04",
+      "file": "pages/longneck-lake-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A long-neck dinosaur by a mountain lake with lily pads",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "raptor-chase-04",
+      "file": "pages/raptor-chase-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A raptor races after a butterfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "nest-hatching-04",
+      "file": "pages/nest-hatching-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A baby dinosaur hatching in a nest of 2 eggs while mama watches",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "ptero-sky-04",
+      "file": "pages/ptero-sky-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "Two pterodactyls soar between tall mesa cliffs",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "stego-meadow-04",
+      "file": "pages/stego-meadow-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A stegosaurus grazing in a flower meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "fossil-dig-04",
+      "file": "pages/fossil-dig-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dino-parade-04",
+      "file": "pages/dino-parade-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "A parade of 2 dinosaurs marching together",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swamp-04",
+      "file": "pages/swamp-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-04",
+      "file": "pages/cave-bones-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A baby dinosaur peeking out of a bone cave",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-04",
+      "file": "pages/baby-butterfly-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-13",
+      "file": "pages/geo-mandala-13.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A big dino mandala with rings of petals and wedges",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-14",
+      "file": "pages/geo-burst-14.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A stained-glass sunburst with a tree in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-15",
+      "file": "pages/geo-patchwork-15.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 153,
+      "alt": "A 5 by 4 patchwork quilt of 9 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-16",
+      "file": "pages/geo-bands-16.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 67,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "trex-volcano-05",
+      "file": "pages/trex-volcano-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 78,
+      "alt": "A roaring T-rex near an erupting volcano",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "triceratops-family-05",
+      "file": "pages/triceratops-family-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 115,
+      "alt": "A triceratops parent with two babies in the meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "longneck-lake-05",
+      "file": "pages/longneck-lake-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "A long-neck dinosaur and a young one by a mountain lake with lily pads",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "raptor-chase-05",
+      "file": "pages/raptor-chase-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 95,
+      "alt": "Two raptors race after a butterfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "nest-hatching-05",
+      "file": "pages/nest-hatching-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 66,
+      "alt": "A baby dinosaur hatching in a nest of 3 eggs while mama watches",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "ptero-sky-05",
+      "file": "pages/ptero-sky-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 93,
+      "alt": "Three pterodactyls soar between tall mesa cliffs",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "stego-meadow-05",
+      "file": "pages/stego-meadow-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 80,
+      "alt": "A stegosaurus grazing in a flower meadow with a butterfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "fossil-dig-05",
+      "file": "pages/fossil-dig-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 91,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dino-parade-05",
+      "file": "pages/dino-parade-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 92,
+      "alt": "A parade of 3 dinosaurs marching together",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swamp-05",
+      "file": "pages/swamp-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 71,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-05",
+      "file": "pages/cave-bones-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 78,
+      "alt": "A baby dinosaur peeking out of a bone cave at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-05",
+      "file": "pages/baby-butterfly-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 96,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-17",
+      "file": "pages/geo-mandala-17.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A big dino mandala with rings of petals and checker",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-18",
+      "file": "pages/geo-burst-18.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 60,
       "alt": "A stained-glass sunburst with a tree in the middle",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-10",
-      "file": "pages/burst-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A stained-glass sunburst with a egg in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-11",
-      "file": "pages/burst-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 53,
-      "alt": "A stained-glass sunburst with a paw in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-12",
-      "file": "pages/burst-12.svg",
+      "id": "trex-volcano-06",
+      "file": "pages/trex-volcano-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 59,
-      "alt": "A stained-glass sunburst with a egg in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 92,
+      "alt": "A roaring T-rex near a sleeping volcano at night",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "patchwork-01",
-      "file": "pages/patchwork-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-02",
-      "file": "pages/patchwork-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 86,
-      "alt": "A 4 by 3 patchwork quilt of 9 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-03",
-      "file": "pages/patchwork-03.svg",
+      "id": "triceratops-family-06",
+      "file": "pages/triceratops-family-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 142,
-      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 140,
+      "alt": "A triceratops parent with two babies under the stars",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "patchwork-04",
-      "file": "pages/patchwork-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 33,
-      "alt": "A 3 by 2 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-05",
-      "file": "pages/patchwork-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 85,
-      "alt": "A 4 by 3 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-06",
-      "file": "pages/patchwork-06.svg",
+      "id": "longneck-lake-06",
+      "file": "pages/longneck-lake-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 126,
-      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 111,
+      "alt": "A long-neck dinosaur and a young one by a mountain lake with lily pads at dusk",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "patchwork-07",
-      "file": "pages/patchwork-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-08",
-      "file": "pages/patchwork-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 93,
-      "alt": "A 4 by 3 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-09",
-      "file": "pages/patchwork-09.svg",
+      "id": "raptor-chase-06",
+      "file": "pages/raptor-chase-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 110,
-      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
-      "addedOn": "2026-12-18"
+      "alt": "Two raptors race after a butterfly in the evening",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "patchwork-10",
-      "file": "pages/patchwork-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-11",
-      "file": "pages/patchwork-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 68,
-      "alt": "A 4 by 3 patchwork quilt of 7 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-12",
-      "file": "pages/patchwork-12.svg",
+      "id": "nest-hatching-06",
+      "file": "pages/nest-hatching-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 153,
-      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 99,
+      "alt": "A baby dinosaur hatching in a nest of 3 eggs while mama watches at night",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "parade-01",
-      "file": "pages/parade-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 18,
-      "alt": "A parade of 3 big suns under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-02",
-      "file": "pages/parade-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "A parade of 4 big trees under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-03",
-      "file": "pages/parade-03.svg",
+      "id": "ptero-sky-06",
+      "file": "pages/ptero-sky-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A parade of 5 big suns under bunting flags",
-      "addedOn": "2026-12-18"
+      "regionCount": 98,
+      "alt": "Three pterodactyls soar between tall mesa cliffs under the moon",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "parade-04",
-      "file": "pages/parade-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 27,
-      "alt": "A parade of 3 big paws under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-05",
-      "file": "pages/parade-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 16,
-      "alt": "A parade of 4 big leafs under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-06",
-      "file": "pages/parade-06.svg",
+      "id": "stego-meadow-06",
+      "file": "pages/stego-meadow-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 55,
-      "alt": "A parade of 5 big trees under bunting flags",
-      "addedOn": "2026-12-18"
+      "regionCount": 128,
+      "alt": "A stegosaurus grazing in a flower meadow with a butterfly at dusk",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "parade-07",
-      "file": "pages/parade-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 27,
-      "alt": "A parade of 3 big eggs under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-08",
-      "file": "pages/parade-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A parade of 4 big suns under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-09",
-      "file": "pages/parade-09.svg",
+      "id": "fossil-dig-06",
+      "file": "pages/fossil-dig-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 82,
-      "alt": "A parade of 5 big dinos under bunting flags",
-      "addedOn": "2026-12-18"
+      "regionCount": 102,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints at sundown",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "parade-10",
-      "file": "pages/parade-10.svg",
+      "id": "dino-parade-06",
+      "file": "pages/dino-parade-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 126,
+      "alt": "A parade of 3 dinosaurs marching together at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swamp-06",
+      "file": "pages/swamp-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 97,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly at dusk",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-06",
+      "file": "pages/cave-bones-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 88,
+      "alt": "A baby dinosaur peeking out of a bone cave",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-06",
+      "file": "pages/baby-butterfly-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 111,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell in the evening",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "trex-volcano-07",
+      "file": "pages/trex-volcano-07.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 41,
-      "alt": "A parade of 3 big dinos under bunting flags",
-      "addedOn": "2026-12-18"
+      "alt": "A roaring T-rex near an erupting volcano",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "parade-11",
-      "file": "pages/parade-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A parade of 4 big trees under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-12",
-      "file": "pages/parade-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 82,
-      "alt": "A parade of 5 big dinos under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-01",
-      "file": "pages/bigscene-01.svg",
+      "id": "triceratops-family-07",
+      "file": "pages/triceratops-family-07.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 28,
-      "alt": "A big tree scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
+      "regionCount": 63,
+      "alt": "A triceratops parent with a baby in the meadow",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bigscene-02",
-      "file": "pages/bigscene-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A big paw scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-03",
-      "file": "pages/bigscene-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 51,
-      "alt": "A big paw scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-04",
-      "file": "pages/bigscene-04.svg",
+      "id": "longneck-lake-07",
+      "file": "pages/longneck-lake-07.svg",
       "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 26,
-      "alt": "A big paw scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-05",
-      "file": "pages/bigscene-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 33,
-      "alt": "A big paw scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-06",
-      "file": "pages/bigscene-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A big egg scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-07",
-      "file": "pages/bigscene-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 27,
-      "alt": "A big dino scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-08",
-      "file": "pages/bigscene-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A big egg scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-09",
-      "file": "pages/bigscene-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A big leaf scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-10",
-      "file": "pages/bigscene-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 20,
-      "alt": "A big sun scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-11",
-      "file": "pages/bigscene-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "A big paw scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-12",
-      "file": "pages/bigscene-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 71,
-      "alt": "A big dino scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-01",
-      "file": "pages/bands-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-02",
-      "file": "pages/bands-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-03",
-      "file": "pages/bands-03.svg",
-      "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 40,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "alt": "A long-neck dinosaur by a mountain lake with lily pads",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-04",
-      "file": "pages/bands-04.svg",
+      "id": "raptor-chase-07",
+      "file": "pages/raptor-chase-07.svg",
       "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 81,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-05",
-      "file": "pages/bands-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 79,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-06",
-      "file": "pages/bands-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-07",
-      "file": "pages/bands-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 78,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-08",
-      "file": "pages/bands-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 70,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-09",
-      "file": "pages/bands-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-10",
-      "file": "pages/bands-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-11",
-      "file": "pages/bands-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-12",
-      "file": "pages/bands-12.svg",
-      "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 48,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "alt": "A raptor races after a butterfly",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-01",
-      "file": "pages/trio-01.svg",
+      "id": "nest-hatching-07",
+      "file": "pages/nest-hatching-07.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "One giant egg with two medium eggs in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 40,
+      "alt": "A baby dinosaur hatching in a nest of 2 eggs while mama watches",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-02",
-      "file": "pages/trio-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "One giant egg with two medium eggs in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-03",
-      "file": "pages/trio-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 39,
-      "alt": "One giant egg with two medium eggs in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-04",
-      "file": "pages/trio-04.svg",
+      "id": "ptero-sky-07",
+      "file": "pages/ptero-sky-07.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "One giant egg with two medium eggs in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 44,
+      "alt": "Two pterodactyls soar between tall mesa cliffs",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-05",
-      "file": "pages/trio-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 27,
-      "alt": "One giant leaf with two medium leafs in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-06",
-      "file": "pages/trio-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 54,
-      "alt": "One giant dino with two medium dinos in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-07",
-      "file": "pages/trio-07.svg",
+      "id": "stego-meadow-07",
+      "file": "pages/stego-meadow-07.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "One giant tree with two medium trees in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 48,
+      "alt": "A stegosaurus grazing in a flower meadow",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-08",
-      "file": "pages/trio-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "One giant paw with two medium paws in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-09",
-      "file": "pages/trio-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "One giant paw with two medium paws in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-10",
-      "file": "pages/trio-10.svg",
+      "id": "fossil-dig-07",
+      "file": "pages/fossil-dig-07.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "One giant paw with two medium paws in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 52,
+      "alt": "A fossil dig uncovering a big dinosaur skeleton, with shovel, pail, and footprints",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-11",
-      "file": "pages/trio-11.svg",
-      "difficulty": 2,
+      "id": "dino-parade-07",
+      "file": "pages/dino-parade-07.svg",
+      "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 38,
-      "alt": "One giant tree with two medium trees in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 51,
+      "alt": "A parade of 2 dinosaurs marching together",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-12",
-      "file": "pages/trio-12.svg",
-      "difficulty": 3,
+      "id": "swamp-07",
+      "file": "pages/swamp-07.svg",
+      "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "One giant sun with two medium suns in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 46,
+      "alt": "A long-neck wading in a swamp with reeds and a dragonfly",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cave-bones-07",
+      "file": "pages/cave-bones-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 57,
+      "alt": "A baby dinosaur peeking out of a bone cave at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "baby-butterfly-07",
+      "file": "pages/baby-butterfly-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A hatchling dinosaur meeting a butterfly by its eggshell",
+      "addedOn": "2026-12-19"
     }
   ],
   "stickers": [

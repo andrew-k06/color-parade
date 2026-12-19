@@ -3,7 +3,7 @@
   "id": "valentines",
   "kind": "holiday",
   "name": "Valentine's Day",
-  "contentVersion": "2026.12.2",
+  "contentVersion": "2026.12.3",
   "priority": 50,
   "schedule": {
     "type": "fixed",
@@ -34,922 +34,922 @@
   ],
   "pages": [
     {
-      "id": "big-heart-01",
-      "file": "pages/big-heart-01.svg",
+      "id": "mailing-valentines-01",
+      "file": "pages/mailing-valentines-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 9,
-      "alt": "A big heart surrounded by little hearts",
-      "addedOn": "2026-12-18"
+      "regionCount": 30,
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "big-heart-02",
-      "file": "pages/big-heart-02.svg",
+      "id": "lovebug-picnic-01",
+      "file": "pages/lovebug-picnic-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 9,
-      "alt": "A big heart surrounded by little hearts, facing the other way",
-      "addedOn": "2026-12-18"
+      "regionCount": 33,
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "big-heart-03",
-      "file": "pages/big-heart-03.svg",
+      "id": "balloon-vendor-01",
+      "file": "pages/balloon-vendor-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 29,
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cookie-baking-01",
+      "file": "pages/cookie-baking-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cupid-teddy-01",
+      "file": "pages/cupid-teddy-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 24,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "flower-shop-01",
+      "file": "pages/flower-shop-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebirds-branch-01",
+      "file": "pages/lovebirds-branch-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 22,
-      "alt": "A big heart surrounded by little hearts, inside a frame with balloons in the corners",
-      "addedOn": "2026-12-18"
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "love-bug-01",
-      "file": "pages/love-bug-01.svg",
+      "id": "heart-kite-01",
+      "file": "pages/heart-kite-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A happy ladybug with heart spots",
-      "addedOn": "2026-12-18"
+      "regionCount": 30,
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "love-bug-02",
-      "file": "pages/love-bug-02.svg",
+      "id": "candy-box-01",
+      "file": "pages/candy-box-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A happy ladybug with heart spots, facing the other way",
-      "addedOn": "2026-12-18"
+      "regionCount": 15,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "love-bug-03",
-      "file": "pages/love-bug-03.svg",
+      "id": "puppy-card-01",
+      "file": "pages/puppy-card-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 36,
-      "alt": "A happy ladybug with heart spots, inside a frame with stars in the corners",
-      "addedOn": "2026-12-18"
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "flower-bouquet-01",
-      "file": "pages/flower-bouquet-01.svg",
+      "id": "swan-pond-01",
+      "file": "pages/swan-pond-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "bracelet-making-01",
+      "file": "pages/bracelet-making-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-01",
+      "file": "pages/geo-mandala-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A big star mandala with rings of checker and teeth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-02",
+      "file": "pages/geo-burst-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A stained-glass sunburst with a flower in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-03",
+      "file": "pages/geo-patchwork-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 129,
+      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-04",
+      "file": "pages/geo-bands-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mailing-valentines-02",
+      "file": "pages/mailing-valentines-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebug-picnic-02",
+      "file": "pages/lovebug-picnic-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "balloon-vendor-02",
+      "file": "pages/balloon-vendor-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 35,
-      "alt": "A bouquet of flowers tied with a bow",
-      "addedOn": "2026-12-18"
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "flower-bouquet-02",
-      "file": "pages/flower-bouquet-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "A bouquet of flowers tied with a bow, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "flower-bouquet-03",
-      "file": "pages/flower-bouquet-03.svg",
+      "id": "cookie-baking-02",
+      "file": "pages/cookie-baking-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 40,
-      "alt": "A bouquet of flowers tied with a bow, inside a frame with stars in the corners",
-      "addedOn": "2026-12-18"
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "valentine-card-01",
-      "file": "pages/valentine-card-01.svg",
+      "id": "cupid-teddy-02",
+      "file": "pages/cupid-teddy-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 13,
-      "alt": "A valentine card popping out of an envelope",
-      "addedOn": "2026-12-18"
+      "regionCount": 36,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "valentine-card-02",
-      "file": "pages/valentine-card-02.svg",
+      "id": "flower-shop-02",
+      "file": "pages/flower-shop-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 13,
-      "alt": "A valentine card popping out of an envelope, facing the other way",
-      "addedOn": "2026-12-18"
+      "regionCount": 99,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "valentine-card-03",
-      "file": "pages/valentine-card-03.svg",
+      "id": "lovebirds-branch-02",
+      "file": "pages/lovebirds-branch-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A valentine card popping out of an envelope, inside a frame with flowers in the corners",
-      "addedOn": "2026-12-18"
+      "regionCount": 41,
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "heart-butterflies-01",
-      "file": "pages/heart-butterflies-01.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "Butterflies with heart wings in a garden",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "heart-butterflies-02",
-      "file": "pages/heart-butterflies-02.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "Butterflies with heart wings in a garden, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "heart-butterflies-03",
-      "file": "pages/heart-butterflies-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 76,
-      "alt": "Butterflies with heart wings in a garden, inside a frame with balloons in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "love-town-01",
-      "file": "pages/love-town-01.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A street of houses decorated with hearts",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "love-town-02",
-      "file": "pages/love-town-02.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A street of houses decorated with hearts, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "love-town-03",
-      "file": "pages/love-town-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A street of houses decorated with hearts, inside a frame with candys in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-01",
-      "file": "pages/mandala-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 55,
-      "alt": "A big flower mandala with rings of checker and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-02",
-      "file": "pages/mandala-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 64,
-      "alt": "A big flower mandala with rings of teeth and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-03",
-      "file": "pages/mandala-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 59,
-      "alt": "A big star mandala with rings of petals and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-04",
-      "file": "pages/mandala-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A big candy mandala with rings of cells and checker",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-05",
-      "file": "pages/mandala-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 52,
-      "alt": "A big star mandala with rings of cells and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-06",
-      "file": "pages/mandala-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 59,
-      "alt": "A big heart mandala with rings of wedges and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-07",
-      "file": "pages/mandala-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 63,
-      "alt": "A big flower mandala with rings of cells and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-08",
-      "file": "pages/mandala-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 70,
-      "alt": "A big flower mandala with rings of checker and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-09",
-      "file": "pages/mandala-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 86,
-      "alt": "A big butterfly mandala with rings of cells and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-10",
-      "file": "pages/mandala-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A big star mandala with rings of wedges and checker",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-11",
-      "file": "pages/mandala-11.svg",
+      "id": "heart-kite-02",
+      "file": "pages/heart-kite-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 44,
-      "alt": "A big balloon mandala with rings of cells and wedges",
-      "addedOn": "2026-12-18"
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "mandala-12",
-      "file": "pages/mandala-12.svg",
+      "id": "candy-box-02",
+      "file": "pages/candy-box-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "puppy-card-02",
+      "file": "pages/puppy-card-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swan-pond-02",
+      "file": "pages/swan-pond-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "bracelet-making-02",
+      "file": "pages/bracelet-making-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-05",
+      "file": "pages/geo-mandala-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A big candy mandala with rings of petals and teeth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-06",
+      "file": "pages/geo-burst-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "A big heart mandala with rings of checker and cells",
-      "addedOn": "2026-12-18"
+      "regionCount": 60,
+      "alt": "A stained-glass sunburst with a candy in the middle",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-01",
-      "file": "pages/burst-01.svg",
+      "id": "geo-patchwork-07",
+      "file": "pages/geo-patchwork-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-08",
+      "file": "pages/geo-bands-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 38,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mailing-valentines-03",
+      "file": "pages/mailing-valentines-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebug-picnic-03",
+      "file": "pages/lovebug-picnic-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "balloon-vendor-03",
+      "file": "pages/balloon-vendor-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cookie-baking-03",
+      "file": "pages/cookie-baking-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cupid-teddy-03",
+      "file": "pages/cupid-teddy-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "flower-shop-03",
+      "file": "pages/flower-shop-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 125,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebirds-branch-03",
+      "file": "pages/lovebirds-branch-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "heart-kite-03",
+      "file": "pages/heart-kite-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "candy-box-03",
+      "file": "pages/candy-box-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "puppy-card-03",
+      "file": "pages/puppy-card-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swan-pond-03",
+      "file": "pages/swan-pond-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 57,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "bracelet-making-03",
+      "file": "pages/bracelet-making-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-09",
+      "file": "pages/geo-mandala-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 79,
+      "alt": "A big star mandala with rings of cells and teeth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-10",
+      "file": "pages/geo-burst-10.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 30,
       "alt": "A stained-glass sunburst with a star in the middle",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-02",
-      "file": "pages/burst-02.svg",
+      "id": "geo-patchwork-11",
+      "file": "pages/geo-patchwork-11.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 55,
-      "alt": "A stained-glass sunburst with a flower in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-03",
-      "file": "pages/burst-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 65,
-      "alt": "A stained-glass sunburst with a butterfly in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-04",
-      "file": "pages/burst-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A stained-glass sunburst with a butterfly in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-05",
-      "file": "pages/burst-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 51,
-      "alt": "A stained-glass sunburst with a balloon in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-06",
-      "file": "pages/burst-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 65,
-      "alt": "A stained-glass sunburst with a butterfly in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-07",
-      "file": "pages/burst-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "A stained-glass sunburst with a balloon in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-08",
-      "file": "pages/burst-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 51,
-      "alt": "A stained-glass sunburst with a candy in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-09",
-      "file": "pages/burst-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 60,
-      "alt": "A stained-glass sunburst with a balloon in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-10",
-      "file": "pages/burst-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A stained-glass sunburst with a butterfly in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-11",
-      "file": "pages/burst-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 55,
-      "alt": "A stained-glass sunburst with a flower in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-12",
-      "file": "pages/burst-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a heart in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-01",
-      "file": "pages/patchwork-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "A 3 by 2 patchwork quilt of 6 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-02",
-      "file": "pages/patchwork-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 80,
+      "regionCount": 126,
       "alt": "A 4 by 3 patchwork quilt of 6 pictures and patterns",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "patchwork-03",
-      "file": "pages/patchwork-03.svg",
+      "id": "geo-bands-12",
+      "file": "pages/geo-bands-12.svg",
       "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 148,
-      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-04",
-      "file": "pages/patchwork-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-05",
-      "file": "pages/patchwork-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 107,
-      "alt": "A 4 by 3 patchwork quilt of 7 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-06",
-      "file": "pages/patchwork-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 163,
-      "alt": "A 5 by 4 patchwork quilt of 8 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-07",
-      "file": "pages/patchwork-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "A 3 by 2 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-08",
-      "file": "pages/patchwork-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 78,
-      "alt": "A 4 by 3 patchwork quilt of 7 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-09",
-      "file": "pages/patchwork-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 144,
-      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-10",
-      "file": "pages/patchwork-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-11",
-      "file": "pages/patchwork-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 103,
-      "alt": "A 4 by 3 patchwork quilt of 6 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-12",
-      "file": "pages/patchwork-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 144,
-      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-01",
-      "file": "pages/parade-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 17,
-      "alt": "A parade of 3 big candys under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-02",
-      "file": "pages/parade-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "A parade of 4 big balloons under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-03",
-      "file": "pages/parade-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 46,
-      "alt": "A parade of 5 big hearts under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-04",
-      "file": "pages/parade-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A parade of 3 big hearts under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-05",
-      "file": "pages/parade-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 27,
-      "alt": "A parade of 4 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-06",
-      "file": "pages/parade-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "A parade of 5 big hearts under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-07",
-      "file": "pages/parade-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A parade of 3 big balloons under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-08",
-      "file": "pages/parade-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "A parade of 4 big hearts under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-09",
-      "file": "pages/parade-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A parade of 5 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-10",
-      "file": "pages/parade-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A parade of 3 big butterflys under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-11",
-      "file": "pages/parade-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 67,
-      "alt": "A parade of 4 big flowers under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-12",
-      "file": "pages/parade-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 96,
-      "alt": "A parade of 5 big flowers under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-01",
-      "file": "pages/bigscene-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A big flower scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-02",
-      "file": "pages/bigscene-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "A big heart scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-03",
-      "file": "pages/bigscene-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 65,
-      "alt": "A big heart scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-04",
-      "file": "pages/bigscene-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "A big star scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-05",
-      "file": "pages/bigscene-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A big butterfly scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-06",
-      "file": "pages/bigscene-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A big candy scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-07",
-      "file": "pages/bigscene-07.svg",
-      "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 37,
-      "alt": "A big flower scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bigscene-08",
-      "file": "pages/bigscene-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A big candy scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-09",
-      "file": "pages/bigscene-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A big heart scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-10",
-      "file": "pages/bigscene-10.svg",
+      "id": "mailing-valentines-04",
+      "file": "pages/mailing-valentines-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 18,
-      "alt": "A big star scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
+      "regionCount": 29,
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bigscene-11",
-      "file": "pages/bigscene-11.svg",
-      "difficulty": 2,
+      "id": "lovebug-picnic-04",
+      "file": "pages/lovebug-picnic-04.svg",
+      "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 33,
-      "alt": "A big candy scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bigscene-12",
-      "file": "pages/bigscene-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 97,
-      "alt": "A big balloon scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-01",
-      "file": "pages/bands-01.svg",
+      "id": "balloon-vendor-04",
+      "file": "pages/balloon-vendor-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 29,
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-02",
-      "file": "pages/bands-02.svg",
-      "difficulty": 2,
+      "id": "cookie-baking-04",
+      "file": "pages/cookie-baking-04.svg",
+      "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 21,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 32,
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-03",
-      "file": "pages/bands-03.svg",
-      "difficulty": 3,
+      "id": "cupid-teddy-04",
+      "file": "pages/cupid-teddy-04.svg",
+      "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 24,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-04",
-      "file": "pages/bands-04.svg",
+      "id": "flower-shop-04",
+      "file": "pages/flower-shop-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebirds-branch-04",
+      "file": "pages/lovebirds-branch-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 22,
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "heart-kite-04",
+      "file": "pages/heart-kite-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 31,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-05",
-      "file": "pages/bands-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 57,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-06",
-      "file": "pages/bands-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-07",
-      "file": "pages/bands-07.svg",
+      "id": "candy-box-04",
+      "file": "pages/candy-box-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 54,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 15,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-08",
-      "file": "pages/bands-08.svg",
-      "difficulty": 2,
+      "id": "puppy-card-04",
+      "file": "pages/puppy-card-04.svg",
+      "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 36,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-09",
-      "file": "pages/bands-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-10",
-      "file": "pages/bands-10.svg",
+      "id": "swan-pond-04",
+      "file": "pages/swan-pond-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 32,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-11",
-      "file": "pages/bands-11.svg",
+      "id": "bracelet-making-04",
+      "file": "pages/bracelet-making-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-13",
+      "file": "pages/geo-mandala-13.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A big star mandala with rings of cells and petals",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-14",
+      "file": "pages/geo-burst-14.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A stained-glass sunburst with a star in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-15",
+      "file": "pages/geo-patchwork-15.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 115,
+      "alt": "A 5 by 4 patchwork quilt of 13 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-16",
+      "file": "pages/geo-bands-16.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mailing-valentines-05",
+      "file": "pages/mailing-valentines-05.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 47,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-12",
-      "file": "pages/bands-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 26,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-01",
-      "file": "pages/trio-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "One giant balloon with two medium balloons in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-02",
-      "file": "pages/trio-02.svg",
+      "id": "lovebug-picnic-05",
+      "file": "pages/lovebug-picnic-05.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "One giant balloon with two medium balloons in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 40,
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-03",
-      "file": "pages/trio-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "One giant heart with two medium hearts in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-04",
-      "file": "pages/trio-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "One giant candy with two medium candys in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-05",
-      "file": "pages/trio-05.svg",
+      "id": "balloon-vendor-05",
+      "file": "pages/balloon-vendor-05.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "One giant candy with two medium candys in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 35,
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-06",
-      "file": "pages/trio-06.svg",
+      "id": "cookie-baking-05",
+      "file": "pages/cookie-baking-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cupid-teddy-05",
+      "file": "pages/cupid-teddy-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "flower-shop-05",
+      "file": "pages/flower-shop-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 100,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebirds-branch-05",
+      "file": "pages/lovebirds-branch-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "heart-kite-05",
+      "file": "pages/heart-kite-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "candy-box-05",
+      "file": "pages/candy-box-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "puppy-card-05",
+      "file": "pages/puppy-card-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swan-pond-05",
+      "file": "pages/swan-pond-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "bracelet-making-05",
+      "file": "pages/bracelet-making-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-17",
+      "file": "pages/geo-mandala-17.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A big candy mandala with rings of teeth and wedges",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-18",
+      "file": "pages/geo-burst-18.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A stained-glass sunburst with a star in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mailing-valentines-06",
+      "file": "pages/mailing-valentines-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 62,
-      "alt": "One giant flower with two medium flowers in a frame",
-      "addedOn": "2026-12-18"
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-07",
-      "file": "pages/trio-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 26,
-      "alt": "One giant candy with two medium candys in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-08",
-      "file": "pages/trio-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 64,
-      "alt": "One giant flower with two medium flowers in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-09",
-      "file": "pages/trio-09.svg",
+      "id": "lovebug-picnic-06",
+      "file": "pages/lovebug-picnic-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "One giant heart with two medium hearts in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 58,
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-10",
-      "file": "pages/trio-10.svg",
-      "difficulty": 1,
+      "id": "balloon-vendor-06",
+      "file": "pages/balloon-vendor-06.svg",
+      "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 27,
-      "alt": "One giant candy with two medium candys in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 54,
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-11",
-      "file": "pages/trio-11.svg",
-      "difficulty": 2,
+      "id": "cookie-baking-06",
+      "file": "pages/cookie-baking-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cupid-teddy-06",
+      "file": "pages/cupid-teddy-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "flower-shop-06",
+      "file": "pages/flower-shop-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 124,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebirds-branch-06",
+      "file": "pages/lovebirds-branch-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "heart-kite-06",
+      "file": "pages/heart-kite-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "candy-box-06",
+      "file": "pages/candy-box-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "puppy-card-06",
+      "file": "pages/puppy-card-06.svg",
+      "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 59,
-      "alt": "One giant butterfly with two medium butterflys in a frame",
-      "addedOn": "2026-12-18"
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-12",
-      "file": "pages/trio-12.svg",
+      "id": "swan-pond-06",
+      "file": "pages/swan-pond-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 65,
-      "alt": "One giant butterfly with two medium butterflys in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 57,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "bracelet-making-06",
+      "file": "pages/bracelet-making-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mailing-valentines-07",
+      "file": "pages/mailing-valentines-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A child mails a big valentine into the mailbox while hearts float by",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebug-picnic-07",
+      "file": "pages/lovebug-picnic-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "Two lovebugs share a picnic on a checkered blanket",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "balloon-vendor-07",
+      "file": "pages/balloon-vendor-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A child picks a heart balloon from the balloon cart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cookie-baking-07",
+      "file": "pages/cookie-baking-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "Baking heart cookies: a tray fresh from the oven and one held up to show",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "cupid-teddy-07",
+      "file": "pages/cupid-teddy-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 24,
+      "alt": "A winged teddy bear waves a heart wand from a big soft cloud",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "flower-shop-07",
+      "file": "pages/flower-shop-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A child buys a flower at the valentine flower stand",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lovebirds-branch-07",
+      "file": "pages/lovebirds-branch-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 22,
+      "alt": "Two lovebirds share a branch with hearts hanging below",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "heart-kite-07",
+      "file": "pages/heart-kite-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "A child flies a big heart kite with a bow tail",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "candy-box-07",
+      "file": "pages/candy-box-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 15,
+      "alt": "A big open box of chocolates with a ribbon bow and a rose",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "puppy-card-07",
+      "file": "pages/puppy-card-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A puppy delivers a valentine card to a child",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "swan-pond-07",
+      "file": "pages/swan-pond-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "Two swans meet on the pond under a floating heart",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "bracelet-making-07",
+      "file": "pages/bracelet-making-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "Two friends string heart beads into friendship bracelets",
+      "addedOn": "2026-12-19"
     }
   ],
   "stickers": [

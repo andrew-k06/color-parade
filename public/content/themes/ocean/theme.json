@@ -3,7 +3,7 @@
   "id": "ocean",
   "kind": "collection",
   "name": "Under the Sea",
-  "contentVersion": "2026.12.2",
+  "contentVersion": "2026.12.3",
   "priority": 0,
   "skin": {
     "accent": "#0096C7",
@@ -29,922 +29,922 @@
   ],
   "pages": [
     {
-      "id": "whale-01",
-      "file": "pages/whale-01.svg",
+      "id": "whale-breach-01",
+      "file": "pages/whale-breach-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 13,
-      "alt": "A happy whale spouting water",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "whale-02",
-      "file": "pages/whale-02.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 13,
-      "alt": "A happy whale spouting water, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "whale-03",
-      "file": "pages/whale-03.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A happy whale spouting water, inside a frame with bubbles in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "smiley-fish-01",
-      "file": "pages/smiley-fish-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 14,
-      "alt": "A big smiling fish blowing bubbles",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "smiley-fish-02",
-      "file": "pages/smiley-fish-02.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 14,
-      "alt": "A big smiling fish blowing bubbles, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "smiley-fish-03",
-      "file": "pages/smiley-fish-03.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A big smiling fish blowing bubbles, inside a frame with shells in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "octopus-01",
-      "file": "pages/octopus-01.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 20,
-      "alt": "A friendly octopus waving all its arms",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "octopus-02",
-      "file": "pages/octopus-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 20,
-      "alt": "A friendly octopus waving all its arms, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "octopus-03",
-      "file": "pages/octopus-03.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A friendly octopus waving all its arms, inside a frame with starfishs in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "sea-turtle-01",
-      "file": "pages/sea-turtle-01.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "A sea turtle swimming over coral",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "sea-turtle-02",
-      "file": "pages/sea-turtle-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "A sea turtle swimming over coral, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "sea-turtle-03",
-      "file": "pages/sea-turtle-03.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "A sea turtle swimming over coral, inside a frame with hearts in the corners",
-      "addedOn": "2026-12-18"
+      "regionCount": 28,
+      "alt": "A whale leaps out of the sea with a big splash",
+      "addedOn": "2026-12-19"
     },
     {
       "id": "coral-reef-01",
       "file": "pages/coral-reef-01.svg",
-      "difficulty": 3,
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "turtle-glide-01",
+      "file": "pages/turtle-glide-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A sea turtle glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "octopus-garden-01",
+      "file": "pages/octopus-garden-01.svg",
+      "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 35,
-      "alt": "A coral reef full of fish and sea plants",
-      "addedOn": "2026-12-18"
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dolphin-waves-01",
+      "file": "pages/dolphin-waves-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 25,
+      "alt": "Two dolphins leap over the waves",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "submarine-trench-01",
+      "file": "pages/submarine-trench-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lighthouse-bay-01",
+      "file": "pages/lighthouse-bay-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 20,
+      "alt": "A striped lighthouse guides a little sailboat into the bay",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-01",
+      "file": "pages/tide-pool-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "A crab and a starfish meet in a sparkling tide pool",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-01",
+      "file": "pages/seahorse-meadow-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "A curly seahorse in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-01",
+      "file": "pages/friendly-shark-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-01",
+      "file": "pages/penguin-dive-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "Penguins on the ice watch a friend dive into the sea",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-01",
+      "file": "pages/treasure-cove-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-01",
+      "file": "pages/geo-mandala-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A big starfish mandala with rings of wedges and cells",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-02",
+      "file": "pages/geo-burst-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A stained-glass sunburst with a starfish in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-03",
+      "file": "pages/geo-patchwork-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 132,
+      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-04",
+      "file": "pages/geo-bands-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 20,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "whale-breach-02",
+      "file": "pages/whale-breach-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A whale leaps out of the sea with a big splash",
+      "addedOn": "2026-12-19"
     },
     {
       "id": "coral-reef-02",
       "file": "pages/coral-reef-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "turtle-glide-02",
+      "file": "pages/turtle-glide-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A sea turtle and its little one glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "octopus-garden-02",
+      "file": "pages/octopus-garden-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dolphin-waves-02",
+      "file": "pages/dolphin-waves-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "Two dolphins leap over the waves",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "submarine-trench-02",
+      "file": "pages/submarine-trench-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lighthouse-bay-02",
+      "file": "pages/lighthouse-bay-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "A striped lighthouse guides a little sailboat into the bay",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-02",
+      "file": "pages/tide-pool-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "A crab and a starfish meet in a sparkling tide pool",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-02",
+      "file": "pages/seahorse-meadow-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "A curly seahorse and its baby in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-02",
+      "file": "pages/friendly-shark-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-02",
+      "file": "pages/penguin-dive-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "Penguins on the ice watch a friend dive into the sea",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-02",
+      "file": "pages/treasure-cove-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 66,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-05",
+      "file": "pages/geo-mandala-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "A big fish mandala with rings of wedges and checker",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-06",
+      "file": "pages/geo-burst-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "A coral reef full of fish and sea plants, facing the other way",
-      "addedOn": "2026-12-18"
+      "regionCount": 58,
+      "alt": "A stained-glass sunburst with a shell in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-07",
+      "file": "pages/geo-patchwork-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "A 3 by 2 patchwork quilt of 5 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-08",
+      "file": "pages/geo-bands-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "whale-breach-03",
+      "file": "pages/whale-breach-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A whale leaps out of the sea with a big splash under the moon",
+      "addedOn": "2026-12-19"
     },
     {
       "id": "coral-reef-03",
       "file": "pages/coral-reef-03.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A coral reef full of fish and sea plants, inside a frame with bubbles in the corners",
-      "addedOn": "2026-12-18"
+      "regionCount": 96,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "submarine-01",
-      "file": "pages/submarine-01.svg",
+      "id": "turtle-glide-03",
+      "file": "pages/turtle-glide-03.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A yellow submarine exploring the deep sea",
-      "addedOn": "2026-12-18"
+      "regionCount": 73,
+      "alt": "A sea turtle and its little one glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "submarine-02",
-      "file": "pages/submarine-02.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A yellow submarine exploring the deep sea, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "submarine-03",
-      "file": "pages/submarine-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A yellow submarine exploring the deep sea, inside a frame with bubbles in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-01",
-      "file": "pages/mandala-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "A big heart mandala with rings of wedges and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-02",
-      "file": "pages/mandala-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 70,
-      "alt": "A big fish mandala with rings of petals and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-03",
-      "file": "pages/mandala-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 63,
-      "alt": "A big shell mandala with rings of checker and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-04",
-      "file": "pages/mandala-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A big fish mandala with rings of checker and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-05",
-      "file": "pages/mandala-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 78,
-      "alt": "A big shell mandala with rings of petals and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-06",
-      "file": "pages/mandala-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 61,
-      "alt": "A big heart mandala with rings of wedges and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-07",
-      "file": "pages/mandala-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "A big shell mandala with rings of checker and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-08",
-      "file": "pages/mandala-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 60,
-      "alt": "A big star mandala with rings of checker and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-09",
-      "file": "pages/mandala-09.svg",
+      "id": "octopus-garden-03",
+      "file": "pages/octopus-garden-03.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 92,
-      "alt": "A big star mandala with rings of teeth and teeth",
-      "addedOn": "2026-12-18"
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "mandala-10",
-      "file": "pages/mandala-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A big star mandala with rings of wedges and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-11",
-      "file": "pages/mandala-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 69,
-      "alt": "A big fish mandala with rings of teeth and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-12",
-      "file": "pages/mandala-12.svg",
+      "id": "dolphin-waves-03",
+      "file": "pages/dolphin-waves-03.svg",
       "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 75,
-      "alt": "A big starfish mandala with rings of petals and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-01",
-      "file": "pages/burst-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "A stained-glass sunburst with a shell in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-02",
-      "file": "pages/burst-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 50,
-      "alt": "A stained-glass sunburst with a bubble in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-03",
-      "file": "pages/burst-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a star in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-04",
-      "file": "pages/burst-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A stained-glass sunburst with a bubble in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-05",
-      "file": "pages/burst-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 50,
-      "alt": "A stained-glass sunburst with a bubble in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-06",
-      "file": "pages/burst-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a star in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-07",
-      "file": "pages/burst-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "A stained-glass sunburst with a starfish in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-08",
-      "file": "pages/burst-08.svg",
-      "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 49,
-      "alt": "A stained-glass sunburst with a heart in the middle",
-      "addedOn": "2026-12-18"
+      "alt": "Two dolphins leap over the waves in the moonlight",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-09",
-      "file": "pages/burst-09.svg",
+      "id": "submarine-trench-03",
+      "file": "pages/submarine-trench-03.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a shell in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 76,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-10",
-      "file": "pages/burst-10.svg",
+      "id": "lighthouse-bay-03",
+      "file": "pages/lighthouse-bay-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A striped lighthouse guides a little sailboat into the bay at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-03",
+      "file": "pages/tide-pool-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A crab and a starfish meet in a sparkling tide pool at dusk",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-03",
+      "file": "pages/seahorse-meadow-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 69,
+      "alt": "A curly seahorse and its baby in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-03",
+      "file": "pages/friendly-shark-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-03",
+      "file": "pages/penguin-dive-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "Penguins on the ice watch a friend dive into the sea at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-03",
+      "file": "pages/treasure-cove-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 94,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-09",
+      "file": "pages/geo-mandala-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A big shell mandala with rings of wedges and cells",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-10",
+      "file": "pages/geo-burst-10.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 30,
       "alt": "A stained-glass sunburst with a starfish in the middle",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-11",
-      "file": "pages/burst-11.svg",
+      "id": "geo-patchwork-11",
+      "file": "pages/geo-patchwork-11.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 51,
-      "alt": "A stained-glass sunburst with a fish in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 81,
+      "alt": "A 4 by 3 patchwork quilt of 10 pictures and patterns",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-12",
-      "file": "pages/burst-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a heart in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-01",
-      "file": "pages/patchwork-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A 3 by 2 patchwork quilt of 1 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-02",
-      "file": "pages/patchwork-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 55,
-      "alt": "A 4 by 3 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-03",
-      "file": "pages/patchwork-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 128,
-      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-04",
-      "file": "pages/patchwork-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 66,
-      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-05",
-      "file": "pages/patchwork-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 78,
-      "alt": "A 4 by 3 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-06",
-      "file": "pages/patchwork-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 115,
-      "alt": "A 5 by 4 patchwork quilt of 8 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-07",
-      "file": "pages/patchwork-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 26,
-      "alt": "A 3 by 2 patchwork quilt of 6 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-08",
-      "file": "pages/patchwork-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 79,
-      "alt": "A 4 by 3 patchwork quilt of 8 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-09",
-      "file": "pages/patchwork-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 158,
-      "alt": "A 5 by 4 patchwork quilt of 12 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-10",
-      "file": "pages/patchwork-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 28,
-      "alt": "A 3 by 2 patchwork quilt of 2 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-11",
-      "file": "pages/patchwork-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 72,
-      "alt": "A 4 by 3 patchwork quilt of 6 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-12",
-      "file": "pages/patchwork-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 171,
-      "alt": "A 5 by 4 patchwork quilt of 9 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-01",
-      "file": "pages/parade-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A parade of 3 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-02",
-      "file": "pages/parade-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 23,
-      "alt": "A parade of 4 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-03",
-      "file": "pages/parade-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "A parade of 5 big hearts under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-04",
-      "file": "pages/parade-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 15,
-      "alt": "A parade of 3 big shells under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-05",
-      "file": "pages/parade-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 23,
-      "alt": "A parade of 4 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-06",
-      "file": "pages/parade-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A parade of 5 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-07",
-      "file": "pages/parade-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "A parade of 3 big fishs under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-08",
-      "file": "pages/parade-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 39,
-      "alt": "A parade of 4 big fishs under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-09",
-      "file": "pages/parade-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "A parade of 5 big shells under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-10",
-      "file": "pages/parade-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 18,
-      "alt": "A parade of 3 big hearts under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-11",
-      "file": "pages/parade-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A parade of 4 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-12",
-      "file": "pages/parade-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 66,
-      "alt": "A parade of 5 big starfishs under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-01",
-      "file": "pages/bigscene-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 15,
-      "alt": "A big shell scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-02",
-      "file": "pages/bigscene-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "A big starfish scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-03",
-      "file": "pages/bigscene-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "A big starfish scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-04",
-      "file": "pages/bigscene-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A big bubble scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-05",
-      "file": "pages/bigscene-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 21,
-      "alt": "A big shell scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-06",
-      "file": "pages/bigscene-06.svg",
+      "id": "geo-bands-12",
+      "file": "pages/geo-bands-12.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 52,
-      "alt": "A big bubble scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-07",
-      "file": "pages/bigscene-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A big fish scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-08",
-      "file": "pages/bigscene-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 39,
-      "alt": "A big shell scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-09",
-      "file": "pages/bigscene-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 57,
-      "alt": "A big heart scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-10",
-      "file": "pages/bigscene-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A big bubble scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-11",
-      "file": "pages/bigscene-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A big shell scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-12",
-      "file": "pages/bigscene-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 49,
-      "alt": "A big star scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-01",
-      "file": "pages/bands-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 38,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-02",
-      "file": "pages/bands-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-03",
-      "file": "pages/bands-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 49,
       "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-04",
-      "file": "pages/bands-04.svg",
+      "id": "whale-breach-04",
+      "file": "pages/whale-breach-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 29,
+      "alt": "A whale leaps out of the sea with a big splash",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-05",
-      "file": "pages/bands-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 20,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-06",
-      "file": "pages/bands-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-07",
-      "file": "pages/bands-07.svg",
+      "id": "coral-reef-04",
+      "file": "pages/coral-reef-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 59,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "regionCount": 40,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-08",
-      "file": "pages/bands-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 60,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-09",
-      "file": "pages/bands-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-10",
-      "file": "pages/bands-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 18,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-11",
-      "file": "pages/bands-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-12",
-      "file": "pages/bands-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-01",
-      "file": "pages/trio-01.svg",
+      "id": "turtle-glide-04",
+      "file": "pages/turtle-glide-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 31,
-      "alt": "One giant heart with two medium hearts in a frame",
-      "addedOn": "2026-12-18"
+      "alt": "A sea turtle glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-02",
-      "file": "pages/trio-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 28,
-      "alt": "One giant bubble with two medium bubbles in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-03",
-      "file": "pages/trio-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "One giant star with two medium stars in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-04",
-      "file": "pages/trio-04.svg",
+      "id": "octopus-garden-04",
+      "file": "pages/octopus-garden-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "One giant fish with two medium fishs in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 35,
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-05",
-      "file": "pages/trio-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "One giant fish with two medium fishs in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-06",
-      "file": "pages/trio-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 26,
-      "alt": "One giant bubble with two medium bubbles in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-07",
-      "file": "pages/trio-07.svg",
+      "id": "dolphin-waves-04",
+      "file": "pages/dolphin-waves-04.svg",
       "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "One giant bubble with two medium bubbles in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-08",
-      "file": "pages/trio-08.svg",
-      "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 25,
-      "alt": "One giant shell with two medium shells in a frame",
-      "addedOn": "2026-12-18"
+      "alt": "Two dolphins leap over the waves",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-09",
-      "file": "pages/trio-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "One giant bubble with two medium bubbles in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-10",
-      "file": "pages/trio-10.svg",
+      "id": "submarine-trench-04",
+      "file": "pages/submarine-trench-04.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 23,
-      "alt": "One giant shell with two medium shells in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 42,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-11",
-      "file": "pages/trio-11.svg",
+      "id": "lighthouse-bay-04",
+      "file": "pages/lighthouse-bay-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 19,
+      "alt": "A striped lighthouse guides a little sailboat into the bay",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-04",
+      "file": "pages/tide-pool-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "A crab and a starfish meet in a sparkling tide pool",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-04",
+      "file": "pages/seahorse-meadow-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "A curly seahorse in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-04",
+      "file": "pages/friendly-shark-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-04",
+      "file": "pages/penguin-dive-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "Penguins on the ice watch a friend dive into the sea",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-04",
+      "file": "pages/treasure-cove-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-13",
+      "file": "pages/geo-mandala-13.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "A big fish mandala with rings of teeth and petals",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-14",
+      "file": "pages/geo-burst-14.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "One giant starfish with two medium starfishs in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 49,
+      "alt": "A stained-glass sunburst with a heart in the middle",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-12",
-      "file": "pages/trio-12.svg",
+      "id": "geo-patchwork-15",
+      "file": "pages/geo-patchwork-15.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "One giant shell with two medium shells in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 91,
+      "alt": "A 5 by 4 patchwork quilt of 15 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-16",
+      "file": "pages/geo-bands-16.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 24,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "whale-breach-05",
+      "file": "pages/whale-breach-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A whale leaps out of the sea with a big splash",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "coral-reef-05",
+      "file": "pages/coral-reef-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "turtle-glide-05",
+      "file": "pages/turtle-glide-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A sea turtle and its little one glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "octopus-garden-05",
+      "file": "pages/octopus-garden-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dolphin-waves-05",
+      "file": "pages/dolphin-waves-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "Two dolphins leap over the waves",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "submarine-trench-05",
+      "file": "pages/submarine-trench-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lighthouse-bay-05",
+      "file": "pages/lighthouse-bay-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "A striped lighthouse guides a little sailboat into the bay",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-05",
+      "file": "pages/tide-pool-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "A crab and a starfish meet in a sparkling tide pool",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-05",
+      "file": "pages/seahorse-meadow-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A curly seahorse and its baby in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-05",
+      "file": "pages/friendly-shark-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-05",
+      "file": "pages/penguin-dive-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "Penguins on the ice watch a friend dive into the sea",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-05",
+      "file": "pages/treasure-cove-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 66,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-17",
+      "file": "pages/geo-mandala-17.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 61,
+      "alt": "A big bubble mandala with rings of teeth and cells",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-18",
+      "file": "pages/geo-burst-18.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A stained-glass sunburst with a heart in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "whale-breach-06",
+      "file": "pages/whale-breach-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A whale leaps out of the sea with a big splash under the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "coral-reef-06",
+      "file": "pages/coral-reef-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 93,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "turtle-glide-06",
+      "file": "pages/turtle-glide-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "A sea turtle and its little one glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "octopus-garden-06",
+      "file": "pages/octopus-garden-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 94,
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dolphin-waves-06",
+      "file": "pages/dolphin-waves-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "Two dolphins leap over the waves in the moonlight",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "submarine-trench-06",
+      "file": "pages/submarine-trench-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 76,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lighthouse-bay-06",
+      "file": "pages/lighthouse-bay-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A striped lighthouse guides a little sailboat into the bay at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-06",
+      "file": "pages/tide-pool-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A crab and a starfish meet in a sparkling tide pool at dusk",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-06",
+      "file": "pages/seahorse-meadow-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "A curly seahorse and its baby in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-06",
+      "file": "pages/friendly-shark-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-06",
+      "file": "pages/penguin-dive-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "Penguins on the ice watch a friend dive into the sea at night",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-06",
+      "file": "pages/treasure-cove-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 93,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "whale-breach-07",
+      "file": "pages/whale-breach-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A whale leaps out of the sea with a big splash",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "coral-reef-07",
+      "file": "pages/coral-reef-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A crowd of striped reef fish over coral, anemones, and seagrass",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "turtle-glide-07",
+      "file": "pages/turtle-glide-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "A sea turtle glides over the seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "octopus-garden-07",
+      "file": "pages/octopus-garden-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A smiling octopus in its shell garden between the kelp",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "dolphin-waves-07",
+      "file": "pages/dolphin-waves-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 24,
+      "alt": "Two dolphins leap over the waves",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "submarine-trench-07",
+      "file": "pages/submarine-trench-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A submarine explores the deep and meets a friendly anglerfish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lighthouse-bay-07",
+      "file": "pages/lighthouse-bay-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 19,
+      "alt": "A striped lighthouse guides a little sailboat into the bay",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "tide-pool-07",
+      "file": "pages/tide-pool-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "A crab and a starfish meet in a sparkling tide pool",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "seahorse-meadow-07",
+      "file": "pages/seahorse-meadow-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "A curly seahorse in the waving seagrass meadow",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "friendly-shark-07",
+      "file": "pages/friendly-shark-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "A big smiling shark swims along with its little pilot fish",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "penguin-dive-07",
+      "file": "pages/penguin-dive-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "Penguins on the ice watch a friend dive into the sea",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "treasure-cove-07",
+      "file": "pages/treasure-cove-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "Curious fish discover a treasure chest spilling with pearls and coins",
+      "addedOn": "2026-12-19"
     }
   ],
   "stickers": [

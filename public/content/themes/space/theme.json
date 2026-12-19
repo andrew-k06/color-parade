@@ -3,7 +3,7 @@
   "id": "space",
   "kind": "collection",
   "name": "Space",
-  "contentVersion": "2026.12.2",
+  "contentVersion": "2026.12.3",
   "priority": 0,
   "skin": {
     "accent": "#3A86FF",
@@ -29,922 +29,922 @@
   ],
   "pages": [
     {
-      "id": "rocket-01",
-      "file": "pages/rocket-01.svg",
+      "id": "rocket-launch-01",
+      "file": "pages/rocket-launch-01.svg",
       "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 14,
-      "alt": "A rocket blasting off to the stars",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "rocket-02",
-      "file": "pages/rocket-02.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 14,
-      "alt": "A rocket blasting off to the stars, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "rocket-03",
-      "file": "pages/rocket-03.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "A rocket blasting off to the stars, inside a frame with ufos in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "ringed-planet-01",
-      "file": "pages/ringed-planet-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 13,
-      "alt": "A smiling planet with big rings",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "ringed-planet-02",
-      "file": "pages/ringed-planet-02.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 13,
-      "alt": "A smiling planet with big rings, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "ringed-planet-03",
-      "file": "pages/ringed-planet-03.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "A smiling planet with big rings, inside a frame with planets in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "astronaut-01",
-      "file": "pages/astronaut-01.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "An astronaut waving in space",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "astronaut-02",
-      "file": "pages/astronaut-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "An astronaut waving in space, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "astronaut-03",
-      "file": "pages/astronaut-03.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 29,
-      "alt": "An astronaut waving in space, inside a frame with moons in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "moon-base-01",
-      "file": "pages/moon-base-01.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A base on the moon with a flag and crater holes",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "moon-base-02",
-      "file": "pages/moon-base-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 19,
-      "alt": "A base on the moon with a flag and crater holes, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "moon-base-03",
-      "file": "pages/moon-base-03.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 28,
-      "alt": "A base on the moon with a flag and crater holes, inside a frame with planets in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "space-parade-01",
-      "file": "pages/space-parade-01.svg",
-      "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 30,
-      "alt": "Rockets, planets, and a comet parade across space",
-      "addedOn": "2026-12-18"
+      "alt": "A rocket lifting off beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "space-parade-02",
-      "file": "pages/space-parade-02.svg",
-      "difficulty": 3,
+      "id": "moonwalk-01",
+      "file": "pages/moonwalk-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "space-station-01",
+      "file": "pages/space-station-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "alien-picnic-01",
+      "file": "pages/alien-picnic-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "2 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-01",
+      "file": "pages/mars-rover-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "satellite-repair-01",
+      "file": "pages/satellite-repair-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-01",
+      "file": "pages/telescope-night-01.svg",
+      "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 30,
-      "alt": "Rockets, planets, and a comet parade across space, facing the other way",
-      "addedOn": "2026-12-18"
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "space-parade-03",
-      "file": "pages/space-parade-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "Rockets, planets, and a comet parade across space, inside a frame with suns in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "friendly-ufo-01",
-      "file": "pages/friendly-ufo-01.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A friendly alien waving from a flying saucer",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "friendly-ufo-02",
-      "file": "pages/friendly-ufo-02.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A friendly alien waving from a flying saucer, facing the other way",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "friendly-ufo-03",
-      "file": "pages/friendly-ufo-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 67,
-      "alt": "A friendly alien waving from a flying saucer, inside a frame with ufos in the corners",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-01",
-      "file": "pages/mandala-01.svg",
+      "id": "planet-parade-01",
+      "file": "pages/planet-parade-01.svg",
       "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 50,
-      "alt": "A big moon mandala with rings of petals and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-02",
-      "file": "pages/mandala-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 74,
-      "alt": "A big rocket mandala with rings of cells and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-03",
-      "file": "pages/mandala-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 78,
-      "alt": "A big planet mandala with rings of cells and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-04",
-      "file": "pages/mandala-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 48,
-      "alt": "A big planet mandala with rings of checker and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-05",
-      "file": "pages/mandala-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 38,
-      "alt": "A big star mandala with rings of checker and checker",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-06",
-      "file": "pages/mandala-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 74,
-      "alt": "A big ufo mandala with rings of cells and wedges",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-07",
-      "file": "pages/mandala-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 66,
-      "alt": "A big rocket mandala with rings of teeth and petals",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-08",
-      "file": "pages/mandala-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A big star mandala with rings of wedges and checker",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-09",
-      "file": "pages/mandala-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 82,
-      "alt": "A big sun mandala with rings of teeth and teeth",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-10",
-      "file": "pages/mandala-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "A big moon mandala with rings of teeth and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "mandala-11",
-      "file": "pages/mandala-11.svg",
-      "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 40,
-      "alt": "A big moon mandala with rings of cells and checker",
-      "addedOn": "2026-12-18"
+      "alt": "A parade of 4 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "mandala-12",
-      "file": "pages/mandala-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 85,
-      "alt": "A big ufo mandala with rings of wedges and cells",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-01",
-      "file": "pages/burst-01.svg",
+      "id": "comet-city-01",
+      "file": "pages/comet-city-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 35,
-      "alt": "A stained-glass sunburst with a rocket in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 42,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-02",
-      "file": "pages/burst-02.svg",
+      "id": "astro-dog-01",
+      "file": "pages/astro-dog-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-01",
+      "file": "pages/lunar-base-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-01",
+      "file": "pages/meteor-camping-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 38,
+      "alt": "Kids camping out to watch 2 shooting stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-01",
+      "file": "pages/geo-mandala-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "A big star mandala with rings of teeth and checker",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-02",
+      "file": "pages/geo-burst-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 49,
-      "alt": "A stained-glass sunburst with a sun in the middle",
-      "addedOn": "2026-12-18"
+      "alt": "A stained-glass sunburst with a moon in the middle",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-03",
-      "file": "pages/burst-03.svg",
+      "id": "geo-patchwork-03",
+      "file": "pages/geo-patchwork-03.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a moon in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 123,
+      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-04",
-      "file": "pages/burst-04.svg",
+      "id": "geo-bands-04",
+      "file": "pages/geo-bands-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "rocket-launch-02",
+      "file": "pages/rocket-launch-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A rocket ready to launch beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "moonwalk-02",
+      "file": "pages/moonwalk-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "space-station-02",
+      "file": "pages/space-station-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 53,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "alien-picnic-02",
+      "file": "pages/alien-picnic-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 100,
+      "alt": "3 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-02",
+      "file": "pages/mars-rover-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "satellite-repair-02",
+      "file": "pages/satellite-repair-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-02",
+      "file": "pages/telescope-night-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "planet-parade-02",
+      "file": "pages/planet-parade-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 38,
+      "alt": "A parade of 4 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "comet-city-02",
+      "file": "pages/comet-city-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "astro-dog-02",
+      "file": "pages/astro-dog-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-02",
+      "file": "pages/lunar-base-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-02",
+      "file": "pages/meteor-camping-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "Kids camping out to watch 3 shooting stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-05",
+      "file": "pages/geo-mandala-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 61,
+      "alt": "A big rocket mandala with rings of teeth and petals",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-06",
+      "file": "pages/geo-burst-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A stained-glass sunburst with a planet in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-patchwork-07",
+      "file": "pages/geo-patchwork-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-08",
+      "file": "pages/geo-bands-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "rocket-launch-03",
+      "file": "pages/rocket-launch-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A rocket ready to launch beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "moonwalk-03",
+      "file": "pages/moonwalk-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 67,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "space-station-03",
+      "file": "pages/space-station-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "alien-picnic-03",
+      "file": "pages/alien-picnic-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 106,
+      "alt": "3 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-03",
+      "file": "pages/mars-rover-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "satellite-repair-03",
+      "file": "pages/satellite-repair-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-03",
+      "file": "pages/telescope-night-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 53,
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "planet-parade-03",
+      "file": "pages/planet-parade-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A parade of 5 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "comet-city-03",
+      "file": "pages/comet-city-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "astro-dog-03",
+      "file": "pages/astro-dog-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 69,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-03",
+      "file": "pages/lunar-base-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 76,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-03",
+      "file": "pages/meteor-camping-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 76,
+      "alt": "Kids camping out to watch 4 shooting stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-09",
+      "file": "pages/geo-mandala-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "A big sun mandala with rings of cells and teeth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-10",
+      "file": "pages/geo-burst-10.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 35,
       "alt": "A stained-glass sunburst with a rocket in the middle",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-05",
-      "file": "pages/burst-05.svg",
+      "id": "geo-patchwork-11",
+      "file": "pages/geo-patchwork-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 57,
+      "alt": "A 4 by 3 patchwork quilt of 9 pictures and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-bands-12",
+      "file": "pages/geo-bands-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 57,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "rocket-launch-04",
+      "file": "pages/rocket-launch-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 29,
+      "alt": "A rocket lifting off beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "moonwalk-04",
+      "file": "pages/moonwalk-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "space-station-04",
+      "file": "pages/space-station-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "alien-picnic-04",
+      "file": "pages/alien-picnic-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 75,
+      "alt": "2 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-04",
+      "file": "pages/mars-rover-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "satellite-repair-04",
+      "file": "pages/satellite-repair-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-04",
+      "file": "pages/telescope-night-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "planet-parade-04",
+      "file": "pages/planet-parade-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A parade of 4 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "comet-city-04",
+      "file": "pages/comet-city-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "astro-dog-04",
+      "file": "pages/astro-dog-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 38,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-04",
+      "file": "pages/lunar-base-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-04",
+      "file": "pages/meteor-camping-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "Kids camping out to watch 2 shooting stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-13",
+      "file": "pages/geo-mandala-13.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "A big planet mandala with rings of wedges and petals",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-14",
+      "file": "pages/geo-burst-14.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 50,
       "alt": "A stained-glass sunburst with a planet in the middle",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-06",
-      "file": "pages/burst-06.svg",
+      "id": "geo-patchwork-15",
+      "file": "pages/geo-patchwork-15.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a sun in the middle",
-      "addedOn": "2026-12-18"
+      "regionCount": 131,
+      "alt": "A 5 by 4 patchwork quilt of 14 pictures and patterns",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "burst-07",
-      "file": "pages/burst-07.svg",
+      "id": "geo-bands-16",
+      "file": "pages/geo-bands-16.svg",
       "difficulty": 1,
       "orientation": "landscape",
       "regionCount": 30,
-      "alt": "A stained-glass sunburst with a moon in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-08",
-      "file": "pages/burst-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 54,
-      "alt": "A stained-glass sunburst with a rocket in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-09",
-      "file": "pages/burst-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 58,
-      "alt": "A stained-glass sunburst with a sun in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-10",
-      "file": "pages/burst-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "A stained-glass sunburst with a star in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-11",
-      "file": "pages/burst-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 53,
-      "alt": "A stained-glass sunburst with a ufo in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "burst-12",
-      "file": "pages/burst-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 63,
-      "alt": "A stained-glass sunburst with a rocket in the middle",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-01",
-      "file": "pages/patchwork-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-02",
-      "file": "pages/patchwork-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 62,
-      "alt": "A 4 by 3 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-03",
-      "file": "pages/patchwork-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 141,
-      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-04",
-      "file": "pages/patchwork-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 49,
-      "alt": "A 3 by 2 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-05",
-      "file": "pages/patchwork-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 101,
-      "alt": "A 4 by 3 patchwork quilt of 8 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-06",
-      "file": "pages/patchwork-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 128,
-      "alt": "A 5 by 4 patchwork quilt of 12 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-07",
-      "file": "pages/patchwork-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 63,
-      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-08",
-      "file": "pages/patchwork-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 90,
-      "alt": "A 4 by 3 patchwork quilt of 5 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-09",
-      "file": "pages/patchwork-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 137,
-      "alt": "A 5 by 4 patchwork quilt of 8 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-10",
-      "file": "pages/patchwork-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 52,
-      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-11",
-      "file": "pages/patchwork-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 70,
-      "alt": "A 4 by 3 patchwork quilt of 9 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "patchwork-12",
-      "file": "pages/patchwork-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 118,
-      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-01",
-      "file": "pages/parade-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 34,
-      "alt": "A parade of 3 big ufos under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-02",
-      "file": "pages/parade-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A parade of 4 big ufos under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-03",
-      "file": "pages/parade-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 39,
-      "alt": "A parade of 5 big suns under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-04",
-      "file": "pages/parade-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 17,
-      "alt": "A parade of 3 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-05",
-      "file": "pages/parade-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 47,
-      "alt": "A parade of 4 big rockets under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-06",
-      "file": "pages/parade-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 65,
-      "alt": "A parade of 5 big ufos under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-07",
-      "file": "pages/parade-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 28,
-      "alt": "A parade of 3 big planets under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-08",
-      "file": "pages/parade-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A parade of 4 big rockets under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-09",
-      "file": "pages/parade-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "A parade of 5 big moons under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-10",
-      "file": "pages/parade-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 17,
-      "alt": "A parade of 3 big moons under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-11",
-      "file": "pages/parade-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 34,
-      "alt": "A parade of 4 big planets under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "parade-12",
-      "file": "pages/parade-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 51,
-      "alt": "A parade of 5 big stars under bunting flags",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-01",
-      "file": "pages/bigscene-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 41,
-      "alt": "A big rocket scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-02",
-      "file": "pages/bigscene-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 46,
-      "alt": "A big planet scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-03",
-      "file": "pages/bigscene-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "A big ufo scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-04",
-      "file": "pages/bigscene-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 30,
-      "alt": "A big sun scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-05",
-      "file": "pages/bigscene-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A big sun scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-06",
-      "file": "pages/bigscene-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 53,
-      "alt": "A big rocket scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-07",
-      "file": "pages/bigscene-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 25,
-      "alt": "A big star scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-08",
-      "file": "pages/bigscene-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 38,
-      "alt": "A big moon scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-09",
-      "file": "pages/bigscene-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 70,
-      "alt": "A big moon scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-10",
-      "file": "pages/bigscene-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 16,
-      "alt": "A big moon scene with 3 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-11",
-      "file": "pages/bigscene-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 39,
-      "alt": "A big sun scene with 4 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bigscene-12",
-      "file": "pages/bigscene-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 48,
-      "alt": "A big rocket scene with 6 friends under a wavy sky",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-01",
-      "file": "pages/bands-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 57,
       "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "bands-02",
-      "file": "pages/bands-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 32,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-03",
-      "file": "pages/bands-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 37,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-04",
-      "file": "pages/bands-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 69,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-05",
-      "file": "pages/bands-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 44,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-06",
-      "file": "pages/bands-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-07",
-      "file": "pages/bands-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 22,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-08",
-      "file": "pages/bands-08.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-09",
-      "file": "pages/bands-09.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 36,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-10",
-      "file": "pages/bands-10.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "4 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-11",
-      "file": "pages/bands-11.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 86,
-      "alt": "5 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "bands-12",
-      "file": "pages/bands-12.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 46,
-      "alt": "6 wide stripes of shapes and patterns",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-01",
-      "file": "pages/trio-01.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "One giant ufo with two medium ufos in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-02",
-      "file": "pages/trio-02.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 40,
-      "alt": "One giant star with two medium stars in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-03",
-      "file": "pages/trio-03.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 50,
-      "alt": "One giant rocket with two medium rockets in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-04",
-      "file": "pages/trio-04.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "One giant sun with two medium suns in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-05",
-      "file": "pages/trio-05.svg",
-      "difficulty": 2,
-      "orientation": "landscape",
-      "regionCount": 42,
-      "alt": "One giant ufo with two medium ufos in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-06",
-      "file": "pages/trio-06.svg",
-      "difficulty": 3,
-      "orientation": "landscape",
-      "regionCount": 45,
-      "alt": "One giant planet with two medium planets in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-07",
-      "file": "pages/trio-07.svg",
-      "difficulty": 1,
-      "orientation": "landscape",
-      "regionCount": 24,
-      "alt": "One giant sun with two medium suns in a frame",
-      "addedOn": "2026-12-18"
-    },
-    {
-      "id": "trio-08",
-      "file": "pages/trio-08.svg",
+      "id": "rocket-launch-05",
+      "file": "pages/rocket-launch-05.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 35,
-      "alt": "One giant sun with two medium suns in a frame",
-      "addedOn": "2026-12-18"
+      "alt": "A rocket ready to launch beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-09",
-      "file": "pages/trio-09.svg",
-      "difficulty": 3,
+      "id": "moonwalk-05",
+      "file": "pages/moonwalk-05.svg",
+      "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "One giant ufo with two medium ufos in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 48,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-10",
-      "file": "pages/trio-10.svg",
-      "difficulty": 1,
+      "id": "space-station-05",
+      "file": "pages/space-station-05.svg",
+      "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 43,
-      "alt": "One giant ufo with two medium ufos in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 54,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-11",
-      "file": "pages/trio-11.svg",
+      "id": "alien-picnic-05",
+      "file": "pages/alien-picnic-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 99,
+      "alt": "3 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-05",
+      "file": "pages/mars-rover-05.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 41,
-      "alt": "One giant planet with two medium planets in a frame",
-      "addedOn": "2026-12-18"
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
     },
     {
-      "id": "trio-12",
-      "file": "pages/trio-12.svg",
+      "id": "satellite-repair-05",
+      "file": "pages/satellite-repair-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 57,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-05",
+      "file": "pages/telescope-night-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "planet-parade-05",
+      "file": "pages/planet-parade-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 38,
+      "alt": "A parade of 4 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "comet-city-05",
+      "file": "pages/comet-city-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "astro-dog-05",
+      "file": "pages/astro-dog-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-05",
+      "file": "pages/lunar-base-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-05",
+      "file": "pages/meteor-camping-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "Kids camping out to watch 3 shooting stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-mandala-17",
+      "file": "pages/geo-mandala-17.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "A big sun mandala with rings of wedges and checker",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "geo-burst-18",
+      "file": "pages/geo-burst-18.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 31,
-      "alt": "One giant star with two medium stars in a frame",
-      "addedOn": "2026-12-18"
+      "regionCount": 58,
+      "alt": "A stained-glass sunburst with a moon in the middle",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "rocket-launch-06",
+      "file": "pages/rocket-launch-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A rocket ready to launch beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "moonwalk-06",
+      "file": "pages/moonwalk-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 68,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "space-station-06",
+      "file": "pages/space-station-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 73,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "alien-picnic-06",
+      "file": "pages/alien-picnic-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 107,
+      "alt": "3 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-06",
+      "file": "pages/mars-rover-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "satellite-repair-06",
+      "file": "pages/satellite-repair-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-06",
+      "file": "pages/telescope-night-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "planet-parade-06",
+      "file": "pages/planet-parade-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 53,
+      "alt": "A parade of 5 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "comet-city-06",
+      "file": "pages/comet-city-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 69,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "astro-dog-06",
+      "file": "pages/astro-dog-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 68,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-06",
+      "file": "pages/lunar-base-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 77,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-06",
+      "file": "pages/meteor-camping-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 78,
+      "alt": "Kids camping out to watch 4 shooting stars",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "rocket-launch-07",
+      "file": "pages/rocket-launch-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A rocket lifting off beside the gantry tower, smoke billowing",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "moonwalk-07",
+      "file": "pages/moonwalk-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "An astronaut planting a flag on the crater-pocked moon with Earth overhead",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "space-station-07",
+      "file": "pages/space-station-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "An astronaut floating on a tether beside the space station above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "alien-picnic-07",
+      "file": "pages/alien-picnic-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 74,
+      "alt": "2 friendly aliens having a picnic beside their saucer",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "mars-rover-07",
+      "file": "pages/mars-rover-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A six-wheeled rover exploring rocky Mars under two little moons",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "satellite-repair-07",
+      "file": "pages/satellite-repair-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "An astronaut fixing a big satellite with a wrench high above Earth",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "telescope-night-07",
+      "file": "pages/telescope-night-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A kid on the rooftop watching a comet through a telescope",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "planet-parade-07",
+      "file": "pages/planet-parade-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A parade of 4 planets lined up from the sun, with a little rocket flying past",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "comet-city-07",
+      "file": "pages/comet-city-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A bright comet streaking over the sleeping city skyline",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "astro-dog-07",
+      "file": "pages/astro-dog-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "A space dog in a helmet finding a star and a bone on the moon",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "lunar-base-07",
+      "file": "pages/lunar-base-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "An astronaut waving outside the lunar base domes",
+      "addedOn": "2026-12-19"
+    },
+    {
+      "id": "meteor-camping-07",
+      "file": "pages/meteor-camping-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "Kids camping out to watch 2 shooting stars",
+      "addedOn": "2026-12-19"
     }
   ],
   "stickers": [
