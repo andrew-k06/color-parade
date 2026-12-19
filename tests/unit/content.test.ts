@@ -22,7 +22,12 @@ describe('generated content', () => {
       const json = JSON.parse(readFileSync(join(THEMES_DIR, id, 'theme.json'), 'utf8'))
       const parsed = themeSchema.parse(json)
       expect(parsed.id).toBe(id)
-      expect(parsed.pages.length).toBe(6)
+      expect(parsed.pages.length).toBeGreaterThanOrEqual(100)
+      for (const d of [1, 2, 3] as const) {
+        expect(parsed.pages.filter((p) => p.difficulty === d).length).toBeGreaterThanOrEqual(30)
+      }
+      const ids = new Set(parsed.pages.map((p) => p.id))
+      expect(ids.size).toBe(parsed.pages.length)
       expect(parsed.stickers.length).toBe(6)
       if (parsed.kind === 'holiday') expect(parsed.schedule).toBeDefined()
       else expect(parsed.schedule).toBeUndefined()

@@ -3,7 +3,7 @@
   "id": "valentines",
   "kind": "holiday",
   "name": "Valentine's Day",
-  "contentVersion": "2026.12.1",
+  "contentVersion": "2026.12.2",
   "priority": 50,
   "schedule": {
     "type": "fixed",
@@ -34,57 +34,921 @@
   ],
   "pages": [
     {
-      "id": "big-heart",
-      "file": "pages/big-heart.svg",
+      "id": "big-heart-01",
+      "file": "pages/big-heart-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 10,
+      "regionCount": 9,
       "alt": "A big heart surrounded by little hearts",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "love-bug",
-      "file": "pages/love-bug.svg",
+      "id": "big-heart-02",
+      "file": "pages/big-heart-02.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 14,
+      "regionCount": 9,
+      "alt": "A big heart surrounded by little hearts, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "big-heart-03",
+      "file": "pages/big-heart-03.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 22,
+      "alt": "A big heart surrounded by little hearts, inside a frame with balloons in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-bug-01",
+      "file": "pages/love-bug-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 31,
       "alt": "A happy ladybug with heart spots",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "flower-bouquet",
-      "file": "pages/flower-bouquet.svg",
+      "id": "love-bug-02",
+      "file": "pages/love-bug-02.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "A happy ladybug with heart spots, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-bug-03",
+      "file": "pages/love-bug-03.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "A happy ladybug with heart spots, inside a frame with stars in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "flower-bouquet-01",
+      "file": "pages/flower-bouquet-01.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 32,
+      "regionCount": 35,
       "alt": "A bouquet of flowers tied with a bow",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "valentine-card",
-      "file": "pages/valentine-card.svg",
+      "id": "flower-bouquet-02",
+      "file": "pages/flower-bouquet-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 28,
+      "regionCount": 35,
+      "alt": "A bouquet of flowers tied with a bow, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "flower-bouquet-03",
+      "file": "pages/flower-bouquet-03.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A bouquet of flowers tied with a bow, inside a frame with stars in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "valentine-card-01",
+      "file": "pages/valentine-card-01.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 13,
       "alt": "A valentine card popping out of an envelope",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "heart-butterflies",
-      "file": "pages/heart-butterflies.svg",
+      "id": "valentine-card-02",
+      "file": "pages/valentine-card-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 13,
+      "alt": "A valentine card popping out of an envelope, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "valentine-card-03",
+      "file": "pages/valentine-card-03.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A valentine card popping out of an envelope, inside a frame with flowers in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "heart-butterflies-01",
+      "file": "pages/heart-butterflies-01.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 56,
+      "regionCount": 62,
       "alt": "Butterflies with heart wings in a garden",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "love-town",
-      "file": "pages/love-town.svg",
+      "id": "heart-butterflies-02",
+      "file": "pages/heart-butterflies-02.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 62,
+      "alt": "Butterflies with heart wings in a garden, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "heart-butterflies-03",
+      "file": "pages/heart-butterflies-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 76,
+      "alt": "Butterflies with heart wings in a garden, inside a frame with balloons in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-town-01",
+      "file": "pages/love-town-01.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 31,
       "alt": "A street of houses decorated with hearts",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-town-02",
+      "file": "pages/love-town-02.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "A street of houses decorated with hearts, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "love-town-03",
+      "file": "pages/love-town-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "A street of houses decorated with hearts, inside a frame with candys in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-01",
+      "file": "pages/mandala-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A big flower mandala with rings of checker and petals",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-02",
+      "file": "pages/mandala-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "A big flower mandala with rings of teeth and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-03",
+      "file": "pages/mandala-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A big star mandala with rings of petals and teeth",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-04",
+      "file": "pages/mandala-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A big candy mandala with rings of cells and checker",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-05",
+      "file": "pages/mandala-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A big star mandala with rings of cells and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-06",
+      "file": "pages/mandala-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A big heart mandala with rings of wedges and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-07",
+      "file": "pages/mandala-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A big flower mandala with rings of cells and petals",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-08",
+      "file": "pages/mandala-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "A big flower mandala with rings of checker and teeth",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-09",
+      "file": "pages/mandala-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 86,
+      "alt": "A big butterfly mandala with rings of cells and petals",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-10",
+      "file": "pages/mandala-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 25,
+      "alt": "A big star mandala with rings of wedges and checker",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-11",
+      "file": "pages/mandala-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "A big balloon mandala with rings of cells and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-12",
+      "file": "pages/mandala-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "A big heart mandala with rings of checker and cells",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-01",
+      "file": "pages/burst-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A stained-glass sunburst with a star in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-02",
+      "file": "pages/burst-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A stained-glass sunburst with a flower in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-03",
+      "file": "pages/burst-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-04",
+      "file": "pages/burst-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-05",
+      "file": "pages/burst-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A stained-glass sunburst with a balloon in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-06",
+      "file": "pages/burst-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-07",
+      "file": "pages/burst-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "A stained-glass sunburst with a balloon in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-08",
+      "file": "pages/burst-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A stained-glass sunburst with a candy in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-09",
+      "file": "pages/burst-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 60,
+      "alt": "A stained-glass sunburst with a balloon in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-10",
+      "file": "pages/burst-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-11",
+      "file": "pages/burst-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 55,
+      "alt": "A stained-glass sunburst with a flower in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-12",
+      "file": "pages/burst-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A stained-glass sunburst with a heart in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-01",
+      "file": "pages/patchwork-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A 3 by 2 patchwork quilt of 6 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-02",
+      "file": "pages/patchwork-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 80,
+      "alt": "A 4 by 3 patchwork quilt of 6 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-03",
+      "file": "pages/patchwork-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 148,
+      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-04",
+      "file": "pages/patchwork-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-05",
+      "file": "pages/patchwork-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 107,
+      "alt": "A 4 by 3 patchwork quilt of 7 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-06",
+      "file": "pages/patchwork-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 163,
+      "alt": "A 5 by 4 patchwork quilt of 8 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-07",
+      "file": "pages/patchwork-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "A 3 by 2 patchwork quilt of 5 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-08",
+      "file": "pages/patchwork-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 78,
+      "alt": "A 4 by 3 patchwork quilt of 7 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-09",
+      "file": "pages/patchwork-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 144,
+      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-10",
+      "file": "pages/patchwork-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-11",
+      "file": "pages/patchwork-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 103,
+      "alt": "A 4 by 3 patchwork quilt of 6 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-12",
+      "file": "pages/patchwork-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 144,
+      "alt": "A 5 by 4 patchwork quilt of 11 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-01",
+      "file": "pages/parade-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 17,
+      "alt": "A parade of 3 big candys under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-02",
+      "file": "pages/parade-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "A parade of 4 big balloons under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-03",
+      "file": "pages/parade-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "A parade of 5 big hearts under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-04",
+      "file": "pages/parade-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 19,
+      "alt": "A parade of 3 big hearts under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-05",
+      "file": "pages/parade-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "A parade of 4 big stars under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-06",
+      "file": "pages/parade-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "A parade of 5 big hearts under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-07",
+      "file": "pages/parade-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 25,
+      "alt": "A parade of 3 big balloons under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-08",
+      "file": "pages/parade-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 24,
+      "alt": "A parade of 4 big hearts under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-09",
+      "file": "pages/parade-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A parade of 5 big stars under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-10",
+      "file": "pages/parade-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 45,
+      "alt": "A parade of 3 big butterflys under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-11",
+      "file": "pages/parade-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 67,
+      "alt": "A parade of 4 big flowers under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-12",
+      "file": "pages/parade-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 96,
+      "alt": "A parade of 5 big flowers under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-01",
+      "file": "pages/bigscene-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 41,
+      "alt": "A big flower scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-02",
+      "file": "pages/bigscene-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A big heart scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-03",
+      "file": "pages/bigscene-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "A big heart scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-04",
+      "file": "pages/bigscene-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 40,
+      "alt": "A big star scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-05",
+      "file": "pages/bigscene-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A big butterfly scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-06",
+      "file": "pages/bigscene-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 58,
+      "alt": "A big candy scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-07",
+      "file": "pages/bigscene-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A big flower scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-08",
+      "file": "pages/bigscene-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 22,
+      "alt": "A big candy scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-09",
+      "file": "pages/bigscene-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A big heart scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-10",
+      "file": "pages/bigscene-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 18,
+      "alt": "A big star scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-11",
+      "file": "pages/bigscene-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "A big candy scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-12",
+      "file": "pages/bigscene-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 97,
+      "alt": "A big balloon scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-01",
+      "file": "pages/bands-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-02",
+      "file": "pages/bands-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 21,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-03",
+      "file": "pages/bands-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-04",
+      "file": "pages/bands-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-05",
+      "file": "pages/bands-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 57,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-06",
+      "file": "pages/bands-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 29,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-07",
+      "file": "pages/bands-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-08",
+      "file": "pages/bands-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-09",
+      "file": "pages/bands-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-10",
+      "file": "pages/bands-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 30,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-11",
+      "file": "pages/bands-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-12",
+      "file": "pages/bands-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-01",
+      "file": "pages/trio-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "One giant balloon with two medium balloons in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-02",
+      "file": "pages/trio-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "One giant balloon with two medium balloons in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-03",
+      "file": "pages/trio-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 31,
+      "alt": "One giant heart with two medium hearts in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-04",
+      "file": "pages/trio-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 29,
+      "alt": "One giant candy with two medium candys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-05",
+      "file": "pages/trio-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 32,
+      "alt": "One giant candy with two medium candys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-06",
+      "file": "pages/trio-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "One giant flower with two medium flowers in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-07",
+      "file": "pages/trio-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "One giant candy with two medium candys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-08",
+      "file": "pages/trio-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "One giant flower with two medium flowers in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-09",
+      "file": "pages/trio-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "One giant heart with two medium hearts in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-10",
+      "file": "pages/trio-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "One giant candy with two medium candys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-11",
+      "file": "pages/trio-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "One giant butterfly with two medium butterflys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-12",
+      "file": "pages/trio-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "One giant butterfly with two medium butterflys in a frame",
       "addedOn": "2026-12-18"
     }
   ],

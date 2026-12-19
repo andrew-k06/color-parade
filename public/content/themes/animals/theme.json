@@ -3,7 +3,7 @@
   "id": "animals",
   "kind": "collection",
   "name": "Animals",
-  "contentVersion": "2026.12.1",
+  "contentVersion": "2026.12.2",
   "priority": 0,
   "skin": {
     "accent": "#FFB347",
@@ -29,57 +29,921 @@
   ],
   "pages": [
     {
-      "id": "lion",
-      "file": "pages/lion.svg",
+      "id": "lion-01",
+      "file": "pages/lion-01.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 12,
+      "regionCount": 21,
       "alt": "A smiling lion with a big mane",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "elephant",
-      "file": "pages/elephant.svg",
+      "id": "lion-02",
+      "file": "pages/lion-02.svg",
       "difficulty": 1,
       "orientation": "landscape",
-      "regionCount": 14,
+      "regionCount": 21,
+      "alt": "A smiling lion with a big mane, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "lion-03",
+      "file": "pages/lion-03.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A smiling lion with a big mane, inside a frame with butterflys in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "elephant-01",
+      "file": "pages/elephant-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 28,
       "alt": "A happy elephant spraying water",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "giraffe",
-      "file": "pages/giraffe.svg",
+      "id": "elephant-02",
+      "file": "pages/elephant-02.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A happy elephant spraying water, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "elephant-03",
+      "file": "pages/elephant-03.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 61,
+      "alt": "A happy elephant spraying water, inside a frame with butterflys in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "giraffe-01",
+      "file": "pages/giraffe-01.svg",
       "difficulty": 2,
       "orientation": "landscape",
-      "regionCount": 30,
+      "regionCount": 28,
       "alt": "A tall giraffe eating leaves",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "panda-bamboo",
-      "file": "pages/panda-bamboo.svg",
+      "id": "giraffe-02",
+      "file": "pages/giraffe-02.svg",
       "difficulty": 2,
       "orientation": "landscape",
       "regionCount": 28,
+      "alt": "A tall giraffe eating leaves, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "giraffe-03",
+      "file": "pages/giraffe-03.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A tall giraffe eating leaves, inside a frame with paws in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "panda-bamboo-01",
+      "file": "pages/panda-bamboo-01.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 20,
       "alt": "A panda munching bamboo",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "owl-night",
-      "file": "pages/owl-night.svg",
+      "id": "panda-bamboo-02",
+      "file": "pages/panda-bamboo-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 20,
+      "alt": "A panda munching bamboo, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "panda-bamboo-03",
+      "file": "pages/panda-bamboo-03.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 29,
+      "alt": "A panda munching bamboo, inside a frame with apples in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "owl-night-01",
+      "file": "pages/owl-night-01.svg",
       "difficulty": 3,
       "orientation": "landscape",
-      "regionCount": 54,
+      "regionCount": 42,
       "alt": "A wise owl on a branch under the moon",
       "addedOn": "2026-12-18"
     },
     {
-      "id": "jungle-friends",
-      "file": "pages/jungle-friends.svg",
+      "id": "owl-night-02",
+      "file": "pages/owl-night-02.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A wise owl on a branch under the moon, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "owl-night-03",
+      "file": "pages/owl-night-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 48,
+      "alt": "A wise owl on a branch under the moon, inside a frame with suns in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "jungle-friends-01",
+      "file": "pages/jungle-friends-01.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "A monkey, parrot, and snake in the jungle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "jungle-friends-02",
+      "file": "pages/jungle-friends-02.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "A monkey, parrot, and snake in the jungle, facing the other way",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "jungle-friends-03",
+      "file": "pages/jungle-friends-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A monkey, parrot, and snake in the jungle, inside a frame with suns in the corners",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-01",
+      "file": "pages/mandala-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 42,
+      "alt": "A big sun mandala with rings of wedges and petals",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-02",
+      "file": "pages/mandala-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A big apple mandala with rings of wedges and checker",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-03",
+      "file": "pages/mandala-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 67,
+      "alt": "A big apple mandala with rings of wedges and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-04",
+      "file": "pages/mandala-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "A big paw mandala with rings of wedges and cells",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-05",
+      "file": "pages/mandala-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 54,
+      "alt": "A big sun mandala with rings of petals and petals",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-06",
+      "file": "pages/mandala-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 65,
+      "alt": "A big sun mandala with rings of petals and cells",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-07",
+      "file": "pages/mandala-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A big butterfly mandala with rings of petals and cells",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-08",
+      "file": "pages/mandala-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A big flower mandala with rings of wedges and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-09",
+      "file": "pages/mandala-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 72,
+      "alt": "A big heart mandala with rings of cells and teeth",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-10",
+      "file": "pages/mandala-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 53,
+      "alt": "A big paw mandala with rings of cells and petals",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-11",
+      "file": "pages/mandala-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 52,
+      "alt": "A big apple mandala with rings of cells and wedges",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "mandala-12",
+      "file": "pages/mandala-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 86,
+      "alt": "A big paw mandala with rings of teeth and checker",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-01",
+      "file": "pages/burst-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-02",
+      "file": "pages/burst-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A stained-glass sunburst with a heart in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-03",
+      "file": "pages/burst-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "A stained-glass sunburst with a apple in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-04",
+      "file": "pages/burst-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-05",
+      "file": "pages/burst-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A stained-glass sunburst with a heart in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-06",
+      "file": "pages/burst-06.svg",
       "difficulty": 3,
       "orientation": "landscape",
       "regionCount": 62,
-      "alt": "A monkey, parrot, and snake in the jungle",
+      "alt": "A stained-glass sunburst with a paw in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-07",
+      "file": "pages/burst-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-08",
+      "file": "pages/burst-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 49,
+      "alt": "A stained-glass sunburst with a heart in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-09",
+      "file": "pages/burst-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "A stained-glass sunburst with a flower in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-10",
+      "file": "pages/burst-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A stained-glass sunburst with a butterfly in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-11",
+      "file": "pages/burst-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "A stained-glass sunburst with a apple in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "burst-12",
+      "file": "pages/burst-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 64,
+      "alt": "A stained-glass sunburst with a flower in the middle",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-01",
+      "file": "pages/patchwork-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 53,
+      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-02",
+      "file": "pages/patchwork-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 95,
+      "alt": "A 4 by 3 patchwork quilt of 5 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-03",
+      "file": "pages/patchwork-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 144,
+      "alt": "A 5 by 4 patchwork quilt of 12 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-04",
+      "file": "pages/patchwork-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 61,
+      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-05",
+      "file": "pages/patchwork-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 115,
+      "alt": "A 4 by 3 patchwork quilt of 8 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-06",
+      "file": "pages/patchwork-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 137,
+      "alt": "A 5 by 4 patchwork quilt of 10 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-07",
+      "file": "pages/patchwork-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A 3 by 2 patchwork quilt of 4 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-08",
+      "file": "pages/patchwork-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 63,
+      "alt": "A 4 by 3 patchwork quilt of 9 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-09",
+      "file": "pages/patchwork-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 120,
+      "alt": "A 5 by 4 patchwork quilt of 9 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-10",
+      "file": "pages/patchwork-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "A 3 by 2 patchwork quilt of 3 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-11",
+      "file": "pages/patchwork-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 121,
+      "alt": "A 4 by 3 patchwork quilt of 4 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "patchwork-12",
+      "file": "pages/patchwork-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 153,
+      "alt": "A 5 by 4 patchwork quilt of 7 pictures and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-01",
+      "file": "pages/parade-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 26,
+      "alt": "A parade of 3 big paws under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-02",
+      "file": "pages/parade-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "A parade of 4 big paws under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-03",
+      "file": "pages/parade-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 61,
+      "alt": "A parade of 5 big paws under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-04",
+      "file": "pages/parade-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "A parade of 3 big butterflys under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-05",
+      "file": "pages/parade-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 25,
+      "alt": "A parade of 4 big suns under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-06",
+      "file": "pages/parade-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "A parade of 5 big hearts under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-07",
+      "file": "pages/parade-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A parade of 3 big flowers under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-08",
+      "file": "pages/parade-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 24,
+      "alt": "A parade of 4 big apples under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-09",
+      "file": "pages/parade-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 51,
+      "alt": "A parade of 5 big suns under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-10",
+      "file": "pages/parade-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A parade of 3 big paws under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-11",
+      "file": "pages/parade-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "A parade of 4 big flowers under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "parade-12",
+      "file": "pages/parade-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 106,
+      "alt": "A parade of 5 big flowers under bunting flags",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-01",
+      "file": "pages/bigscene-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 53,
+      "alt": "A big sun scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-02",
+      "file": "pages/bigscene-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "A big heart scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-03",
+      "file": "pages/bigscene-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 47,
+      "alt": "A big heart scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-04",
+      "file": "pages/bigscene-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 37,
+      "alt": "A big paw scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-05",
+      "file": "pages/bigscene-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "A big heart scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-06",
+      "file": "pages/bigscene-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 70,
+      "alt": "A big flower scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-07",
+      "file": "pages/bigscene-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 56,
+      "alt": "A big butterfly scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-08",
+      "file": "pages/bigscene-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 79,
+      "alt": "A big sun scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-09",
+      "file": "pages/bigscene-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 68,
+      "alt": "A big apple scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-10",
+      "file": "pages/bigscene-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 28,
+      "alt": "A big flower scene with 3 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-11",
+      "file": "pages/bigscene-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 33,
+      "alt": "A big flower scene with 4 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bigscene-12",
+      "file": "pages/bigscene-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 88,
+      "alt": "A big sun scene with 6 friends under a wavy sky",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-01",
+      "file": "pages/bands-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-02",
+      "file": "pages/bands-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 59,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-03",
+      "file": "pages/bands-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 43,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-04",
+      "file": "pages/bands-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 84,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-05",
+      "file": "pages/bands-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 50,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-06",
+      "file": "pages/bands-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 46,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-07",
+      "file": "pages/bands-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 112,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-08",
+      "file": "pages/bands-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-09",
+      "file": "pages/bands-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-10",
+      "file": "pages/bands-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 39,
+      "alt": "4 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-11",
+      "file": "pages/bands-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "5 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "bands-12",
+      "file": "pages/bands-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "6 wide stripes of shapes and patterns",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-01",
+      "file": "pages/trio-01.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 25,
+      "alt": "One giant sun with two medium suns in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-02",
+      "file": "pages/trio-02.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 36,
+      "alt": "One giant sun with two medium suns in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-03",
+      "file": "pages/trio-03.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "One giant apple with two medium apples in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-04",
+      "file": "pages/trio-04.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 34,
+      "alt": "One giant sun with two medium suns in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-05",
+      "file": "pages/trio-05.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 67,
+      "alt": "One giant butterfly with two medium butterflys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-06",
+      "file": "pages/trio-06.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 77,
+      "alt": "One giant flower with two medium flowers in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-07",
+      "file": "pages/trio-07.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 27,
+      "alt": "One giant apple with two medium apples in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-08",
+      "file": "pages/trio-08.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 44,
+      "alt": "One giant apple with two medium apples in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-09",
+      "file": "pages/trio-09.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 62,
+      "alt": "One giant butterfly with two medium butterflys in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-10",
+      "file": "pages/trio-10.svg",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 29,
+      "alt": "One giant sun with two medium suns in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-11",
+      "file": "pages/trio-11.svg",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 35,
+      "alt": "One giant sun with two medium suns in a frame",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "trio-12",
+      "file": "pages/trio-12.svg",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 85,
+      "alt": "One giant butterfly with two medium butterflys in a frame",
       "addedOn": "2026-12-18"
     }
   ],

@@ -1424,41 +1424,827 @@ const THEMES = [
   },
 ]
 
-const STROKE_BY_DIFFICULTY = { 1: 12, 2: 9, 3: 6 }
+// ================= Parametric scene engine =================
 
-function pageSvg(scene) {
-  const sw = STROKE_BY_DIFFICULTY[scene.d]
+// --- seeded RNG (deterministic per theme/template/variant) ---
+function hashStr(s) {
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return h >>> 0
+}
+function mulberry32(seed) {
+  let a = seed >>> 0
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+const rngFor = (...parts) => mulberry32(hashStr(parts.join('/')))
+const ri = (rng, min, max) => Math.floor(rng() * (max - min + 1)) + min
+const pick = (rng, arr) => arr[Math.floor(rng() * arr.length)]
+const chance = (rng, p) => rng() < p
+function shuffled(rng, arr) {
+  const a = arr.slice()
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+// --- motif registry: mini-pictures centered at (cx, cy), half-height s ---
+// At large scale (s >= 110) motifs render internal detail so Easy pages still
+// have plenty of closable regions inside the figures.
+const MOTIFS = {
+  star: (x, y, s) => {
+    let e = star(x, y, s, s * 0.44)
+    if (s >= 110) e += star(x, y, s * 0.52, s * 0.23) + C(x, y, s * 0.12)
+    return e
+  },
+  star6: (x, y, s) => {
+    let e = star(x, y, s, s * 0.5, 6)
+    if (s >= 110) e += star(x, y, s * 0.55, s * 0.28, 6) + C(x, y, s * 0.14)
+    return e
+  },
+  heart: (x, y, s) => {
+    let e = heart(x, y, s * 0.9)
+    if (s >= 110) e += heart(x, y - s * 0.02, s * 0.52) + C(x, y - s * 0.05, s * 0.1)
+    return e
+  },
+  snowflake: (x, y, s) => snowflake(x, y, s),
+  sun: (x, y, s) => {
+    let e = sun(x, y, s * 0.55)
+    if (s >= 110) e += C(x, y, s * 0.34) + C(x, y, s * 0.16)
+    return e
+  },
+  cloud: (x, y, s) => cloud(x, y, s),
+  moon: (x, y, s) => {
+    let e = P(
+      `M ${x} ${y - s} a ${s} ${s} 0 1 0 ${Math.round(s * 0.55)} ${Math.round(s * 1.8)} a ${Math.round(s * 0.8)} ${Math.round(s * 0.8)} 0 1 1 ${-Math.round(s * 0.55)} ${-Math.round(s * 1.8)} Z`,
+    )
+    if (s >= 110) e += C(x - s * 0.45, y - s * 0.3, s * 0.12) + C(x - s * 0.55, y + s * 0.25, s * 0.09)
+    return e
+  },
+  flower: (x, y, s) => {
+    let e = flower(x, y, s * 0.5)
+    if (s >= 110) e += C(x, y, s * 0.17) + ringOfC(x, y, s * 0.4, 6, s * 0.05)
+    return e
+  },
+  tree: (x, y, s) => {
+    let e = tree(x, y + s, s * 0.9)
+    if (s >= 110) e += C(x, y + s * 0.1, s * 0.09) + C(x - s * 0.25, y + s * 0.45, s * 0.09) + C(x + s * 0.25, y + s * 0.42, s * 0.09)
+    return e
+  },
+  snowman: (x, y, s) => {
+    let e =
+      C(x, y + s * 0.5, s * 0.46) + C(x, y - s * 0.05, s * 0.34) + C(x, y - 0.5 * s, s * 0.26)
+    e += R(x - s * 0.34, y - s * 0.74, s * 0.68, s * 0.12, 6) + R(x - s * 0.22, y - s * 1.05, s * 0.44, s * 0.32, 8)
+    if (s >= 110) {
+      e += LN(x - s * 0.22, y - s * 0.86, x + s * 0.22, y - s * 0.86) // hat band
+      e += C(x - s * 0.09, y - s * 0.56, s * 0.045, { fill: '#000000' }) + C(x + s * 0.09, y - s * 0.56, s * 0.045, { fill: '#000000' })
+      e += TRI(x, y - s * 0.48, x, y - s * 0.4, x + s * 0.24, y - s * 0.44)
+      e += P(`M ${x - s * 0.26} ${y - s * 0.26} q ${s * 0.26} ${s * 0.14} ${s * 0.52} 0 l ${s * 0.03} ${s * 0.1} q ${-s * 0.29} ${s * 0.14} ${-s * 0.58} 0 Z`) // scarf
+      e += R(x + s * 0.1, y - s * 0.16, s * 0.16, s * 0.34, 6) + LN(x + s * 0.1, y - s * 0.04, x + s * 0.26, y - s * 0.04)
+      e += C(x, y + 0.02 * s, s * 0.05, { fill: '#000000' }) + C(x, y + 0.3 * s, s * 0.055, { fill: '#000000' }) + C(x, y + 0.56 * s, s * 0.06, { fill: '#000000' })
+    }
+    return e
+  },
+  xtree: (x, y, s) => {
+    let e =
+      TRI(x - s * 0.7, y + s * 0.62, x + s * 0.7, y + s * 0.62, x, y - s * 0.05) +
+      TRI(x - s * 0.55, y + s * 0.1, x + s * 0.55, y + s * 0.1, x, y - s * 0.55) +
+      R(x - s * 0.12, y + s * 0.62, s * 0.24, s * 0.3) +
+      star(x, y - s * 0.78, s * 0.22, s * 0.1)
+    if (s >= 110)
+      e +=
+        C(x - s * 0.3, y + s * 0.42, s * 0.08) + C(x + s * 0.28, y + s * 0.45, s * 0.08) + C(x, y + s * 0.25, s * 0.08) +
+        C(x - s * 0.22, y - s * 0.08, s * 0.07) + C(x + s * 0.2, y - s * 0.12, s * 0.07)
+    return e
+  },
+  gift: (x, y, s) => {
+    let e = gift(x - s * 0.55, y - s * 0.3, s * 1.1, s * 0.9)
+    if (s >= 110) e += C(x - s * 0.33, y + s * 0.12, s * 0.07) + C(x + s * 0.33, y + s * 0.12, s * 0.07) + C(x - s * 0.33, y + s * 0.42, s * 0.07) + C(x + s * 0.33, y + s * 0.42, s * 0.07)
+    return e
+  },
+  mitten: (x, y, s) => {
+    let e =
+      R(x - s * 0.5, y - s * 0.7, s, s * 1.05, s * 0.4) +
+      E(x - s * 0.68, y + s * 0.05, s * 0.3, s * 0.2, { transform: `rotate(-35 ${Math.round(x - s * 0.68)} ${Math.round(y + s * 0.05)})` }) +
+      R(x - s * 0.55, y + s * 0.38, s * 1.1, s * 0.34, 12)
+    if (s >= 110) e += LN(x - s * 0.55, y + s * 0.55, x + s * 0.55, y + s * 0.55) + C(x, y - s * 0.2, s * 0.14) + snowflakeArm(x, y - s * 0.2, s * 0.1)
+    return e
+  },
+  candle: (x, y, s) => {
+    let e = R(x - s * 0.25, y - s * 0.4, s * 0.5, s * 1.0, 10) + E(x, y - s * 0.68, s * 0.22, s * 0.34)
+    if (s >= 110)
+      e += E(x, y - s * 0.66, s * 0.1, s * 0.18) + LN(x - s * 0.25, y - s * 0.1, x + s * 0.25, y - s * 0.1) + LN(x - s * 0.25, y + s * 0.2, x + s * 0.25, y + s * 0.2) + E(x, y + s * 0.68, s * 0.5, s * 0.12)
+    return e
+  },
+  balloon: (x, y, s) => {
+    let e = E(x, y - s * 0.15, s * 0.55, s * 0.65) + TRI(x - s * 0.1, y + s * 0.5, x + s * 0.1, y + s * 0.5, x, y + s * 0.62) +
+      OPEN(`M ${x} ${Math.round(y + s * 0.62)} q ${Math.round(s * 0.18)} ${Math.round(s * 0.2)} 0 ${Math.round(s * 0.38)}`)
+    if (s >= 110) e += E(x - s * 0.2, y - s * 0.4, s * 0.12, s * 0.17) + OPEN(`M ${Math.round(x - s * 0.55)} ${Math.round(y - s * 0.15)} q ${Math.round(s * 0.55)} ${Math.round(s * 0.3)} ${Math.round(s * 1.1)} 0`)
+    return e
+  },
+  partyhat: (x, y, s) => {
+    let e = TRI(x - s * 0.62, y + s * 0.8, x + s * 0.62, y + s * 0.8, x, y - s * 0.75) + C(x, y - s * 0.8, s * 0.17)
+    if (s >= 110) e += LN(x - s * 0.21, y - s * 0.23, x + s * 0.21, y - s * 0.23) + LN(x - s * 0.42, y + s * 0.28, x + s * 0.42, y + s * 0.28) + C(x, y + s * 0.03, s * 0.08) + C(x - s * 0.25, y + s * 0.55, s * 0.08) + C(x + s * 0.25, y + s * 0.55, s * 0.08)
+    return e
+  },
+  firework: (x, y, s) => {
+    let e = star(x, y, s, s * 0.45, 8) + C(x, y, s * 0.26)
+    if (s >= 110) e += C(x, y, s * 0.13) + ringOfC(x, y, s * 0.78, 8, s * 0.06)
+    return e
+  },
+  butterfly: (x, y, s) => {
+    let e =
+      E(x - s * 0.48, y - s * 0.28, s * 0.44, s * 0.34) + E(x + s * 0.48, y - s * 0.28, s * 0.44, s * 0.34) +
+      E(x - s * 0.4, y + s * 0.28, s * 0.36, s * 0.28) + E(x + s * 0.4, y + s * 0.28, s * 0.36, s * 0.28) +
+      E(x, y, s * 0.14, s * 0.52) + C(x, y - s * 0.62, s * 0.16) +
+      OPEN(`M ${Math.round(x - s * 0.06)} ${Math.round(y - s * 0.74)} q ${-Math.round(s * 0.14)} ${-Math.round(s * 0.2)} ${-Math.round(s * 0.26)} ${-Math.round(s * 0.22)}`) +
+      OPEN(`M ${Math.round(x + s * 0.06)} ${Math.round(y - s * 0.74)} q ${Math.round(s * 0.14)} ${-Math.round(s * 0.2)} ${Math.round(s * 0.26)} ${-Math.round(s * 0.22)}`)
+    if (s >= 110) e += C(x - s * 0.48, y - s * 0.28, s * 0.15) + C(x + s * 0.48, y - s * 0.28, s * 0.15) + C(x - s * 0.4, y + s * 0.28, s * 0.11) + C(x + s * 0.4, y + s * 0.28, s * 0.11)
+    return e
+  },
+  candy: (x, y, s) => {
+    let e =
+      E(x, y, s * 0.55, s * 0.4) +
+      TRI(x - s * 0.52, y, x - s * 0.95, y - s * 0.38, x - s * 0.95, y + s * 0.38) +
+      TRI(x + s * 0.52, y, x + s * 0.95, y - s * 0.38, x + s * 0.95, y + s * 0.38)
+    if (s >= 110) e += LN(x - s * 0.3, y - s * 0.33, x - s * 0.12, y + s * 0.38) + LN(x - s * 0.02, y - s * 0.4, x + s * 0.16, y + s * 0.33) + LN(x + s * 0.26, y - s * 0.34, x + s * 0.42, y + s * 0.24)
+    return e
+  },
+  pumpkin: (x, y, s) => {
+    let e = E(x, y + s * 0.08, s, s * 0.78) + E(x, y + s * 0.08, s * 0.52, s * 0.78) + R(x - s * 0.1, y - s * 0.88, s * 0.2, s * 0.3, 8)
+    if (s >= 110) {
+      e += TRI(x - s * 0.42, y - s * 0.08, x - s * 0.14, y - s * 0.08, x - s * 0.28, y - s * 0.34)
+      e += TRI(x + s * 0.14, y - s * 0.08, x + s * 0.42, y - s * 0.08, x + s * 0.28, y - s * 0.34)
+      e += P(`M ${Math.round(x - s * 0.4)} ${Math.round(y + s * 0.3)} q ${Math.round(s * 0.4)} ${Math.round(s * 0.34)} ${Math.round(s * 0.8)} 0 q ${-Math.round(s * 0.12)} ${Math.round(s * 0.26)} ${-Math.round(s * 0.4)} ${Math.round(s * 0.26)} q ${-Math.round(s * 0.28)} 0 ${-Math.round(s * 0.4)} ${-Math.round(s * 0.26)} Z`)
+    }
+    return e
+  },
+  ghost: (x, y, s) => {
+    let e =
+      P(`M ${Math.round(x - s * 0.6)} ${Math.round(y + s * 0.6)} L ${Math.round(x - s * 0.6)} ${Math.round(y - s * 0.1)} a ${Math.round(s * 0.6)} ${Math.round(s * 0.6)} 0 0 1 ${Math.round(s * 1.2)} 0 L ${Math.round(x + s * 0.6)} ${Math.round(y + s * 0.6)} q ${-Math.round(s * 0.2)} ${-Math.round(s * 0.25)} ${-Math.round(s * 0.4)} 0 q ${-Math.round(s * 0.2)} ${Math.round(s * 0.25)} ${-Math.round(s * 0.4)} 0 q ${-Math.round(s * 0.2)} ${-Math.round(s * 0.25)} ${-Math.round(s * 0.4)} 0 Z`) +
+      C(x - s * 0.2, y - s * 0.15, s * 0.08, { fill: '#000000' }) + C(x + s * 0.2, y - s * 0.15, s * 0.08, { fill: '#000000' })
+    if (s >= 110) e += E(x, y + s * 0.08, s * 0.1, s * 0.14) + C(x - s * 0.38, y + s * 0.05, s * 0.09) + C(x + s * 0.38, y + s * 0.05, s * 0.09)
+    return e
+  },
+  bat: (x, y, s) => {
+    let e =
+      E(x, y, s * 0.3, s * 0.42) +
+      TRI(x - s * 0.17, y - s * 0.35, x - s * 0.02, y - s * 0.3, x - s * 0.13, y - s * 0.62) +
+      TRI(x + s * 0.17, y - s * 0.35, x + s * 0.02, y - s * 0.3, x + s * 0.13, y - s * 0.62) +
+      P(`M ${Math.round(x - s * 0.28)} ${Math.round(y - s * 0.1)} q ${-Math.round(s * 0.5)} ${-Math.round(s * 0.3)} ${-Math.round(s * 0.75)} ${Math.round(s * 0.05)} q ${Math.round(s * 0.3)} 0 ${Math.round(s * 0.35)} ${Math.round(s * 0.25)} q ${Math.round(s * 0.25)} ${-Math.round(s * 0.05)} ${Math.round(s * 0.4)} ${Math.round(s * 0.1)} Z`) +
+      P(`M ${Math.round(x + s * 0.28)} ${Math.round(y - s * 0.1)} q ${Math.round(s * 0.5)} ${-Math.round(s * 0.3)} ${Math.round(s * 0.75)} ${Math.round(s * 0.05)} q ${-Math.round(s * 0.3)} 0 ${-Math.round(s * 0.35)} ${Math.round(s * 0.25)} q ${-Math.round(s * 0.25)} ${-Math.round(s * 0.05)} ${-Math.round(s * 0.4)} ${Math.round(s * 0.1)} Z`)
+    if (s >= 110) e += C(x - s * 0.1, y - s * 0.08, s * 0.05, { fill: '#000000' }) + C(x + s * 0.1, y - s * 0.08, s * 0.05, { fill: '#000000' }) + LN(x - s * 0.55, y - s * 0.02, x - s * 0.62, y + s * 0.12) + LN(x + s * 0.55, y - s * 0.02, x + s * 0.62, y + s * 0.12)
+    return e
+  },
+  dino: (x, y, s) => {
+    let e =
+      E(x - s * 0.1, y + s * 0.2, s * 0.75, s * 0.5) + C(x + s * 0.6, y - s * 0.3, s * 0.33) +
+      R(x - s * 0.45, y + s * 0.55, s * 0.24, s * 0.38, 9) + R(x + s * 0.1, y + s * 0.55, s * 0.24, s * 0.38, 9) +
+      TRI(x - s * 0.55, y - s * 0.18, x - s * 0.3, y - s * 0.24, x - s * 0.45, y - s * 0.55) +
+      TRI(x - s * 0.15, y - s * 0.28, x + s * 0.1, y - s * 0.3, x - s * 0.03, y - s * 0.6)
+    if (s >= 110) e += C(x + s * 0.68, y - s * 0.38, s * 0.06, { fill: '#000000' }) + E(x - s * 0.1, y + s * 0.34, s * 0.42, s * 0.24) + C(x - s * 0.55, y + s * 0.05, s * 0.09) + C(x + s * 0.2, y + s * 0.02, s * 0.09) + OPEN(`M ${Math.round(x + s * 0.75)} ${Math.round(y - s * 0.18)} q ${Math.round(s * 0.1)} ${Math.round(s * 0.05)} ${Math.round(s * 0.16)} 0`)
+    else e += C(x + s * 0.68, y - s * 0.38, s * 0.06, { fill: '#000000' })
+    return e
+  },
+  egg: (x, y, s) => {
+    let e = E(x, y, s * 0.65, s * 0.85) + zigzag(x - s * 0.5, y, s, 4, s * 0.2)
+    if (s >= 110) e += C(x - s * 0.25, y - s * 0.45, s * 0.07) + C(x + s * 0.2, y - s * 0.4, s * 0.07) + C(x, y + s * 0.45, s * 0.07) + C(x - s * 0.3, y + s * 0.38, s * 0.06)
+    return e
+  },
+  paw: (x, y, s) => {
+    let e =
+      E(x, y + s * 0.25, s * 0.5, s * 0.4) +
+      C(x - s * 0.55, y - s * 0.25, s * 0.2) + C(x - s * 0.18, y - s * 0.45, s * 0.2) +
+      C(x + s * 0.18, y - s * 0.45, s * 0.2) + C(x + s * 0.55, y - s * 0.25, s * 0.2)
+    if (s >= 110) e += E(x, y + s * 0.25, s * 0.26, s * 0.2)
+    return e
+  },
+  leaf: (x, y, s) => {
+    let e =
+      P(`M ${Math.round(x - s * 0.8)} ${y} Q ${x} ${Math.round(y - s * 0.9)} ${Math.round(x + s * 0.8)} ${y} Q ${x} ${Math.round(y + s * 0.9)} ${Math.round(x - s * 0.8)} ${y} Z`) +
+      LN(x - s * 0.6, y, x + s * 0.6, y)
+    if (s >= 110) e += LN(x - s * 0.25, y, x - s * 0.1, y - s * 0.4) + LN(x + 0.15 * s, y, x + s * 0.3, y - s * 0.3) + LN(x - s * 0.25, y, x - s * 0.1, y + s * 0.4) + LN(x + 0.15 * s, y, x + s * 0.3, y + s * 0.3)
+    return e
+  },
+  rocket: (x, y, s) => {
+    let e =
+      E(x, y - s * 0.12, s * 0.42, s * 0.8) +
+      TRI(x - s * 0.4, y + s * 0.3, x - s * 0.4, y + s * 0.66, x - s * 0.78, y + s * 0.76) +
+      TRI(x + s * 0.4, y + s * 0.3, x + s * 0.4, y + s * 0.66, x + s * 0.78, y + s * 0.76) +
+      C(x, y - s * 0.38, s * 0.2) +
+      TRI(x - s * 0.24, y + s * 0.66, x + s * 0.24, y + s * 0.66, x, y + s * 1.05) +
+      TRI(x - s * 0.13, y + s * 0.66, x + s * 0.13, y + s * 0.66, x, y + s * 0.88)
+    if (s >= 110) e += C(x, y - s * 0.38, s * 0.11) + LN(x - s * 0.4, y + s * 0.1, x + s * 0.4, y + s * 0.1) + C(x - s * 0.2, y + s * 0.22, s * 0.05) + C(x + s * 0.2, y + s * 0.22, s * 0.05) + LN(x, y - s * 0.92, x, y - s * 0.6)
+    return e
+  },
+  planet: (x, y, s) => {
+    let e = C(x, y, s * 0.6) + E(x, y, s, s * 0.28, { fill: 'none' })
+    if (s >= 110) e += C(x - s * 0.22, y - s * 0.18, s * 0.11) + C(x + s * 0.18, y + s * 0.12, s * 0.09) + C(x + s * 0.05, y - s * 0.32, s * 0.07) + E(x, y, s * 0.82, s * 0.2, { fill: 'none' })
+    return e
+  },
+  ufo: (x, y, s) => {
+    let e = E(x, y - s * 0.3, s * 0.5, s * 0.36) + E(x, y, s, s * 0.35) +
+      C(x - s * 0.5, y + s * 0.05, s * 0.1) + C(x, y + s * 0.12, s * 0.1) + C(x + s * 0.5, y + s * 0.05, s * 0.1)
+    if (s >= 110) e += C(x - s * 0.14, y - s * 0.34, s * 0.06, { fill: '#000000' }) + C(x + s * 0.14, y - s * 0.34, s * 0.06, { fill: '#000000' }) + TRI(x - s * 0.4, y + s * 0.35, x + s * 0.4, y + s * 0.35, x, y + s * 0.95)
+    return e
+  },
+  car: (x, y, s) => {
+    let e =
+      R(x - s, y - s * 0.1, s * 2, s * 0.56, s * 0.2) + R(x - s * 0.48, y - s * 0.56, s * 0.96, s * 0.5, s * 0.15) +
+      wheel(x - s * 0.52, y + s * 0.48, s * 0.26) + wheel(x + s * 0.52, y + s * 0.48, s * 0.26)
+    if (s >= 110) e += R(x - s * 0.36, y - s * 0.44, s * 0.3, s * 0.3, 8) + R(x + s * 0.06, y - s * 0.44, s * 0.3, s * 0.3, 8) + C(x + s * 0.88, y + s * 0.02, s * 0.08) + LN(x - s * 0.1, y - s * 0.06, x - s * 0.1, y + s * 0.3)
+    return e
+  },
+  wheel: (x, y, s) => {
+    let e = wheel(x, y, s * 0.6)
+    if (s >= 110) for (let i = 0; i < 5; i++) { const a = (Math.PI * 2 * i) / 5; e += LN(x + Math.cos(a) * s * 0.27, y + Math.sin(a) * s * 0.27, x + Math.cos(a) * s * 0.6, y + Math.sin(a) * s * 0.6) }
+    return e
+  },
+  fish: (x, y, s) => {
+    let e =
+      E(x - s * 0.15, y, s * 0.72, s * 0.46) +
+      TRI(x + s * 0.5, y, x + s, y - s * 0.38, x + s, y + s * 0.38) +
+      C(x - s * 0.52, y - s * 0.1, s * 0.07, { fill: '#000000' })
+    if (s >= 110) {
+      e += OPEN(`M ${Math.round(x - s * 0.36)} ${Math.round(y - s * 0.3)} q ${-Math.round(s * 0.14)} ${Math.round(s * 0.3)} 0 ${Math.round(s * 0.6)}`) // gill
+      e += OPEN(`M ${Math.round(x - s * 0.02)} ${Math.round(y - s * 0.42)} q ${-Math.round(s * 0.12)} ${Math.round(s * 0.42)} 0 ${Math.round(s * 0.84)}`)
+      e += OPEN(`M ${Math.round(x + s * 0.26)} ${Math.round(y - s * 0.34)} q ${-Math.round(s * 0.1)} ${Math.round(s * 0.34)} 0 ${Math.round(s * 0.68)}`)
+      e += LN(x + s * 0.72, y - s * 0.2, x + s * 0.72, y + s * 0.2)
+      e += P(`M ${Math.round(x - s * 0.2)} ${Math.round(y - s * 0.44)} q ${Math.round(s * 0.16)} ${-Math.round(s * 0.3)} ${Math.round(s * 0.34)} ${-Math.round(s * 0.12)} q ${-Math.round(s * 0.1)} ${Math.round(s * 0.2)} ${-Math.round(s * 0.3)} ${Math.round(s * 0.22)} Z`)
+    }
+    return e
+  },
+  shell: (x, y, s) => {
+    let e =
+      P(`M ${x} ${Math.round(y + s * 0.8)} L ${Math.round(x - s * 0.6)} ${Math.round(y - s * 0.25)} a ${Math.round(s * 0.72)} ${Math.round(s * 0.72)} 0 0 1 ${Math.round(s * 1.2)} 0 Z`) +
+      LN(x, y + s * 0.8, x, y - s * 0.65) + LN(x, y + s * 0.8, x - s * 0.36, y - s * 0.5) + LN(x, y + s * 0.8, x + s * 0.36, y - s * 0.5)
+    if (s >= 110) e += LN(x, y + s * 0.8, x - s * 0.55, y - s * 0.1) + LN(x, y + s * 0.8, x + s * 0.55, y - s * 0.1) + E(x, y + s * 0.72, s * 0.14, s * 0.1)
+    return e
+  },
+  starfish: (x, y, s) => {
+    let e = star(x, y, s, s * 0.5, 5)
+    if (s >= 110) e += star(x, y, s * 0.5, s * 0.27, 5) + C(x, y, s * 0.1) + ringOfC(x, y, s * 0.68, 5, s * 0.055)
+    return e
+  },
+  bubble: (x, y, s) => C(x, y, s * 0.5) + C(x + s * 0.15, y - s * 0.15, s * 0.12),
+  apple: (x, y, s) => {
+    let e =
+      C(x, y + s * 0.1, s * 0.6) + LN(x, y - s * 0.5, x, y - s * 0.85) +
+      P(`M ${x} ${Math.round(y - s * 0.7)} q ${Math.round(s * 0.4)} ${-Math.round(s * 0.3)} ${Math.round(s * 0.65)} ${-Math.round(s * 0.05)} q ${-Math.round(s * 0.3)} ${Math.round(s * 0.3)} ${-Math.round(s * 0.65)} ${Math.round(s * 0.05)} Z`)
+    if (s >= 110) e += E(x - s * 0.24, y - s * 0.12, s * 0.1, s * 0.16)
+    return e
+  },
+}
+function snowflakeArm(x, y, s) {
+  let e = ''
+  for (let i = 0; i < 3; i++) {
+    const a = (Math.PI * i) / 3
+    e += LN(x - Math.cos(a) * s, y - Math.sin(a) * s, x + Math.cos(a) * s, y + Math.sin(a) * s)
+  }
+  return e
+}
+const M = (kind, x, y, s) => MOTIFS[kind](Math.round(x), Math.round(y), Math.round(s))
+
+// --- composition context: collect elements + their bounding boxes ---
+function makeCtx() {
+  return { els: '', boxes: [] }
+}
+function put(ctx, kind, x, y, s) {
+  ctx.els += M(kind, x, y, s)
+  ctx.boxes.push([x - s * 1.05, y - s * 1.15, s * 2.1, s * 2.3])
+}
+function addBox(ctx, x, y, w, h, els = '') {
+  ctx.els += els
+  ctx.boxes.push([x, y, w, h])
+}
+/** union coverage of boxes over the canvas, computed on a 128x96 grid */
+function coverage(boxes) {
+  const GX = 128, GY = 96
+  const grid = new Uint8Array(GX * GY)
+  for (const [x, y, w, h] of boxes) {
+    const x0 = Math.max(0, Math.floor((x / W) * GX))
+    const y0 = Math.max(0, Math.floor((y / H) * GY))
+    const x1 = Math.min(GX - 1, Math.ceil(((x + w) / W) * GX) - 1)
+    const y1 = Math.min(GY - 1, Math.ceil(((y + h) / H) * GY) - 1)
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) grid[j * GX + i] = 1
+  }
+  let c = 0
+  for (let i = 0; i < grid.length; i++) c += grid[i]
+  return c / grid.length
+}
+
+// --- shared layers ---
+const SKY_SLOTS = [[250, 220], [620, 190], [1024, 170], [1430, 190], [1800, 220]]
+function skyLayer(ctx, rng, kinds, n) {
+  const slots = shuffled(rng, SKY_SLOTS).slice(0, n)
+  for (const [x, y] of slots) put(ctx, pick(rng, kinds), x + ri(rng, -40, 40), y + ri(rng, -20, 25), ri(rng, 78, 125))
+}
+const GROUND_SLOTS = [[190, 0], [420, 1], [1630, 1], [1860, 0]]
+function groundDeco(ctx, rng, kinds, n, gy) {
+  const slots = shuffled(rng, GROUND_SLOTS).slice(0, n)
+  for (const [x, o] of slots) put(ctx, pick(rng, kinds), x + ri(rng, -25, 25), gy + 105 + o * 45, ri(rng, 76, 100))
+}
+const CORNERS = [[190, 190], [1858, 190], [190, 1346], [1858, 1346]]
+function frameEls(kind) {
+  const outer = R(44, 44, W - 88, H - 88, 36, { fill: 'none' })
+  if (kind === 'double') return outer + R(90, 90, W - 180, H - 180, 28, { fill: 'none' })
+  return outer
+}
+
+// --- ring builders ---
+function ringOfC(cx, cy, r, n, cs) {
+  let e = ''
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n
+    e += C(Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r), Math.round(cs))
+  }
+  return e
+}
+function ringOfM(kind, cx, cy, r, n, s) {
+  let e = ''
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n - Math.PI / 2
+    e += M(kind, cx + Math.cos(a) * r, cy + Math.sin(a) * r, s)
+  }
+  return e
+}
+function petalRing(cx, cy, rIn, len, n) {
+  let e = ''
+  const rMid = rIn + len / 2
+  const ry = Math.min(len * 0.36, ((Math.PI * rMid) / n) * 0.46)
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n
+    const px = Math.round(cx + Math.cos(a) * rMid)
+    const py = Math.round(cy + Math.sin(a) * rMid)
+    e += E(px, py, Math.round(len / 2), Math.round(ry), { transform: `rotate(${Math.round((a * 180) / Math.PI)} ${px} ${py})` })
+  }
+  return e
+}
+function spokes(cx, cy, r1, r2, n, rot = 0) {
+  let e = ''
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + rot
+    e += LN(
+      Math.round(cx + Math.cos(a) * r1), Math.round(cy + Math.sin(a) * r1),
+      Math.round(cx + Math.cos(a) * r2), Math.round(cy + Math.sin(a) * r2),
+    )
+  }
+  return e
+}
+/** ring of closed teeth: chord on the inner circle, arc bulging outward */
+function toothRing(cx, cy, rIn, n) {
+  let e = ''
+  const pts = []
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n
+    pts.push([cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn])
+  }
+  const chord = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])
+  const rr = Math.round(chord * 0.58)
+  for (let i = 0; i < n; i++) {
+    const p1 = pts[i]
+    const p2 = pts[(i + 1) % n]
+    e += P(`M ${Math.round(p1[0])} ${Math.round(p1[1])} A ${rr} ${rr} 0 0 0 ${Math.round(p2[0])} ${Math.round(p2[1])} Z`)
+  }
+  return e
+}
+/** scalloped outer edge disc (closed) */
+function scallopCircle(cx, cy, r, n) {
+  const pts = []
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r])
+  }
+  const chord = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1])
+  const rr = Math.round(chord * 0.62)
+  let d = `M ${Math.round(pts[0][0])} ${Math.round(pts[0][1])}`
+  for (let i = 1; i <= n; i++) {
+    const p = pts[i % n]
+    d += ` A ${rr} ${rr} 0 0 0 ${Math.round(p[0])} ${Math.round(p[1])}`
+  }
+  return P(d + ' Z')
+}
+/** quarter-circle fans in all four canvas corners, subdivided into wedges */
+function cornerFans(ctx, r) {
+  const r2 = Math.round(r * 0.45)
+  const defs = [
+    { c: [0, 0], sx: 1, sy: 1 },
+    { c: [W, 0], sx: -1, sy: 1 },
+    { c: [0, H], sx: 1, sy: -1 },
+    { c: [W, H], sx: -1, sy: -1 },
+  ]
+  for (const { c, sx, sy } of defs) {
+    const [cx, cy] = c
+    const sweep = sx * sy === 1 ? 1 : 0
+    ctx.els += P(`M ${cx} ${cy} L ${cx + sx * r} ${cy} A ${r} ${r} 0 0 ${sweep} ${cx} ${cy + sy * r} Z`)
+    for (const a of [Math.PI / 6, Math.PI / 3]) {
+      ctx.els += LN(cx, cy, Math.round(cx + sx * Math.cos(a) * r), Math.round(cy + sy * Math.sin(a) * r))
+    }
+    ctx.els += P(`M ${cx} ${cy} L ${cx + sx * r2} ${cy} A ${r2} ${r2} 0 0 ${sweep} ${cx} ${cy + sy * r2} Z`)
+    ctx.boxes.push([Math.min(cx, cx + sx * r), Math.min(cy, cy + sy * r), r, r])
+  }
+}
+
+// --- closed tilings for panels and bands ---
+/** row of closed half-discs sitting on baseline y, bulging up (dir=-1) or down (1) */
+function halfDiscRow(x, y, w, n, dir = -1) {
+  const r = Math.round(w / n / 2)
+  let e = ''
+  for (let i = 0; i < n; i++) {
+    const x0 = Math.round(x + i * 2 * r)
+    e += P(`M ${x0} ${y} A ${r} ${r} 0 0 ${dir === -1 ? 1 : 0} ${x0 + 2 * r} ${y} Z`)
+  }
+  return e
+}
+/** row of closed triangles standing on baseline */
+function triRow(x, y, w, h, n, up = true) {
+  const step = w / n
+  let e = ''
+  for (let i = 0; i < n; i++) {
+    const x0 = x + i * step
+    e += up ? TRI(x0, y, x0 + step, y, x0 + step / 2, y - h) : TRI(x0, y - h, x0 + step, y - h, x0 + step / 2, y)
+  }
+  return e
+}
+function diamondRow(x, cy, w, n, hh) {
+  const step = w / n
+  let e = ''
+  for (let i = 0; i < n; i++) {
+    const cxx = x + (i + 0.5) * step
+    e += POLY([[cxx - step * 0.38, cy], [cxx, cy - hh], [cxx + step * 0.38, cy], [cxx, cy + hh]])
+  }
+  return e
+}
+function discRow(x, cy, w, n, r) {
+  const step = w / n
+  let e = ''
+  for (let i = 0; i < n; i++) e += C(Math.round(x + (i + 0.5) * step), Math.round(cy), Math.round(r))
+  return e
+}
+
+const PANEL_PATTERNS = ['checker', 'stripesV', 'stripesH', 'dots', 'scallops', 'tris', 'diamonds']
+/** subdivide a panel interior into >= 8 closed cells */
+function panelPattern(kind, rng, x, y, w, h) {
+  let e = ''
+  if (kind === 'checker') {
+    const nx = ri(rng, 4, 5), ny = ri(rng, 3, 4)
+    for (let i = 1; i < nx; i++) e += LN(Math.round(x + (w * i) / nx), y, Math.round(x + (w * i) / nx), y + h)
+    for (let j = 1; j < ny; j++) e += LN(x, Math.round(y + (h * j) / ny), x + w, Math.round(y + (h * j) / ny))
+  } else if (kind === 'stripesV') {
+    const n = ri(rng, 6, 8)
+    for (let i = 1; i < n; i++) e += LN(Math.round(x + (w * i) / n), y, Math.round(x + (w * i) / n), y + h)
+  } else if (kind === 'stripesH') {
+    const n = ri(rng, 6, 8)
+    for (let j = 1; j < n; j++) e += LN(x, Math.round(y + (h * j) / n), x + w, Math.round(y + (h * j) / n))
+  } else if (kind === 'dots') {
+    const n = ri(rng, 3, 4)
+    const cs = Math.min(w, h) / (n * 2.6)
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++)
+        e += C(Math.round(x + (w * (i + 0.5)) / n), Math.round(y + (h * (j + 0.5)) / n), Math.round(cs))
+  } else if (kind === 'scallops') {
+    const rows = ri(rng, 2, 3)
+    const n = ri(rng, 5, 7)
+    for (let j = 1; j <= rows; j++) e += halfDiscRow(x, Math.round(y + (h * j) / (rows + 1)), w, n, j % 2 ? -1 : 1)
+  } else if (kind === 'tris') {
+    const n = ri(rng, 5, 7)
+    e += triRow(x, Math.round(y + h * 0.48), w, h * 0.4, n, true) + triRow(x, Math.round(y + h * 0.92), w, h * 0.36, n, true)
+  } else {
+    const n = ri(rng, 4, 6)
+    e += diamondRow(x, Math.round(y + h * 0.28), w, n, h * 0.22) + diamondRow(x, Math.round(y + h * 0.72), w, n, h * 0.22)
+  }
+  return e
+}
+
+// --- generic templates: (cfg, rng, d) => { els, alt, boxes } ---
+
+const plural = (k, n) => (n === 1 ? k : k + 's')
+
+function mandalaT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const cx = 1024, cy = 768
+  const center = pick(rng, cfg.motifs)
+  const R0 = ri(rng, 660, 700) // >= 85% of short dimension as diameter
+  const rCore = d === 1 ? 280 : 230
+  const nBands = d === 1 ? 2 : d === 2 ? 3 : 4
+  cornerFans(ctx, ri(rng, 300, 340))
+  // base disc (optionally scallop-edged)
+  if (chance(rng, 0.45)) ctx.els += scallopCircle(cx, cy, R0 - 24, ri(rng, 14, 20))
+  else ctx.els += C(cx, cy, R0)
+  ctx.boxes.push([cx - R0, cy - R0, R0 * 2, R0 * 2])
+  // contiguous subdivided bands, drawn on top of the disc
+  const radii = []
+  for (let i = 0; i <= nBands; i++) radii.push(Math.round(rCore + ((R0 - 40 - rCore) * i) / nBands))
+  const types = ['wedges', 'petals', 'teeth', 'cells', 'checker']
+  let prev = ''
+  const used = []
+  for (let i = nBands; i >= 1; i--) {
+    const rOut = radii[i], rIn = radii[i - 1]
+    let t = pick(rng, types)
+    while (t === prev) t = pick(rng, types)
+    prev = t
+    used.unshift(t)
+    ctx.els += C(cx, cy, rOut, { fill: 'none' })
+    const rMid = (rOut + rIn) / 2
+    if (t === 'wedges') ctx.els += spokes(cx, cy, rIn, rOut, ri(rng, 12, 20))
+    else if (t === 'petals') ctx.els += petalRing(cx, cy, rIn, rOut - rIn, ri(rng, 10, 16))
+    else if (t === 'teeth') ctx.els += toothRing(cx, cy, rIn + (rOut - rIn) * 0.15, ri(rng, 12, 18))
+    else if (t === 'cells') {
+      const cs = (rOut - rIn) * 0.42
+      const n = Math.max(8, Math.min(22, Math.floor((Math.PI * 2 * rMid) / (cs * 2.5))))
+      ctx.els += ringOfC(cx, cy, rMid, n, cs)
+    } else {
+      ctx.els += spokes(cx, cy, rIn, rOut, ri(rng, 14, 18)) + C(cx, cy, Math.round(rMid), { fill: 'none' })
+    }
+  }
+  // patterned center medallion
+  ctx.els += C(cx, cy, radii[0])
+  ctx.els += ringOfC(cx, cy, radii[0] * 0.8, ri(rng, 8, 12), radii[0] * 0.1)
+  ctx.els += C(cx, cy, Math.round(radii[0] * 0.62), { fill: 'none' })
+  ctx.els += M(center, cx, cy, radii[0] * 0.48)
+  return { ...ctx, alt: `A big ${center} mandala with rings of ${used[0]} and ${used[used.length - 1]}` }
+}
+
+function burstT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const cx = 1024, cy = 768
+  const center = pick(rng, cfg.motifs)
+  const R0 = ri(rng, 670, 710)
+  const nSp = d === 1 ? 10 : d === 2 ? 14 : 18
+  cornerFans(ctx, ri(rng, 300, 340))
+  ctx.els += C(cx, cy, R0)
+  ctx.boxes.push([cx - R0, cy - R0, R0 * 2, R0 * 2])
+  const rCore = 230
+  ctx.els += spokes(cx, cy, rCore, R0, nSp, chance(rng, 0.5) ? Math.PI / nSp : 0)
+  const mids = d === 1 ? [0.62] : d === 2 ? [0.5, 0.78] : [0.45, 0.65, 0.85]
+  for (const f of mids) ctx.els += C(cx, cy, Math.round(rCore + (R0 - rCore) * f), { fill: 'none' })
+  if (d >= 2) {
+    const rBand = rCore + (R0 - rCore) * (d === 2 ? 0.5 : 0.45)
+    ctx.els += ringOfC(cx, cy, rBand - (R0 - rCore) * 0.12, nSp, (R0 - rCore) * 0.08)
+  }
+  ctx.els += toothRing(cx, cy, rCore, nSp)
+  ctx.els += C(cx, cy, rCore * 0.82)
+  ctx.els += ringOfC(cx, cy, rCore * 0.62, 8, rCore * 0.09)
+  ctx.els += M(center, cx, cy, rCore * 0.42)
+  return { ...ctx, alt: `A stained-glass sunburst with a ${center} in the middle` }
+}
+
+function patchworkT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const [nx, ny] = d === 1 ? [3, 2] : d === 2 ? [4, 3] : [5, 4]
+  const mX = 90, mY = 80, gap = 24
+  const cw = (W - mX * 2 - gap * (nx - 1)) / nx
+  const ch = (H - mY * 2 - gap * (ny - 1)) / ny
+  const labels = []
+  let motifCount = 0
+  for (let j = 0; j < ny; j++) {
+    for (let i = 0; i < nx; i++) {
+      const x = Math.round(mX + i * (cw + gap))
+      const y = Math.round(mY + j * (ch + gap))
+      const left = i > 0 ? labels[j * nx + i - 1] : ''
+      const up = j > 0 ? labels[(j - 1) * nx + i] : ''
+      let label
+      if (chance(rng, 0.55)) {
+        let mk = pick(rng, cfg.motifs)
+        while ('motif:' + mk === left || 'motif:' + mk === up) mk = pick(rng, cfg.motifs)
+        label = 'motif:' + mk
+        addBox(ctx, x, y, cw, ch, R(x, y, Math.round(cw), Math.round(ch), 24))
+        put(ctx, mk, x + cw / 2, y + ch / 2, Math.min(cw, ch) * 0.34)
+        motifCount++
+      } else {
+        let pat = pick(rng, PANEL_PATTERNS)
+        while (pat === left || pat === up) pat = pick(rng, PANEL_PATTERNS)
+        label = pat
+        addBox(ctx, x, y, cw, ch, R(x, y, Math.round(cw), Math.round(ch), 24))
+        ctx.els += panelPattern(pat, rng, x + 16, y + 16, cw - 32, ch - 32)
+      }
+      labels.push(label)
+    }
+  }
+  return { ...ctx, alt: `A ${nx} by ${ny} patchwork quilt of ${motifCount} pictures and patterns` }
+}
+
+function bandsT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const nb = d === 1 ? 4 : d === 2 ? 5 : 6
+  const mX = 70, top = 90, bot = H - 90
+  const bw = W - mX * 2
+  addBox(ctx, mX, top, bw, bot - top, R(mX, top, bw, bot - top, 20))
+  const bh = (bot - top) / nb
+  let prev = ''
+  const kinds = ['scallops', 'tris', 'checker', 'motifs', 'diamonds', 'discs']
+  for (let b = 0; b < nb; b++) {
+    const y = top + b * bh
+    if (b > 0) ctx.els += LN(mX, Math.round(y), W - mX, Math.round(y))
+    let k = pick(rng, kinds)
+    while (k === prev || (k === 'motifs' && bh < 260)) k = pick(rng, kinds)
+    prev = k
+    const inX = mX + 20, inW = bw - 40
+    if (k === 'scallops') {
+      ctx.els += halfDiscRow(inX, Math.round(y + bh - 14), inW, ri(rng, 7, 10), -1)
+      if (bh > 240) ctx.els += halfDiscRow(inX, Math.round(y + 14), inW, ri(rng, 7, 10), 1)
+    } else if (k === 'tris') {
+      ctx.els += triRow(inX, Math.round(y + bh - 16), inW, bh * 0.68, ri(rng, 8, 12), true)
+    } else if (k === 'checker') {
+      const n = ri(rng, 7, 10)
+      for (let i = 1; i < n; i++) ctx.els += LN(Math.round(mX + (bw * i) / n), Math.round(y), Math.round(mX + (bw * i) / n), Math.round(y + bh))
+      ctx.els += LN(mX, Math.round(y + bh / 2), W - mX, Math.round(y + bh / 2))
+    } else if (k === 'motifs') {
+      const mk = pick(rng, cfg.motifs)
+      const s = Math.min(bh * 0.4, 140)
+      const n = Math.max(4, Math.min(7, Math.floor(inW / (s * 2.6))))
+      for (let i = 0; i < n; i++) put(ctx, mk, inX + (inW * (i + 0.5)) / n, y + bh / 2, s)
+    } else if (k === 'diamonds') {
+      ctx.els += diamondRow(inX, Math.round(y + bh / 2), inW, ri(rng, 5, 8), bh * 0.36)
+    } else {
+      const r = bh * 0.34
+      ctx.els += discRow(inX, y + bh / 2, inW, Math.max(5, Math.floor(inW / (r * 2.4))), r)
+    }
+  }
+  return { ...ctx, alt: `${nb} wide stripes of shapes and patterns` }
+}
+
+function sceneT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const gy = ri(rng, 1240, 1290)
+  const heroKind = pick(rng, cfg.motifs)
+  // sky band closed against the top edge by a full-width wavy line;
+  // low enough that sky motifs stay inside and hero tops stay below it
+  const skyY = 400
+  addBox(ctx, 0, 0, W, skyY, wave(0, skyY, W, ri(rng, 8, 12), 46))
+  skyLayer(ctx, rng, cfg.sky, d === 1 ? 2 : 3)
+  addBox(ctx, 0, gy, W, H - gy, groundLine(gy))
+  if (chance(rng, 0.6)) ctx.els += hill(ri(rng, 300, 600), gy, ri(rng, 350, 450), ri(rng, 60, 90))
+  // hero + supporting cast standing on the ground
+  const hs = ri(rng, 300, 360)
+  const hx = ri(rng, 850, 1200)
+  put(ctx, heroKind, hx, gy - hs * 1.12, hs)
+  const nSup = d === 1 ? 3 : d === 2 ? 4 : 6
+  const supKinds = shuffled(rng, cfg.motifs).slice(0, 3)
+  const lanes = shuffled(rng, [260, 520, 1560, 1820, 700, 1380]).slice(0, nSup)
+  for (const lx of lanes) {
+    const ss = ri(rng, 130, 200)
+    put(ctx, pick(rng, supKinds), lx + ri(rng, -40, 40), gy - ss * 1.1, ss)
+  }
+  if (d === 3) ctx.els += halfDiscRow(120, H - 60, W - 240, 12, -1)
+  return { ...ctx, alt: `A big ${heroKind} scene with ${nSup} friends under a wavy sky` }
+}
+
+function paradeT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const gy = ri(rng, 1240, 1300)
+  const mk = pick(rng, cfg.motifs)
+  const n = d === 1 ? 3 : d === 2 ? 4 : 5
+  addBox(ctx, 0, gy, W, H - gy, groundLine(gy))
+  // bunting across the top (closed pennants on a sagging line)
+  addBox(ctx, 60, 120, W - 120, 260, OPEN(`M 120 170 Q 1024 ${170 + 160} 1928 170`))
+  const nFlag = ri(rng, 6, 8)
+  for (let i = 0; i < nFlag; i++) {
+    const t = (i + 0.5) / nFlag
+    const bx = Math.round(120 + t * 1808)
+    const by = Math.round(170 + Math.sin(Math.PI * t) * 155)
+    ctx.els += TRI(bx - 48, by, bx + 48, by, bx, by + 105)
+  }
+  for (let i = 0; i < n; i++) {
+    const s = ri(rng, 260, 330)
+    const x = ((i + 0.5) / n) * (W - 240) + 120 + ri(rng, -30, 30)
+    put(ctx, mk, x, gy - s * 1.12, s)
+  }
+  if (d >= 2) groundDeco(ctx, rng, cfg.ground, d - 1, gy)
+  if (d === 3) ctx.els += triRow(140, H - 50, W - 280, 70, 14, true)
+  return { ...ctx, alt: `A parade of ${n} big ${plural(mk, n)} under bunting flags` }
+}
+
+function trioT(cfg, rng, d) {
+  const ctx = makeCtx()
+  const mk = pick(rng, cfg.motifs)
+  const gy = 1300
+  ctx.els += frameEls(d === 3 ? 'double' : 'plain') // frame is not counted as coverage
+  addBox(ctx, 44, gy, W - 88, H - 44 - gy, OPEN(`M 44 ${gy} L ${W - 44} ${gy}`))
+  const hs = ri(rng, 400, 440)
+  put(ctx, mk, 1024, gy - hs * 1.12, hs)
+  const fs = ri(rng, 240, 280)
+  put(ctx, mk, ri(rng, 380, 460), gy - fs * 1.12, fs)
+  put(ctx, mk, ri(rng, 1590, 1670), gy - fs * 1.12, fs)
+  put(ctx, pick(rng, cfg.sky), 310, 300, ri(rng, 95, 125))
+  put(ctx, pick(rng, cfg.sky), 1740, 300, ri(rng, 95, 125))
+  ctx.els += halfDiscRow(90, H - 88, W - 180, ri(rng, 10, 14), -1)
+  if (d >= 2) {
+    put(ctx, pick(rng, cfg.ground), 700, gy + 90, 75)
+    put(ctx, pick(rng, cfg.ground), 1350, gy + 90, 75)
+  }
+  return { ...ctx, alt: `One giant ${mk} with two medium ${plural(mk, 2)} in a frame` }
+}
+
+const GENERIC = { mandala: mandalaT, burst: burstT, patchwork: patchworkT, parade: paradeT, bigscene: sceneT, bands: bandsT, trio: trioT }
+
+// --- per-theme generator config ---
+const THEME_GEN = {
+  'winter-holidays': { motifs: ['snowman', 'xtree', 'gift', 'mitten', 'candle', 'star'], sky: ['snowflake', 'star', 'cloud', 'moon'], ground: ['xtree', 'gift', 'star'] },
+  'new-year': { motifs: ['partyhat', 'balloon', 'firework', 'gift', 'star', 'heart'], sky: ['star', 'firework', 'cloud', 'moon'], ground: ['gift', 'star', 'balloon'] },
+  hanukkah: { motifs: ['star6', 'candle', 'gift', 'moon', 'star', 'heart'], sky: ['star6', 'star', 'moon', 'cloud'], ground: ['gift', 'star6', 'candle'] },
+  valentines: { motifs: ['heart', 'flower', 'butterfly', 'balloon', 'candy', 'star'], sky: ['heart', 'cloud', 'star', 'sun'], ground: ['flower', 'heart', 'candy'] },
+  halloween: { motifs: ['pumpkin', 'ghost', 'bat', 'candy', 'moon', 'star'], sky: ['bat', 'star', 'moon', 'cloud'], ground: ['pumpkin', 'candy', 'star'] },
+  dinosaurs: { motifs: ['dino', 'egg', 'paw', 'tree', 'leaf', 'sun'], sky: ['sun', 'cloud', 'star'], ground: ['egg', 'tree', 'leaf'] },
+  animals: { motifs: ['paw', 'butterfly', 'apple', 'flower', 'sun', 'heart'], sky: ['sun', 'cloud', 'star', 'butterfly'], ground: ['flower', 'apple', 'paw'] },
+  space: { motifs: ['rocket', 'planet', 'ufo', 'star', 'moon', 'sun'], sky: ['star', 'planet', 'moon', 'cloud'], ground: ['star', 'moon', 'rocket'] },
+  vehicles: { motifs: ['car', 'wheel', 'balloon', 'sun', 'star', 'cloud'], sky: ['sun', 'cloud', 'star'], ground: ['wheel', 'star', 'flower'] },
+  ocean: { motifs: ['fish', 'shell', 'starfish', 'bubble', 'heart', 'star'], sky: ['bubble', 'star', 'cloud', 'sun'], ground: ['shell', 'starfish', 'bubble'] },
+  farm: { motifs: ['apple', 'egg', 'flower', 'sun', 'tree', 'paw'], sky: ['sun', 'cloud', 'star'], ground: ['apple', 'flower', 'egg'] },
+}
+
+// coverage statistics per template (printed at the end of the run)
+const covStats = {}
+
+const VARIANTS_PER_TEMPLATE = 12
+const HERO_VARIANTS = 3
+
+function buildThemePages(themeId) {
+  const cfg = THEME_GEN[themeId]
+  const pages = []
+  // hero scenes: hand-drawn compositions with dressed-up variants
+  for (const s of scenes[themeId]) {
+    for (let v = 0; v < HERO_VARIANTS; v++) {
+      const rng = rngFor(themeId, s.id, String(v))
+      let els = s.els
+      let alt = s.alt
+      if (v === 1) {
+        els = `<g transform="translate(${W},0) scale(-1,1)">${els}</g>`
+        alt += ', facing the other way'
+      } else if (v === 2) {
+        els += frameEls(s.d === 3 ? 'double' : 'plain')
+        const mk = pick(rng, cfg.motifs)
+        for (const [x, y] of CORNERS) els += M(mk, x, y, 90)
+        alt += `, inside a frame with ${plural(mk, 4)} in the corners`
+      }
+      pages.push({ id: `${s.id}-0${v + 1}`, els, d: s.d, alt })
+    }
+  }
+  // parametric templates
+  for (const [tname, fn] of Object.entries(GENERIC)) {
+    for (let v = 0; v < VARIANTS_PER_TEMPLATE; v++) {
+      const d = [1, 2, 3][v % 3]
+      const rng = rngFor(themeId, tname, String(v))
+      const { els, alt, boxes } = fn(cfg, rng, d)
+      const cov = coverage(boxes)
+      if (cov < 0.55)
+        throw new Error(`coverage ${(cov * 100).toFixed(1)}% < 55% on ${themeId}/${tname}-${v + 1} (d${d})`)
+      ;(covStats[tname] ??= []).push(cov)
+      pages.push({ id: `${tname}-${String(v + 1).padStart(2, '0')}`, els, d, alt })
+    }
+  }
+  return pages
+}
+
+// ---------------- Emit ----------------
+
+const STROKE_BY_DIFFICULTY = { 1: 13, 2: 9, 3: 6 }
+
+function pageSvg(page) {
+  const sw = STROKE_BY_DIFFICULTY[page.d]
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">` +
     `<g fill="#FFFFFF" stroke="#000000" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
-    scene.els +
+    page.els +
     `</g></svg>`
   )
 }
 
-// ---------------- Emit ----------------
+const estimateRegions = (els) => Math.max(8, (els.match(/<(circle|ellipse|rect|polygon|path)[\s/]/g) ?? []).length)
 
 rmSync(OUT, { recursive: true, force: true })
 mkdirSync(OUT, { recursive: true })
 
 let pageCount = 0
 const ids = []
+const counts = {}
 for (const t of THEMES) {
   const dir = join(OUT, t.id)
   mkdirSync(join(dir, 'pages'), { recursive: true })
   mkdirSync(join(dir, 'stickers'), { recursive: true })
-  const pages = scenes[t.id]
-  if (!pages || pages.length !== 6) throw new Error(`theme ${t.id} needs 6 scenes, has ${pages?.length ?? 0}`)
+  const pages = buildThemePages(t.id)
+  const byD = { 1: 0, 2: 0, 3: 0 }
   const pageDefs = []
-  for (const s of pages) {
-    writeFileSync(join(dir, 'pages', `${s.id}.svg`), pageSvg(s))
+  for (const p of pages) {
+    writeFileSync(join(dir, 'pages', `${p.id}.svg`), pageSvg(p))
+    byD[p.d]++
     pageDefs.push({
-      id: s.id,
-      file: `pages/${s.id}.svg`,
-      difficulty: s.d,
+      id: p.id,
+      file: `pages/${p.id}.svg`,
+      difficulty: p.d,
       orientation: 'landscape',
-      regionCount: s.regionCount,
-      alt: s.alt,
+      regionCount: estimateRegions(p.els),
+      alt: p.alt,
       addedOn: '2026-12-18',
     })
     pageCount++
@@ -1473,7 +2259,7 @@ for (const t of THEMES) {
     id: t.id,
     kind: t.kind,
     name: t.name,
-    contentVersion: '2026.12.1',
+    contentVersion: '2026.12.2',
     priority: t.priority,
     ...(t.schedule ? { schedule: t.schedule } : {}),
     skin: t.skin,
@@ -1483,7 +2269,16 @@ for (const t of THEMES) {
   }
   writeFileSync(join(dir, 'theme.json'), JSON.stringify(manifest, null, 2))
   ids.push(t.id)
+  counts[t.id] = { total: pages.length, easy: byD[1], medium: byD[2], detailed: byD[3] }
 }
 
 writeFileSync(join(OUT, 'index.json'), JSON.stringify({ themes: ids }, null, 2))
 console.log(`Generated ${ids.length} themes, ${pageCount} pages -> ${OUT}`)
+for (const [id, c] of Object.entries(counts))
+  console.log(`  ${id}: ${c.total} pages (E${c.easy}/M${c.medium}/D${c.detailed})`)
+console.log('Average coverage per template:')
+for (const [tname, arr] of Object.entries(covStats)) {
+  const avg = arr.reduce((a, b) => a + b, 0) / arr.length
+  const min = Math.min(...arr)
+  console.log(`  ${tname}: avg ${(avg * 100).toFixed(1)}% (min ${(min * 100).toFixed(1)}%)`)
+}
