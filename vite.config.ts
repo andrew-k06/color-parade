@@ -34,18 +34,24 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
-            // theme/collection index: pick up new content when online
-            urlPattern: ({ url }) => url.pathname.endsWith('content/themes/index.json'),
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'content-index' },
+            // manifests must pick up new content drops: network when online,
+            // cached copy offline. CacheFirst here once froze devices on stale
+            // theme lists — never again.
+            urlPattern: ({ url }) => url.pathname.includes('/content/') && url.pathname.endsWith('.json'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'content-manifests',
+              networkTimeoutSeconds: 3,
+              cacheableResponse: { statuses: [0, 200] },
+            },
           },
           {
-            // theme assets: cache-first, fetched the first time a theme opens
+            // theme assets: serve cached immediately, refresh in the background
             urlPattern: ({ url }) => url.pathname.includes('/content/'),
-            handler: 'CacheFirst',
+            handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'theme-assets',
-              expiration: { maxEntries: 2000 },
+              expiration: { maxEntries: 3000 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
