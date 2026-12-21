@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "holiday-winter",
+  "kind": "holiday",
+  "name": "Holiday & Winter",
+  "contentVersion": "2026.12.5",
+  "priority": 60,
+  "schedule": {
+    "type": "fixed",
+    "start": "11-25",
+    "end": "01-10"
+  },
+  "skin": {
+    "accent": "#C9412E",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#F3F2F5",
+    "icon": "❄",
+    "tileBg": "linear-gradient(160deg,#EEF3F8,#DCE8F2)"
+  },
+  "palette": [
+    "#C9412E",
+    "#2E7D4F",
+    "#F2B134",
+    "#1D4E89",
+    "#7FB2E5",
+    "#FFFFFF",
+    "#F4E3C1",
+    "#8A5A3B",
+    "#D9D9D9",
+    "#5B2A86",
+    "#F28CA6",
+    "#26203B"
+  ],
+  "pages": [
+    {
+      "id": "holiday-cabin",
+      "file": "pages/holiday-cabin.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 284,
+      "alt": "A decorated holiday cabin with kids building a snowman, puzzles, and a snow globe to design",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "elf-snowman",
+      "file": "pages/elf-snowman.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 314,
+      "alt": "An elf and snowman winter activity scene",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "holiday-skating",
+      "file": "pages/holiday-skating.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 330,
+      "alt": "Ice skating holiday scene with activities",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "winter-woodland",
+      "file": "pages/winter-woodland.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 364,
+      "alt": "Woodland animals in a snowy forest",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "fox-reindeer",
+      "file": "pages/fox-reindeer.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 287,
+      "alt": "A fox and reindeer in the winter woods",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "winter-campfire",
+      "file": "pages/winter-campfire.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 292,
+      "alt": "Friends warming up by a winter campfire",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "gingerbread",
+      "file": "pages/gingerbread.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 317,
+      "alt": "A gingerbread house scene with sweet treats",
+      "addedOn": "2026-12-20"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "snowflake",
+      "file": "stickers/snowflake.svg",
+      "alt": "snowflake"
+    },
+    {
+      "id": "holly",
+      "file": "stickers/holly.svg",
+      "alt": "holly"
+    },
+    {
+      "id": "gift",
+      "file": "stickers/gift.svg",
+      "alt": "gift"
+    },
+    {
+      "id": "star",
+      "file": "stickers/star.svg",
+      "alt": "star"
+    },
+    {
+      "id": "mitten",
+      "file": "stickers/mitten.svg",
+      "alt": "mitten"
+    },
+    {
+      "id": "cocoa",
+      "file": "stickers/cocoa.svg",
+      "alt": "cocoa"
+    }
+  ]
+}

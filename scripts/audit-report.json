@@ -1,0 +1,347 @@
+{
+  "flagged": [
+    {
+      "theme": "adventures",
+      "id": "woodland-treehouse",
+      "d": 3,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 353,
+        "interior": 318,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.037175496419270836,
+        "inkFrac": 0.21145121256510416
+      }
+    },
+    {
+      "theme": "adventures",
+      "id": "construction",
+      "d": 3,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 484,
+        "interior": 465,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.010260264078776041,
+        "inkFrac": 0.2138392130533854
+      }
+    },
+    {
+      "theme": "adventures",
+      "id": "farm",
+      "d": 2,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 363,
+        "interior": 339,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.013361612955729166,
+        "inkFrac": 0.20012919108072916
+      }
+    },
+    {
+      "theme": "teen",
+      "id": "teen-bedroom",
+      "d": 3,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 440,
+        "interior": 403,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.012325286865234375,
+        "inkFrac": 0.22720209757486978
+      }
+    },
+    {
+      "theme": "teen",
+      "id": "teen-creative-loft",
+      "d": 3,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 655,
+        "interior": 587,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.0196990966796875,
+        "inkFrac": 0.27187474568684894
+      }
+    },
+    {
+      "theme": "teen",
+      "id": "teen-ski-lodge",
+      "d": 3,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 565,
+        "interior": 505,
+        "interiorBig": 4,
+        "maxInteriorFrac": 0.037516276041666664,
+        "inkFrac": 0.24721908569335938
+      }
+    },
+    {
+      "theme": "teen",
+      "id": "teen-music",
+      "d": 3,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 486,
+        "interior": 425,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.05588531494140625,
+        "inkFrac": 0.2619921366373698
+      }
+    },
+    {
+      "theme": "teen",
+      "id": "teen-camping",
+      "d": 2,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 558,
+        "interior": 481,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.032512664794921875,
+        "inkFrac": 0.2566642761230469
+      }
+    },
+    {
+      "theme": "teen",
+      "id": "teen-travel",
+      "d": 2,
+      "reason": "scribble-density",
+      "stats": {
+        "regions": 703,
+        "interior": 646,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.035174051920572914,
+        "inkFrac": 0.23334503173828125
+      }
+    }
+  ],
+  "report": {
+    "adventures": [
+      {
+        "id": "puppy-kitten",
+        "d": 2,
+        "regions": 295,
+        "interior": 286,
+        "interiorBig": 6,
+        "maxInteriorFrac": 0.04088592529296875,
+        "inkFrac": 0.18559392293294272,
+        "flagged": []
+      },
+      {
+        "id": "penguin-maze",
+        "d": 1,
+        "regions": 353,
+        "interior": 327,
+        "interiorBig": 5,
+        "maxInteriorFrac": 0.03365325927734375,
+        "inkFrac": 0.19608688354492188,
+        "flagged": []
+      },
+      {
+        "id": "dinosaurs",
+        "d": 3,
+        "regions": 163,
+        "interior": 134,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.014155069986979166,
+        "inkFrac": 0.17336146036783853,
+        "flagged": []
+      },
+      {
+        "id": "woodland-treehouse",
+        "d": 3,
+        "regions": 353,
+        "interior": 318,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.037175496419270836,
+        "inkFrac": 0.21145121256510416,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "space",
+        "d": 2,
+        "regions": 140,
+        "interior": 127,
+        "interiorBig": 1,
+        "maxInteriorFrac": 0.020000457763671875,
+        "inkFrac": 0.15957514444986978,
+        "flagged": []
+      },
+      {
+        "id": "construction",
+        "d": 3,
+        "regions": 484,
+        "interior": 465,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.010260264078776041,
+        "inkFrac": 0.2138392130533854,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "farm",
+        "d": 2,
+        "regions": 363,
+        "interior": 339,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.013361612955729166,
+        "inkFrac": 0.20012919108072916,
+        "flagged": [
+          "scribble-density"
+        ]
+      }
+    ],
+    "holiday-winter": [
+      {
+        "id": "holiday-cabin",
+        "d": 3,
+        "regions": 284,
+        "interior": 273,
+        "interiorBig": 4,
+        "maxInteriorFrac": 0.024810791015625,
+        "inkFrac": 0.17731857299804688,
+        "flagged": []
+      },
+      {
+        "id": "elf-snowman",
+        "d": 2,
+        "regions": 314,
+        "interior": 292,
+        "interiorBig": 5,
+        "maxInteriorFrac": 0.054250081380208336,
+        "inkFrac": 0.17840067545572916,
+        "flagged": []
+      },
+      {
+        "id": "holiday-skating",
+        "d": 3,
+        "regions": 330,
+        "interior": 314,
+        "interiorBig": 5,
+        "maxInteriorFrac": 0.03459294637044271,
+        "inkFrac": 0.17734654744466147,
+        "flagged": []
+      },
+      {
+        "id": "winter-woodland",
+        "d": 2,
+        "regions": 364,
+        "interior": 336,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.01861572265625,
+        "inkFrac": 0.19118118286132812,
+        "flagged": []
+      },
+      {
+        "id": "fox-reindeer",
+        "d": 2,
+        "regions": 287,
+        "interior": 283,
+        "interiorBig": 4,
+        "maxInteriorFrac": 0.03273137410481771,
+        "inkFrac": 0.18743006388346353,
+        "flagged": []
+      },
+      {
+        "id": "winter-campfire",
+        "d": 2,
+        "regions": 292,
+        "interior": 278,
+        "interiorBig": 4,
+        "maxInteriorFrac": 0.03783543904622396,
+        "inkFrac": 0.1906611124674479,
+        "flagged": []
+      },
+      {
+        "id": "gingerbread",
+        "d": 3,
+        "regions": 317,
+        "interior": 304,
+        "interiorBig": 4,
+        "maxInteriorFrac": 0.026072184244791668,
+        "inkFrac": 0.18616485595703125,
+        "flagged": []
+      }
+    ],
+    "teen": [
+      {
+        "id": "teen-bedroom",
+        "d": 3,
+        "regions": 440,
+        "interior": 403,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.012325286865234375,
+        "inkFrac": 0.22720209757486978,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "teen-creative-loft",
+        "d": 3,
+        "regions": 655,
+        "interior": 587,
+        "interiorBig": 0,
+        "maxInteriorFrac": 0.0196990966796875,
+        "inkFrac": 0.27187474568684894,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "teen-ski-lodge",
+        "d": 3,
+        "regions": 565,
+        "interior": 505,
+        "interiorBig": 4,
+        "maxInteriorFrac": 0.037516276041666664,
+        "inkFrac": 0.24721908569335938,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "teen-music",
+        "d": 3,
+        "regions": 486,
+        "interior": 425,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.05588531494140625,
+        "inkFrac": 0.2619921366373698,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "teen-camping",
+        "d": 2,
+        "regions": 558,
+        "interior": 481,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.032512664794921875,
+        "inkFrac": 0.2566642761230469,
+        "flagged": [
+          "scribble-density"
+        ]
+      },
+      {
+        "id": "teen-travel",
+        "d": 2,
+        "regions": 703,
+        "interior": 646,
+        "interiorBig": 2,
+        "maxInteriorFrac": 0.035174051920572914,
+        "inkFrac": 0.23334503173828125,
+        "flagged": [
+          "scribble-density"
+        ]
+      }
+    ]
+  }
+}

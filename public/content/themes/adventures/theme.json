@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "adventures",
+  "kind": "collection",
+  "name": "Adventures",
+  "contentVersion": "2026.12.5",
+  "priority": 0,
+  "skin": {
+    "accent": "#2E7DD1",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#F3F2F5",
+    "icon": "🧭",
+    "tileBg": "linear-gradient(160deg,#EDF4EC,#DCEDE0)"
+  },
+  "palette": [
+    "#2E7DD1",
+    "#43A047",
+    "#F2B134",
+    "#E05A47",
+    "#8A5A3B",
+    "#90E0EF",
+    "#5B2A86",
+    "#F28CA6",
+    "#26203B",
+    "#A7C957",
+    "#FF8C42",
+    "#FFFFFF"
+  ],
+  "pages": [
+    {
+      "id": "puppy-kitten",
+      "file": "pages/puppy-kitten.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 295,
+      "alt": "A playful puppy and kitten activity page",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "penguin-maze",
+      "file": "pages/penguin-maze.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 353,
+      "alt": "Help the penguin through the maze",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "dinosaurs",
+      "file": "pages/dinosaurs.png",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 163,
+      "alt": "Dinosaurs roaming a prehistoric landscape",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "woodland-treehouse",
+      "file": "pages/woodland-treehouse.png",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 353,
+      "alt": "A woodland treehouse full of details",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "space",
+      "file": "pages/space.png",
+      "difficulty": 1,
+      "orientation": "landscape",
+      "regionCount": 140,
+      "alt": "Astronauts and rockets exploring space",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "construction",
+      "file": "pages/construction.png",
+      "difficulty": 3,
+      "orientation": "landscape",
+      "regionCount": 484,
+      "alt": "A busy construction site with big machines",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "farm",
+      "file": "pages/farm.png",
+      "difficulty": 2,
+      "orientation": "landscape",
+      "regionCount": 363,
+      "alt": "A farm scene with animals and a barn",
+      "addedOn": "2026-12-20"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "rocket",
+      "file": "stickers/rocket.svg",
+      "alt": "rocket"
+    },
+    {
+      "id": "paw",
+      "file": "stickers/paw.svg",
+      "alt": "paw"
+    },
+    {
+      "id": "dino",
+      "file": "stickers/dino.svg",
+      "alt": "dino"
+    },
+    {
+      "id": "planet",
+      "file": "stickers/planet.svg",
+      "alt": "planet"
+    },
+    {
+      "id": "tractor",
+      "file": "stickers/tractor.svg",
+      "alt": "tractor"
+    },
+    {
+      "id": "tree",
+      "file": "stickers/tree.svg",
+      "alt": "tree"
+    }
+  ]
+}

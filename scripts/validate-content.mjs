@@ -69,7 +69,13 @@ for (const id of index.themes) {
     const f = join(dir, p.file)
     if (!existsSync(f)) err(`${id}: missing page file ${p.file}`)
     else {
-      checkSvg(f, 150 * 1024)
+      if (p.file.endsWith('.svg')) {
+        checkSvg(f, 150 * 1024)
+      } else {
+        // raster pages (real illustrated art): size cap only
+        const size = statSync(f).size
+        if (size > 600 * 1024) err(`${f}: ${size} bytes exceeds ${600 * 1024}`)
+      }
       totalBytes += statSync(f).size
     }
   }

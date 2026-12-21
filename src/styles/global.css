@@ -26,17 +26,17 @@
   --ink-soft: #655d85;
   --ink-faint: #a49cc0;
   --paper: #ffffff;
-  --ground: #f1eff6; /* cool lavender-gray construction paper */
+  --ground: #f3f2f5; /* cool paper gray */
   --accent: #ff7a1a; /* parade orange; theme skins override at runtime */
   --accent-text: #ffffff;
 
   /* structure */
-  --line-w: 2.5px;
-  --radius-lg: 20px;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow-pop: 0 3px 0 rgba(38, 32, 59, 0.18);
-  --shadow-pop-lg: 0 5px 0 rgba(38, 32, 59, 0.18);
+  --line-w: 2px;
+  --radius-lg: 16px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-pop: 0 2px 0 rgba(38, 32, 59, 0.16);
+  --shadow-pop-lg: 0 3px 0 rgba(38, 32, 59, 0.16);
   --shadow-soft: 0 6px 24px rgba(38, 32, 59, 0.1);
 
   /* type */
@@ -105,8 +105,8 @@ img {
 
 .cp-display {
   font-family: var(--font-display);
-  font-weight: 750;
-  letter-spacing: -0.015em;
+  font-weight: 640;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -144,7 +144,7 @@ img {
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 .cp-chip:active {
-  transform: translateY(3px);
+  transform: translateY(2px);
   box-shadow: 0 0 0 rgba(38, 32, 59, 0.18);
 }
 .cp-chip.selected {
@@ -164,11 +164,11 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 24px;
   transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
 }
 .kid-btn:active {
-  transform: translateY(3px);
+  transform: translateY(2px);
   box-shadow: 0 0 0 rgba(38, 32, 59, 0.18);
 }
 .kid-btn.selected {

@@ -37,16 +37,16 @@ const step = async (name, fn) => {
 
 await step('home loads with featured theme', async () => {
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  await page.waitForSelector('text=Winter Holidays', { timeout: 8000 })
+  await page.waitForSelector('text=Holiday & Winter', { timeout: 8000 })
 })
 
 await step('open page picker', async () => {
-  await page.getByText('Winter Holidays').first().click()
-  await page.waitForSelector('img[src*="winter-holidays/pages/"]', { timeout: 8000 })
+  await page.getByText('Holiday & Winter').first().click()
+  await page.waitForSelector('img[src*="holiday-winter/pages/"]', { timeout: 8000 })
 })
 
 await step('open coloring canvas', async () => {
-  await page.locator('img[src*="winter-holidays/pages/"]').first().click()
+  await page.locator('img[src*="holiday-winter/pages/"]').first().click()
   await page.waitForSelector('.canvas-stage canvas', { timeout: 15000 })
   await page.waitForTimeout(2500) // region worker
 })

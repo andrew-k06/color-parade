@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "teen",
+  "kind": "collection",
+  "name": "Teen Lounge",
+  "contentVersion": "2026.12.5",
+  "priority": 0,
+  "skin": {
+    "accent": "#7C5CBF",
+    "accentText": "#FFFFFF",
+    "paper": "#FFFFFF",
+    "splashColor": "#F3F2F5",
+    "icon": "🎧",
+    "tileBg": "linear-gradient(160deg,#F0EDF7,#E4DEF2)"
+  },
+  "palette": [
+    "#7C5CBF",
+    "#1B998B",
+    "#E07A5F",
+    "#F2CC8F",
+    "#3D405B",
+    "#81B29A",
+    "#F28CA6",
+    "#5390D9",
+    "#B388EB",
+    "#8A5A3B",
+    "#D9D9D9",
+    "#26203B"
+  ],
+  "pages": [
+    {
+      "id": "teen-bedroom",
+      "file": "pages/teen-bedroom.png",
+      "difficulty": 3,
+      "orientation": "portrait",
+      "regionCount": 440,
+      "alt": "A cozy detailed bedroom hangout scene",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "teen-creative-loft",
+      "file": "pages/teen-creative-loft.png",
+      "difficulty": 3,
+      "orientation": "portrait",
+      "regionCount": 655,
+      "alt": "Friends relaxing in a creative loft with art, music, and a sleepy dog",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "teen-ski-lodge",
+      "file": "pages/teen-ski-lodge.png",
+      "difficulty": 3,
+      "orientation": "portrait",
+      "regionCount": 565,
+      "alt": "A ski lodge hangout with cocoa and games",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "teen-music",
+      "file": "pages/teen-music.png",
+      "difficulty": 3,
+      "orientation": "portrait",
+      "regionCount": 486,
+      "alt": "A music room scene with instruments and posters",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "teen-camping",
+      "file": "pages/teen-camping.png",
+      "difficulty": 3,
+      "orientation": "portrait",
+      "regionCount": 558,
+      "alt": "A camping night scene with tents and a campfire",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "teen-travel",
+      "file": "pages/teen-travel.png",
+      "difficulty": 3,
+      "orientation": "portrait",
+      "regionCount": 703,
+      "alt": "A travel adventure scene with landmarks and a journal",
+      "addedOn": "2026-12-20"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "headphones",
+      "file": "stickers/headphones.svg",
+      "alt": "headphones"
+    },
+    {
+      "id": "note",
+      "file": "stickers/note.svg",
+      "alt": "note"
+    },
+    {
+      "id": "bolt",
+      "file": "stickers/bolt.svg",
+      "alt": "bolt"
+    },
+    {
+      "id": "heart",
+      "file": "stickers/heart.svg",
+      "alt": "heart"
+    },
+    {
+      "id": "camera",
+      "file": "stickers/camera.svg",
+      "alt": "camera"
+    },
+    {
+      "id": "vinyl",
+      "file": "stickers/vinyl.svg",
+      "alt": "vinyl"
+    }
+  ]
+}
