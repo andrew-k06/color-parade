@@ -3,6 +3,7 @@ import { useApp } from '../state/store'
 import { storageEstimate } from '../storage/db'
 import { resetAllData } from '../storage/artworks'
 import TopBar from '../ui/TopBar'
+import { Icon } from '../ui/icons'
 import type { PbnMatchMode, Settings } from '../types'
 
 // ---------- helpers ----------
@@ -70,6 +71,9 @@ function ParentGate({ onPass }: { onPass: () => void }) {
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 26, padding: 20 }}>
+      <span aria-hidden="true" style={{ color: 'var(--ink-faint)' }}>
+        <Icon name="lock" size={40} />
+      </span>
       {locked ? (
         <div className="cp-display" style={{ fontSize: 22, textAlign: 'center' }}>
           Locked — try again in {Math.ceil((lockedUntil - now) / 1000)}s
@@ -245,7 +249,7 @@ export default function ParentCorner() {
           ) : (
             <ol style={{ fontSize: 16, lineHeight: 1.9, paddingLeft: 22 }}>
               <li>
-                Tap the <strong>Share</strong> button <span aria-hidden="true">⬆️</span> in Safari's toolbar
+                Tap the <strong>Share</strong> button in Safari's toolbar
               </li>
               <li>
                 Scroll and tap <strong>Add to Home Screen</strong>

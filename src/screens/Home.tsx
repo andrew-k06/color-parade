@@ -5,6 +5,7 @@ import { themeAssetUrl } from '../themes/loader'
 import { listFavorites } from '../storage/artworks'
 import { play } from '../audio/sfx'
 import ThemeTile from '../ui/ThemeTile'
+import { Icon } from '../ui/icons'
 import type { PageDef, ThemeManifest } from '../types'
 
 const DAY_MS = 86400000
@@ -12,19 +13,6 @@ const DAY_MS = 86400000
 function hasNewPages(theme: ThemeManifest): boolean {
   const cutoff = Date.now() - 30 * DAY_MS
   return theme.pages.some((p) => p.addedOn && new Date(p.addedOn + 'T00:00:00').getTime() >= cutoff)
-}
-
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginTop: 26 }}>
-      <h2 className="cp-label" style={{ margin: '0 0 10px 4px' }}>
-        {label}
-      </h2>
-      <div style={{ display: 'flex', gap: 14, overflowX: 'auto', padding: '2px 2px 10px', WebkitOverflowScrolling: 'touch' }}>
-        {children}
-      </div>
-    </section>
-  )
 }
 
 export default function Home() {
@@ -36,10 +24,12 @@ export default function Home() {
   const now = today()
   const featured = useMemo(() => featuredTheme(themes, now), [themes]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const holidays = themes.filter(
-    (t) => t.kind === 'holiday' && (settings.showOutOfSeason || inWindow(t, now) || t.id === featured?.id),
+  // everything except the featured theme, with out-of-season holidays hidden per setting
+  const rest = themes.filter(
+    (t) =>
+      t.id !== featured?.id &&
+      (t.kind === 'collection' || settings.showOutOfSeason || inWindow(t, now)),
   )
-  const collections = themes.filter((t) => t.kind === 'collection')
 
   useEffect(() => {
     let alive = true
@@ -70,127 +60,130 @@ export default function Home() {
   }
 
   return (
-    <div className="scroll-y" style={{ flex: 1, padding: '12px 20px 96px' }}>
-      <header style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0 18px' }}>
-        <h1 className="cp-display" style={{ fontSize: 36 }}>
-          Color Parade
-        </h1>
-        <div style={{ flex: 1 }} />
-        <button className="cp-chip" aria-label="Surprise me with a random page" onClick={surpriseMe}>
-          <span aria-hidden="true">🎲</span> Surprise me
-        </button>
-      </header>
-
-      {featured && (
-        <>
-          <div className="cp-label" style={{ margin: '0 0 10px 4px' }}>
-            Featured
-          </div>
-          <ThemeTile
-            theme={featured}
-            size="large"
-            badge={featured.kind === 'collection' && hasNewPages(featured) ? '✨' : undefined}
-            onTap={() => {
-              play('pop')
-              navigate({ name: 'picker', themeId: featured.id })
-            }}
-          />
-        </>
-      )}
-
-      <div style={{ display: 'flex', gap: 14, marginTop: 20 }}>
-        {settings.photoMagicEnabled && (
-          <button
-            className="kid-btn"
-            aria-label="Photo Magic: turn a photo into a coloring page"
-            style={{ flex: 1, height: 88, borderRadius: 'var(--radius-lg)', gap: 12 }}
-            onClick={() => {
-              play('pop')
-              navigate({ name: 'photo' })
-            }}
-          >
-            <span aria-hidden="true" style={{ fontSize: 34 }}>
-              📸
-            </span>
-            <span className="cp-display" style={{ fontSize: 22 }}>
-              Photo Magic
-            </span>
+    <div className="scroll-y" style={{ flex: 1 }}>
+      <div style={{ maxWidth: 880, margin: '0 auto', padding: '14px 24px 110px' }}>
+        <header style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0 26px' }}>
+          <h1 className="cp-display" style={{ fontSize: 30 }}>
+            Color Parade
+          </h1>
+          <div style={{ flex: 1 }} />
+          <button className="cp-chip" aria-label="Surprise me with a random page" onClick={surpriseMe}>
+            <Icon name="dice" size={20} /> Surprise me
           </button>
-        )}
-        <button
-          className="kid-btn"
-          aria-label="Your art gallery"
-          style={{ flex: 1, height: 88, borderRadius: 'var(--radius-lg)', gap: 12 }}
-          onClick={() => {
-            play('pop')
-            navigate({ name: 'gallery' })
-          }}
-        >
-          <span aria-hidden="true" style={{ fontSize: 34 }}>
-            🖼️
-          </span>
-          <span className="cp-display" style={{ fontSize: 22 }}>
-            Your art
-          </span>
-        </button>
-      </div>
+        </header>
 
-      {favorites.length > 0 && (
-        <Row label="Your favorites">
-          {favorites.map(({ theme, page }) => (
+        {featured && (
+          <>
+            <div className="cp-label" style={{ margin: '0 0 10px 2px' }}>
+              Featured
+            </div>
+            <ThemeTile
+              theme={featured}
+              size="large"
+              badge={hasNewPages(featured) ? 'New' : undefined}
+              onTap={() => {
+                play('pop')
+                navigate({ name: 'picker', themeId: featured.id })
+              }}
+            />
+          </>
+        )}
+
+        <div style={{ display: 'flex', gap: 16, marginTop: 24 }}>
+          {settings.photoMagicEnabled && (
             <button
-              key={`${theme.id}/${page.id}`}
               className="kid-btn"
-              aria-label={`Color ${page.alt}`}
+              aria-label="Photo Magic: turn a photo into a coloring page"
+              style={{ flex: 1, height: 76, borderRadius: 'var(--radius-lg)', gap: 12 }}
               onClick={() => {
                 play('pop')
-                navigate({ name: 'canvas', themeId: theme.id, pageId: page.id })
-              }}
-              style={{
-                width: 132,
-                height: 108,
-                minWidth: 132,
-                borderRadius: 'var(--radius)',
-                padding: 8,
-                flexShrink: 0,
+                navigate({ name: 'photo' })
               }}
             >
-              <img
-                src={themeAssetUrl(theme.id, page.file)}
-                alt=""
-                style={{ width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }}
-              />
+              <Icon name="camera" size={26} />
+              <span className="cp-display" style={{ fontSize: 19 }}>
+                Photo Magic
+              </span>
             </button>
-          ))}
-        </Row>
-      )}
-
-      <Row label="Holidays">
-        {holidays.map((t) => (
-          <ThemeTile
-            key={t.id}
-            theme={t}
-            onTap={() => {
+          )}
+          <button
+            className="kid-btn"
+            aria-label="Your art gallery"
+            style={{ flex: 1, height: 76, borderRadius: 'var(--radius-lg)', gap: 12 }}
+            onClick={() => {
               play('pop')
-              navigate({ name: 'picker', themeId: t.id })
+              navigate({ name: 'gallery' })
             }}
-          />
-        ))}
-      </Row>
+          >
+            <Icon name="gallery" size={26} />
+            <span className="cp-display" style={{ fontSize: 19 }}>
+              Your art
+            </span>
+          </button>
+        </div>
 
-      <Row label="Library">
-        {collections.map((t) => (
-          <ThemeTile
-            key={t.id}
-            theme={t}
-            badge={hasNewPages(t) ? '✨' : undefined}
-            onTap={() => {
-              play('pop')
-              navigate({ name: 'picker', themeId: t.id })
-            }}
-          />
-        ))}
-      </Row>
+        {favorites.length > 0 && (
+          <section style={{ marginTop: 32 }}>
+            <h2 className="cp-label" style={{ margin: '0 0 12px 2px' }}>
+              Your favorites
+            </h2>
+            <div style={{ display: 'flex', gap: 14, overflowX: 'auto', padding: '2px 2px 10px', WebkitOverflowScrolling: 'touch' }}>
+              {favorites.map(({ theme, page }) => (
+                <button
+                  key={`${theme.id}/${page.id}`}
+                  className="kid-btn"
+                  aria-label={`Color ${page.alt}`}
+                  onClick={() => {
+                    play('pop')
+                    navigate({ name: 'canvas', themeId: theme.id, pageId: page.id })
+                  }}
+                  style={{
+                    width: 140,
+                    height: 112,
+                    minWidth: 140,
+                    borderRadius: 'var(--radius)',
+                    padding: 8,
+                    flexShrink: 0,
+                  }}
+                >
+                  <img
+                    src={themeAssetUrl(theme.id, page.file)}
+                    alt=""
+                    style={{ width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }}
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {rest.length > 0 && (
+          <section style={{ marginTop: 32 }}>
+            <h2 className="cp-label" style={{ margin: '0 0 12px 2px' }}>
+              Collections
+            </h2>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+                gap: 18,
+              }}
+            >
+              {rest.map((t) => (
+                <ThemeTile
+                  key={t.id}
+                  theme={t}
+                  badge={hasNewPages(t) ? 'New' : undefined}
+                  onTap={() => {
+                    play('pop')
+                    navigate({ name: 'picker', themeId: t.id })
+                  }}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
 
       <button
         className="cp-chip"
@@ -205,7 +198,7 @@ export default function Home() {
           boxShadow: 'none',
         }}
       >
-        <span aria-hidden="true">⚙︎</span> Parents
+        <Icon name="gear" size={18} /> Parents
       </button>
     </div>
   )

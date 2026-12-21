@@ -95,6 +95,24 @@
       "regionCount": 317,
       "alt": "A gingerbread house scene with sweet treats",
       "addedOn": "2026-12-20"
+    },
+    {
+      "id": "puppy-kitten",
+      "file": "pages/puppy-kitten.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 295,
+      "alt": "A puppy and kitten holiday scene with puzzles",
+      "addedOn": "2026-12-20"
+    },
+    {
+      "id": "penguin-maze",
+      "file": "pages/penguin-maze.png",
+      "difficulty": 2,
+      "orientation": "portrait",
+      "regionCount": 353,
+      "alt": "A snowy holiday scene with a penguin maze and color-by-number",
+      "addedOn": "2026-12-20"
     }
   ],
   "stickers": [

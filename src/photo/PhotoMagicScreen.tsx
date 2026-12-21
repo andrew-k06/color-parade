@@ -7,6 +7,23 @@ import { useApp } from '../state/store'
 import { savePhotoPage } from '../storage/artworks'
 import { workingSize, uuid, LEVELS, type PhotoLevel, type PbnResult, type PhotoPageRecord, type PipelineResponse } from '../types'
 import { play } from '../audio/sfx'
+import { Icon } from '../ui/icons'
+
+/** Abstract level preview: a rounded page subdivided into cells (4 / 9 / 16). */
+function LevelPreview({ divisions }: { divisions: number }) {
+  const lines = []
+  for (let i = 1; i < divisions; i++) {
+    const p = 4 + (i * 40) / divisions
+    lines.push(<line key={`v${i}`} x1={p} y1={4} x2={p} y2={44} />)
+    lines.push(<line key={`h${i}`} x1={4} y1={p} x2={44} y2={p} />)
+  }
+  return (
+    <svg width={56} height={56} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+      <rect x={4} y={4} width={40} height={40} rx={6} />
+      {lines}
+    </svg>
+  )
+}
 
 type Step = 'start' | 'crop' | 'level' | 'processing' | 'retake' | 'preview' | 'choose'
 type WorkerMsg = PipelineResponse | { ok: false; reason: 'error'; message?: string }
@@ -289,7 +306,7 @@ export default function PhotoMagicScreen() {
 
   const homeBtn = (
     <button className="kid-btn" aria-label="Home" onClick={() => navigate({ name: 'home' })} style={{ position: 'absolute', top: 12, left: 12, zIndex: 5 }}>
-      🏠
+      <Icon name="home" />
     </button>
   )
 
@@ -297,8 +314,8 @@ export default function PhotoMagicScreen() {
     return (
       <div style={wrap}>
         {homeBtn}
-        <div style={{ fontSize: 64 }}>🔒</div>
-        <h2 className="cp-display" style={{ marginTop: 10 }}>Photo Magic is off</h2>
+        <Icon name="lock" size={56} style={{ color: 'var(--ink-soft)' }} />
+        <h2 className="cp-display" style={{ marginTop: 14 }}>Photo Magic is off</h2>
         <p style={{ color: 'var(--ink-soft)', marginTop: 6 }}>Turn it on in the Parent Corner.</p>
       </div>
     )
@@ -313,19 +330,25 @@ export default function PhotoMagicScreen() {
           <div className="cp-label">TURN A PHOTO INTO A COLORING PAGE</div>
           <h1 className="cp-display" style={{ margin: '6px 0 28px', fontSize: 40 }}>Photo Magic</h1>
           <label className="kid-btn" style={{ ...bigAction, background: 'var(--accent)', color: 'var(--accent-text)' }} aria-label="Take a photo">
-            📷 <span style={{ fontSize: 21, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Take a photo</span>
+            <Icon name="camera" /> <span style={{ fontSize: 21, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Take a photo</span>
             <input type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files?.[0] && onPick(e.target.files[0])} />
           </label>
           <label className="kid-btn" style={bigAction} aria-label="Pick from photos">
-            🖼️ <span style={{ fontSize: 21, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Pick a picture</span>
+            <Icon name="gallery" /> <span style={{ fontSize: 21, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Pick a picture</span>
             <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && onPick(e.target.files[0])} />
           </label>
           {showTip && (
             <div role="dialog" aria-label="Photo tips" style={tipCard} onClick={() => { localStorage.setItem(TIP_KEY, '1'); setShowTip(false) }}>
               <div className="cp-card" style={{ padding: '28px 36px', textAlign: 'center' }}>
-                <div style={{ fontSize: 40 }}>☀️ 🤲 🐶</div>
-                <div className="cp-display" style={{ fontSize: 19, marginTop: 10 }}>Good light · Hold still · One subject</div>
-                <div className="kid-btn" style={{ margin: '18px auto 0', width: 90 }}>👍</div>
+                <div style={{ display: 'flex', gap: 22, justifyContent: 'center', color: 'var(--ink-soft)' }}>
+                  <Icon name="sparkle" size={34} />
+                  <Icon name="camera" size={34} />
+                  <Icon name="peek" size={34} />
+                </div>
+                <div className="cp-display" style={{ fontSize: 19, marginTop: 12 }}>Good light · Hold still · One subject</div>
+                <div className="kid-btn" style={{ margin: '18px auto 0', width: 90 }}>
+                  <Icon name="check" />
+                </div>
               </div>
             </div>
           )}
@@ -366,16 +389,24 @@ export default function PhotoMagicScreen() {
             style={{ width: 280, marginTop: 16, height: 44 }}
           />
           <div style={{ display: 'flex', gap: 16, marginTop: 12 }}>
-            <button className="kid-btn" aria-label="Cancel" onClick={() => setStep('start')}>❌</button>
-            <button className="kid-btn" aria-label="Rotate" onClick={() => setRot((r) => (r + 1) % 4)}>🔄</button>
+            <button className="kid-btn" aria-label="Cancel" onClick={() => setStep('start')}><Icon name="close" /></button>
+            <button className="kid-btn" aria-label="Rotate" onClick={() => setRot((r) => (r + 1) % 4)}><Icon name="redo" /></button>
             <button
               className="kid-btn"
               aria-label="Switch tall or wide"
               onClick={() => setOrientation((o) => (o === 'landscape' ? 'portrait' : 'landscape'))}
             >
-              {orientation === 'landscape' ? '📱' : '🖥️'}
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                {orientation === 'landscape' ? (
+                  <rect x="7" y="3.5" width="10" height="17" rx="2" />
+                ) : (
+                  <rect x="3.5" y="7" width="17" height="10" rx="2" />
+                )}
+              </svg>
             </button>
-            <button className="kid-btn" aria-label="Use this crop" style={{ background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={acceptCrop}>✓</button>
+            <button className="kid-btn" aria-label="Use this crop" style={{ background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={acceptCrop}>
+              <Icon name="check" />
+            </button>
           </div>
         </div>
       )}
@@ -397,13 +428,13 @@ export default function PhotoMagicScreen() {
                   setTimeout(() => runPipelineWith(lv), 0)
                 }}
               >
-                <span style={{ fontSize: 50 }}>{lv === 'easy' ? '🙂' : lv === 'medium' ? '🎨' : '🦉'}</span>
+                <LevelPreview divisions={lv === 'easy' ? 2 : lv === 'medium' ? 3 : 4} />
                 <span className="cp-display" style={{ fontSize: 21, textTransform: 'capitalize' }}>{lv}</span>
                 <span className="cp-label">{LEVELS[lv].colors} colors</span>
               </button>
             ))}
           </div>
-          <button className="kid-btn" style={{ marginTop: 24 }} aria-label="Back" onClick={() => setStep('crop')}>⬅️</button>
+          <button className="kid-btn" style={{ marginTop: 24 }} aria-label="Back" onClick={() => setStep('crop')}><Icon name="back" /></button>
         </div>
       )}
 
@@ -430,17 +461,17 @@ export default function PhotoMagicScreen() {
 
       {step === 'retake' && (
         <div style={wrap}>
-          <div style={{ fontSize: 56 }}>{retakeReason === 'dark' ? '💡' : retakeReason === 'blurry' ? '🌀' : '🤔'}</div>
-          <h2 className="cp-display" style={{ margin: '12px 0 18px', fontSize: 28 }}>
+          <Icon name="camera" size={52} style={{ color: 'var(--ink-soft)' }} />
+          <h2 className="cp-display" style={{ margin: '14px 0 18px', fontSize: 28 }}>
             {retakeReason === 'dark' ? 'Too dark — try more light' : retakeReason === 'blurry' ? 'A bit blurry — hold steady' : 'That didn’t work — try another photo'}
           </h2>
           <div style={{ display: 'flex', gap: 16 }}>
             <button className="kid-btn" style={{ ...bigAction, background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={() => setStep('start')}>
-              📷 <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Retake</span>
+              <Icon name="back" /> <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Retake</span>
             </button>
             {retakeReason !== 'error' && (
               <button className="kid-btn" style={bigAction} onClick={() => runPipeline(true)}>
-                <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Use it anyway</span>
+                <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Use it anyway</span>
               </button>
             )}
           </div>
@@ -465,13 +496,13 @@ export default function PhotoMagicScreen() {
               onPointerUp={() => setPeek(false)}
               onPointerCancel={() => setPeek(false)}
             >
-              👀 <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Peek</span>
+              <Icon name="peek" /> <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Peek</span>
             </button>
             <button className="kid-btn" style={bigAction} onClick={() => setStep('level')}>
-              🔁 <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Try again</span>
+              <Icon name="back" /> <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Try again</span>
             </button>
             <button className="kid-btn" style={{ ...bigAction, background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={() => void makeMyPage()}>
-              <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 650 }}>Make my page</span>
+              <Icon name="check" /> <span style={{ fontSize: 19, fontFamily: 'var(--font-display)', fontWeight: 640 }}>Make my page</span>
             </button>
           </div>
         </div>
@@ -483,11 +514,19 @@ export default function PhotoMagicScreen() {
           <h2 className="cp-display" style={{ margin: '6px 0 22px', fontSize: 30 }}>How do you want to color it?</h2>
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center' }}>
             <button className="kid-btn cp-card" style={{ width: 200, height: 170, flexDirection: 'column', gap: 10, borderRadius: 'var(--radius-lg)' }} onClick={() => navigate({ name: 'pbn', photoPageId: savedId })}>
-              <span style={{ fontSize: 48 }}>🔢</span>
+              <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="4" y="4" width="40" height="40" rx="6" />
+                <line x1="24" y1="4" x2="24" y2="44" />
+                <line x1="4" y1="24" x2="44" y2="24" />
+                <text x="14" y="18" textAnchor="middle" stroke="none" fill="currentColor" fontSize="10" fontFamily="var(--font-display)" fontWeight="640">1</text>
+                <text x="34" y="18" textAnchor="middle" stroke="none" fill="currentColor" fontSize="10" fontFamily="var(--font-display)" fontWeight="640">2</text>
+                <text x="14" y="38" textAnchor="middle" stroke="none" fill="currentColor" fontSize="10" fontFamily="var(--font-display)" fontWeight="640">3</text>
+                <text x="34" y="38" textAnchor="middle" stroke="none" fill="currentColor" fontSize="10" fontFamily="var(--font-display)" fontWeight="640">1</text>
+              </svg>
               <span className="cp-display" style={{ fontSize: 20 }}>Paint by numbers</span>
             </button>
             <button className="kid-btn cp-card" style={{ width: 200, height: 170, flexDirection: 'column', gap: 10, borderRadius: 'var(--radius-lg)' }} onClick={() => navigate({ name: 'pbn', photoPageId: savedId, free: true })}>
-              <span style={{ fontSize: 48 }}>🖍️</span>
+              <Icon name="marker" size={48} />
               <span className="cp-display" style={{ fontSize: 20 }}>Free coloring</span>
             </button>
           </div>

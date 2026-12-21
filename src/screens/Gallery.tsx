@@ -4,6 +4,7 @@ import { deleteArtwork, listArtworks } from '../storage/artworks'
 import { play } from '../audio/sfx'
 import TopBar from '../ui/TopBar'
 import HoldButton from '../ui/HoldButton'
+import { Icon } from '../ui/icons'
 import { useLongPress } from '../ui/useLongPress'
 import type { ArtworkRecord } from '../types'
 
@@ -63,8 +64,8 @@ function ArtCard({
         <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }} />
       </button>
       {rec.done && (
-        <span aria-hidden="true" style={{ position: 'absolute', top: 8, right: 10, fontSize: 20 }}>
-          ⭐
+        <span aria-hidden="true" style={{ position: 'absolute', top: 10, right: 12, color: 'var(--accent)' }}>
+          <Icon name="star" size={20} filled />
         </span>
       )}
       {armed && (
@@ -78,7 +79,7 @@ function ArtCard({
               })
             }}
           >
-            🗑️
+            <Icon name="trash" size={28} />
           </HoldButton>
         </div>
       )}
@@ -115,17 +116,19 @@ export default function Gallery() {
   }, [])
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
       <TopBar title="Your art" />
       {arts && arts.length === 0 && (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
-          <div aria-hidden="true" style={{ fontSize: 64 }}>🎨</div>
-          <div className="cp-display" style={{ fontSize: 24 }}>
+          <span aria-hidden="true" style={{ color: 'var(--ink-faint)' }}>
+            <Icon name="palette" size={56} />
+          </span>
+          <div className="cp-display" style={{ fontSize: 22 }}>
             Nothing here yet
           </div>
           <button
             className="cp-chip"
-            style={{ fontSize: 18 }}
+            style={{ fontSize: 16 }}
             onClick={() => {
               play('pop')
               navigate({ name: 'home' })
@@ -140,8 +143,8 @@ export default function Gallery() {
         style={{
           flex: 1,
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-          gap: 18,
+          gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+          gap: 20,
           padding: '6px 20px 28px',
           alignContent: 'start',
         }}

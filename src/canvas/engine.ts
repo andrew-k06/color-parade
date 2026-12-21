@@ -103,6 +103,50 @@ function computeRegionsInWorker(pixels: Uint8ClampedArray, width: number, height
   })
 }
 
+// ---------- pinch zoom (FR-CANVAS-04) ----------
+
+export interface PinchState {
+  zoom: number
+  panX: number
+  panY: number
+}
+
+/**
+ * One pinch-gesture step for a stage styled with
+ * `transform-origin: 0 0; transform: translate(panX, panY) scale(zoom)`.
+ * rectLeft/rectTop are the stage's CURRENT (transformed) bounding-rect origin;
+ * m0/d0 are the previous midpoint/finger distance, m1/d1 the new ones.
+ * Keeps the artwork point under the old midpoint pinned to the new midpoint,
+ * so content tracks the fingers. Zoom clamps to [1, 4]; at 1 the pan resets.
+ */
+export function pinchUpdate(
+  s: PinchState,
+  rectLeft: number,
+  rectTop: number,
+  m0x: number,
+  m0y: number,
+  m1x: number,
+  m1y: number,
+  d0: number,
+  d1: number,
+  maxPanX: number,
+  maxPanY: number,
+): PinchState {
+  const z0 = s.zoom
+  const z1 = Math.min(4, Math.max(1, d0 > 0 ? z0 * (d1 / d0) : z0))
+  if (z1 <= 1.001) return { zoom: 1, panX: 0, panY: 0 }
+  const ratio = z1 / z0
+  // untransformed origin O = rect - pan; keep u = (m0 - rect)/z0 under m1:
+  // pan1 = m1 - O - z1*u  =>  m1 - (rect - pan0) - ratio*(m0 - rect)
+  const panX = m1x - (rectLeft - s.panX) - ratio * (m0x - rectLeft)
+  const panY = m1y - (rectTop - s.panY) - ratio * (m0y - rectTop)
+  return {
+    zoom: z1,
+    panX: Math.max(-maxPanX, Math.min(maxPanX, panX)),
+    panY: Math.max(-maxPanY, Math.min(maxPanY, panY)),
+  }
+}
+
 export function clampRect(x0: number, y0: number, x1: number, y1: number, w: number, h: number): DirtyRect {
   const x = Math.max(0, Math.floor(x0))
   const y = Math.max(0, Math.floor(y0))

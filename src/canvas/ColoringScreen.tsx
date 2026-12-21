@@ -23,6 +23,7 @@ import {
   flatten,
   getRegionData,
   loadImage,
+  pinchUpdate,
   STICKER_BASE_PX,
   toBlobAsync,
   toInkLayer,
@@ -32,6 +33,7 @@ import { getArtwork, saveArtwork } from '../storage/artworks'
 import { requestPersistence } from '../storage/db'
 import { play } from '../audio/sfx'
 import { EXTRA_COLORS } from '../ui/colors'
+import { Icon } from '../ui/icons'
 
 interface Props {
   themeId: string
@@ -45,13 +47,33 @@ interface RegionMask {
   y: number
 }
 
-const TOOLS: { id: ToolId; icon: string; label: string }[] = [
-  { id: 'fill', icon: '🪣', label: 'Fill' },
-  { id: 'marker', icon: '🖊️', label: 'Marker' },
-  { id: 'crayon', icon: '🖍️', label: 'Crayon' },
-  { id: 'sparkle', icon: '✨', label: 'Sparkle' },
-  { id: 'eraser', icon: '🧼', label: 'Eraser' },
+const TOOLS: { id: ToolId; label: string }[] = [
+  { id: 'fill', label: 'Fill' },
+  { id: 'marker', label: 'Marker' },
+  { id: 'crayon', label: 'Crayon' },
+  { id: 'sparkle', label: 'Sparkle' },
+  { id: 'eraser', label: 'Eraser' },
 ]
+
+/** Corners-in "fit to screen" glyph (not in the shared set). */
+function FitIcon({ size = 26 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5V9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M15 20h3.5a1.5 1.5 0 0 0 1.5-1.5V15" />
+      <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+    </svg>
+  )
+}
+
+/** Stay-in-the-lines glyph: a squiggle held inside a wobbly region outline. */
+function StayInLinesIcon({ size = 28 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3.8c3.6 0 7.7 1.8 7.7 5.6 0 2.1-1.2 3-1.2 4.8 0 2.6 1 2.9.6 4.4-.5 1.7-3.2 2.6-7.1 2.6-4.5 0-7.6-1.9-7.6-5.1 0-1.9 1-2.9 1-4.7 0-1.5-.7-2.3-.3-3.8.6-2.4 3.6-3.8 6.9-3.8Z" />
+      <path d="M8.3 13.9c1.2-2.3 2.4-3.4 3.3-2.9 1.1.5-1.1 3.3 0 3.9 1 .5 2.3-1.3 3.9-3.3" />
+    </svg>
+  )
+}
 
 export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   const navigate = useApp((s) => s.navigate)
@@ -78,6 +100,8 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   const [burst, setBurst] = useState(false)
   const [, setTick] = useState(0)
   const [stageSize, setStageSize] = useState({ w: 0, h: 0 })
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
   const [landscapeUI, setLandscapeUI] = useState(
     typeof window !== 'undefined' ? window.innerWidth >= window.innerHeight : true,
   )
@@ -106,6 +130,14 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   const clearTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const trashRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{ id: string; mode: 'move' | 'resize' } | null>(null)
+  const stageBoxRef = useRef<HTMLDivElement>(null)
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>())
+  const gestureRef = useRef<{ d: number; mx: number; my: number } | null>(null)
+  const fillCandidateRef = useRef<{ x: number; y: number; cx: number; cy: number; pointerId: number } | null>(null)
+  const zoomRef = useRef(1)
+  zoomRef.current = zoom
+  const panRef = useRef(pan)
+  panRef.current = pan
 
   const reducedMotion =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -355,9 +387,76 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
     strokeMaskRef.current = null
   }
 
+  /** Abandon the in-progress stroke and restore its partial mark from the mirror (pinch start). */
+  const cancelStroke = () => {
+    const stroke = strokeRef.current
+    if (!stroke) return
+    cancelAnimationFrame(rafRef.current)
+    const scratch = scratchRef.current
+    if (scratch) scratch.getContext('2d')!.clearRect(0, 0, W, H)
+    const mirror = mirrorRef.current
+    if (mirror && stroke.minX !== Infinity) {
+      const rect = clampRect(stroke.minX - 2, stroke.minY - 2, stroke.maxX + 2, stroke.maxY + 2, W, H)
+      paintCtx().putImageData(mirror, 0, 0, rect.x, rect.y, rect.w, rect.h)
+    }
+    strokeRef.current = null
+    strokePointerRef.current = null
+    strokeMaskRef.current = null
+  }
+
+  // ---------- pinch zoom (FR-CANVAS-04) ----------
+  const handlePinch = () => {
+    const g = gestureRef.current
+    const box = stageBoxRef.current
+    if (!g || !box) return
+    const pts = [...pointersRef.current.values()]
+    if (pts.length < 2) return
+    const [a, b] = pts
+    const d1 = Math.hypot(a.x - b.x, a.y - b.y)
+    const m1x = (a.x + b.x) / 2
+    const m1y = (a.y + b.y) / 2
+    const R = box.getBoundingClientRect()
+    const next = pinchUpdate(
+      { zoom: zoomRef.current, panX: panRef.current.x, panY: panRef.current.y },
+      R.left,
+      R.top,
+      g.mx,
+      g.my,
+      m1x,
+      m1y,
+      g.d,
+      d1,
+      cssW * zoomRef.current,
+      cssH * zoomRef.current,
+    )
+    setZoom(next.zoom)
+    setPan({ x: next.panX, y: next.panY })
+    gestureRef.current = { d: d1, mx: m1x, my: m1y }
+  }
+
+  const resetZoom = () => {
+    setZoom(1)
+    setPan({ x: 0, y: 0 })
+  }
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (status !== 'ready') return
     if ((e.target as HTMLElement).dataset?.sticker) return
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointersRef.current.size === 2) {
+      // two fingers = gesture mode: never draw (FR-CANVAS-04)
+      cancelStroke()
+      fillCandidateRef.current = null
+      const [a, b] = [...pointersRef.current.values()]
+      gestureRef.current = {
+        d: Math.hypot(a.x - b.x, a.y - b.y),
+        mx: (a.x + b.x) / 2,
+        my: (a.y + b.y) / 2,
+      }
+      return
+    }
+    if (pointersRef.current.size > 2) return
     if (e.pointerType === 'pen') lastPenRef.current = Date.now()
     if (
       e.pointerType === 'touch' &&
@@ -368,7 +467,8 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
     if (x < 0 || y < 0 || x >= W || y >= H) return
     setSelectedSticker(null)
     if (tool === 'fill') {
-      doFill(x, y)
+      // commit on pointer-up so a second finger can turn this into a pinch instead
+      fillCandidateRef.current = { x, y, cx: e.clientX, cy: e.clientY, pointerId: e.pointerId }
       return
     }
     if (strokeRef.current) endStroke()
@@ -387,7 +487,6 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
       strokeMaskRef.current = null
     }
     stroke.addPoints([{ x, y, pressure: e.pressure }])
-    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
     const step = () => {
       if (!strokeRef.current) return
       flushStroke()
@@ -397,6 +496,17 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   }
 
   const onPointerMove = (e: React.PointerEvent) => {
+    if (pointersRef.current.has(e.pointerId)) {
+      pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (pointersRef.current.size === 2 && gestureRef.current) {
+        handlePinch()
+        return
+      }
+    }
+    const fc = fillCandidateRef.current
+    if (fc && fc.pointerId === e.pointerId && Math.hypot(e.clientX - fc.cx, e.clientY - fc.cy) > 8) {
+      fillCandidateRef.current = null // drifted: it's a pan attempt or scribble, not a tap
+    }
     const stroke = strokeRef.current
     if (!stroke || strokePointerRef.current !== e.pointerId) return
     const native = e.nativeEvent as PointerEvent
@@ -410,6 +520,13 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   }
 
   const onPointerUpOrCancel = (e: React.PointerEvent) => {
+    pointersRef.current.delete(e.pointerId)
+    if (pointersRef.current.size < 2) gestureRef.current = null
+    const fc = fillCandidateRef.current
+    if (fc && fc.pointerId === e.pointerId) {
+      fillCandidateRef.current = null
+      if (e.type !== 'pointercancel') doFill(fc.x, fc.y)
+    }
     if (strokePointerRef.current === e.pointerId) endStroke()
   }
 
@@ -556,9 +673,9 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
   if (!theme || !page || status === 'error') {
     return (
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20 }}>
-        <div style={{ fontSize: 60 }}>😢</div>
+        <span className="cp-label">Something went wrong</span>
         <button className="kid-btn" aria-label="Go home" onClick={() => navigate({ name: 'home' })}>
-          🏠
+          <Icon name="home" size={30} />
         </button>
       </div>
     )
@@ -590,7 +707,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
           aria-pressed={tool === t.id}
           onClick={() => setTool(t.id)}
         >
-          {t.icon}
+          <Icon name={t.id} size={30} />
         </button>
       ))}
       {sizesVisible &&
@@ -619,7 +736,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
         aria-pressed={stayInLines}
         onClick={() => setStayInLines((v) => !v)}
       >
-        🛟
+        <StayInLinesIcon />
       </button>
       {theme.stickers.length > 0 && (
         <button
@@ -628,7 +745,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
           aria-pressed={trayOpen}
           onClick={() => setTrayOpen((v) => !v)}
         >
-          🧸
+          <Icon name="sticker" size={28} />
         </button>
       )}
     </div>
@@ -650,26 +767,31 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
       {/* top bar */}
       <div style={{ display: 'flex', gap: 10, padding: 10, alignItems: 'center' }}>
         <button className="kid-btn" aria-label="Back" onClick={() => void onBack()}>
-          🏠
+          <Icon name="back" size={30} />
         </button>
         <div style={{ flex: 1 }} />
+        {zoom > 1.01 && (
+          <button className="kid-btn" aria-label="Fit page" onClick={resetZoom}>
+            <FitIcon />
+          </button>
+        )}
         <button
           className="kid-btn"
           aria-label="Undo"
           onClick={undo}
           disabled={!historyRef.current.canUndo}
-          style={{ opacity: historyRef.current.canUndo ? 1 : 0.35, fontSize: 36 }}
+          style={{ opacity: historyRef.current.canUndo ? 1 : 0.35 }}
         >
-          ↶
+          <Icon name="undo" size={28} />
         </button>
         <button
           className="kid-btn"
           aria-label="Redo"
           onClick={redo}
           disabled={!historyRef.current.canRedo}
-          style={{ opacity: historyRef.current.canRedo ? 1 : 0.35, fontSize: 36 }}
+          style={{ opacity: historyRef.current.canRedo ? 1 : 0.35 }}
         >
-          ↷
+          <Icon name="redo" size={28} />
         </button>
         <button
           className="kid-btn"
@@ -685,7 +807,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
                 : 'var(--paper)',
           }}
         >
-          🗑️
+          <Icon name="trash" size={28} />
         </button>
         <div style={{ flex: 1 }} />
         <button
@@ -694,7 +816,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
           onClick={() => void onDone()}
           style={{ paddingInline: 24 }}
         >
-          ⭐
+          <Icon name="check" size={30} strokeWidth={2.6} />
         </button>
       </div>
 
@@ -710,9 +832,18 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
         {toolbar}
         <div
           ref={stageRef}
-          style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0, minWidth: 0 }}
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: 0,
+            minWidth: 0,
+            overflow: 'hidden', // clips the stage when zoomed (FR-CANVAS-04)
+          }}
         >
           <div
+            ref={stageBoxRef}
             className="canvas-stage"
             style={{
               width: cssW,
@@ -720,6 +851,8 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
               background: theme.skin.paper,
               borderRadius: 6,
               boxShadow: '0 0 0 var(--line-w) var(--ink), var(--shadow-pop-lg)',
+              transformOrigin: '0 0',
+              transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -787,10 +920,10 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 56,
+                  color: 'var(--ink-faint)',
                 }}
               >
-                🎨
+                <Icon name="palette" size={56} />
               </div>
             )}
             {burst && (
@@ -802,12 +935,12 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 120,
+                  color: 'var(--accent)',
                   animation: 'starburst 0.8s ease-out forwards',
                   pointerEvents: 'none',
                 }}
               >
-                ⭐
+                <Icon name="star" size={120} filled />
               </div>
             )}
           </div>
@@ -833,11 +966,10 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 44,
             zIndex: 30,
           }}
         >
-          🗑️
+          <Icon name="trash" size={40} />
         </div>
       )}
 
@@ -882,7 +1014,7 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
           onClick={() => setMoreColors((v) => !v)}
           style={{ minWidth: 56, minHeight: 56 }}
         >
-          🎨
+          <Icon name="palette" size={28} />
         </button>
         {moreColors && (
           <div
@@ -918,9 +1050,9 @@ export default function ColoringScreen({ themeId, pageId, artworkId }: Props) {
               <button
                 aria-label="Close colors"
                 onClick={() => setMoreColors(false)}
-                style={{ minWidth: 44, minHeight: 44, fontSize: 20, color: 'var(--ink-soft)' }}
+                style={{ minWidth: 44, minHeight: 44, color: 'var(--ink-soft)' }}
               >
-                ✕
+                <Icon name="close" size={22} />
               </button>
             </div>
             {recent.length > 0 && (
@@ -1154,7 +1286,7 @@ function ColorStudio({ color, onPick }: { color: string; onPick: (hex: string, c
             height: 32,
             borderRadius: 999,
             background: `hsl(${hue}, 100%, 50%)`,
-            border: '2.5px solid var(--paper)',
+            border: '2px solid var(--paper)',
             boxShadow: '0 0 0 2px var(--ink), var(--shadow-pop)',
             pointerEvents: 'none',
           }}
@@ -1189,7 +1321,7 @@ function ColorStudio({ color, onPick }: { color: string; onPick: (hex: string, c
             height: 24,
             borderRadius: '50%',
             background: current,
-            border: '2.5px solid var(--paper)',
+            border: '2px solid var(--paper)',
             boxShadow: '0 0 0 2px var(--ink)',
             pointerEvents: 'none',
           }}

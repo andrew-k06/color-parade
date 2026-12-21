@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { boundaryFromLineArt, labelRegions } from '../../src/canvas/label'
 import { fillRegion, regionIdAt, regionMatchFraction } from '../../src/canvas/fill'
 import { History, type HistoryEntry } from '../../src/canvas/history'
+import { pinchUpdate, type PinchState } from '../../src/canvas/engine'
 import type { RegionData } from '../../src/types'
 
 // Minimal ImageData stand-in for node (fill.ts/history.ts only use data/width/height)
@@ -233,5 +234,79 @@ describe('History', () => {
     const h = new History()
     const { ctx } = fakeCtx()
     expect(h.undo(ctx)).toBeNull()
+  })
+})
+
+describe('pinchUpdate (FR-CANVAS-04)', () => {
+  const BIG = 1e6 // effectively unclamped pan for invariant checks
+
+  /** Screen position of the stage-local point that sat under m0, after the update. */
+  function screenAfter(
+    s0: PinchState,
+    s1: PinchState,
+    rectLeft: number,
+    rectTop: number,
+    m0x: number,
+    m0y: number,
+  ) {
+    // stage-local (unscaled CSS) point under the old midpoint: u = (m0 - rect) / z0
+    const ux = (m0x - rectLeft) / s0.zoom
+    const uy = (m0y - rectTop) / s0.zoom
+    // untransformed origin O = rect - pan0; new screen = O + pan1 + z1*u
+    const ox = rectLeft - s0.panX
+    const oy = rectTop - s0.panY
+    return { x: ox + s1.panX + s1.zoom * ux, y: oy + s1.panY + s1.zoom * uy }
+  }
+
+  it('keeps the content point under the gesture midpoint while zooming in', () => {
+    const s0: PinchState = { zoom: 1, panX: 0, panY: 0 }
+    const rectLeft = 120
+    const rectTop = 80
+    const m0 = { x: 400, y: 300 }
+    const m1 = { x: 410, y: 290 } // fingers also drift (pan component)
+    const s1 = pinchUpdate(s0, rectLeft, rectTop, m0.x, m0.y, m1.x, m1.y, 200, 300, BIG, BIG)
+    expect(s1.zoom).toBeCloseTo(1.5, 5)
+    const p = screenAfter(s0, s1, rectLeft, rectTop, m0.x, m0.y)
+    expect(p.x).toBeCloseTo(m1.x, 5)
+    expect(p.y).toBeCloseTo(m1.y, 5)
+  })
+
+  it('tracks the midpoint across successive steps from a zoomed/panned state', () => {
+    let s: PinchState = { zoom: 2, panX: -50, panY: 30 }
+    const origin = { x: 100, y: 60 } // untransformed stage origin O stays fixed
+    let m = { x: 500, y: 400 }
+    let d = 180
+    for (const step of [
+      { m: { x: 520, y: 390 }, d: 210 },
+      { m: { x: 505, y: 420 }, d: 240 },
+      { m: { x: 530, y: 410 }, d: 220 },
+    ]) {
+      const rectLeft = origin.x + s.panX
+      const rectTop = origin.y + s.panY
+      const s1 = pinchUpdate(s, rectLeft, rectTop, m.x, m.y, step.m.x, step.m.y, d, step.d, BIG, BIG)
+      const p = screenAfter(s, s1, rectLeft, rectTop, m.x, m.y)
+      expect(p.x).toBeCloseTo(step.m.x, 4)
+      expect(p.y).toBeCloseTo(step.m.y, 4)
+      s = s1
+      m = step.m
+      d = step.d
+    }
+  })
+
+  it('clamps zoom to 4x and pans within bounds', () => {
+    const s1 = pinchUpdate({ zoom: 3.8, panX: 0, panY: 0 }, 0, 0, 100, 100, 100, 100, 100, 500, 50, 50)
+    expect(s1.zoom).toBe(4)
+    expect(Math.abs(s1.panX)).toBeLessThanOrEqual(50)
+    expect(Math.abs(s1.panY)).toBeLessThanOrEqual(50)
+  })
+
+  it('snaps back to fit (zoom 1, pan 0) when pinched below 1x', () => {
+    const s1 = pinchUpdate({ zoom: 1.2, panX: 40, panY: -20 }, 10, 10, 200, 200, 190, 210, 300, 100, BIG, BIG)
+    expect(s1).toEqual({ zoom: 1, panX: 0, panY: 0 })
+  })
+
+  it('ignores a zero previous distance (no divide-by-zero jump)', () => {
+    const s1 = pinchUpdate({ zoom: 2, panX: 5, panY: 5 }, 0, 0, 100, 100, 100, 100, 0, 200, BIG, BIG)
+    expect(s1.zoom).toBe(2)
   })
 })

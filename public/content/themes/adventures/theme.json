@@ -29,24 +29,6 @@
   ],
   "pages": [
     {
-      "id": "puppy-kitten",
-      "file": "pages/puppy-kitten.png",
-      "difficulty": 2,
-      "orientation": "portrait",
-      "regionCount": 295,
-      "alt": "A playful puppy and kitten activity page",
-      "addedOn": "2026-12-20"
-    },
-    {
-      "id": "penguin-maze",
-      "file": "pages/penguin-maze.png",
-      "difficulty": 2,
-      "orientation": "portrait",
-      "regionCount": 353,
-      "alt": "Help the penguin through the maze",
-      "addedOn": "2026-12-20"
-    },
-    {
       "id": "dinosaurs",
       "file": "pages/dinosaurs.png",
       "difficulty": 1,

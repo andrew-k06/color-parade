@@ -22,7 +22,7 @@ describe('content', () => {
       const json = JSON.parse(readFileSync(join(THEMES_DIR, id, 'theme.json'), 'utf8'))
       const parsed = themeSchema.parse(json)
       expect(parsed.id).toBe(id)
-      expect(parsed.pages.length).toBeGreaterThanOrEqual(6)
+      expect(parsed.pages.length).toBeGreaterThanOrEqual(5)
       const ids = new Set(parsed.pages.map((p) => p.id))
       expect(ids.size).toBe(parsed.pages.length)
       expect(parsed.stickers.length).toBeGreaterThanOrEqual(4)

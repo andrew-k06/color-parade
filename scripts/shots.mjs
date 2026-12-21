@@ -13,7 +13,7 @@ await page.goto(BASE, { waitUntil: 'networkidle' })
 await page.waitForTimeout(1200)
 await page.screenshot({ path: OUT + '/1-home.png' })
 
-await page.getByText('Winter Holidays').first().click()
+await page.getByText('Holiday & Winter').first().click()
 await page.waitForTimeout(800)
 await page.screenshot({ path: OUT + '/2-picker.png' })
 

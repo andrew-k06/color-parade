@@ -9,6 +9,16 @@ import { History } from '../canvas/history'
 import { play } from '../audio/sfx'
 import { hexToRgb, uuid, BRUSH_PX, type ArtworkRecord, type BrushSize, type DirtyRect, type NumberLabel, type PhotoPageRecord, type RegionData } from '../types'
 import { EXTRA_COLORS } from '../ui/colors'
+import { Icon, type IconName } from '../ui/icons'
+
+/** Corner-bracket "fit to screen" glyph (not in the shared set). */
+function FitIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4" />
+    </svg>
+  )
+}
 
 type Tool = 'fill' | 'marker' | 'crayon' | 'sparkle' | 'eraser'
 
@@ -689,8 +699,8 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
 
   if (!loaded) {
     return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontSize: 44 }}>🖼️</div>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name="gallery" size={44} style={{ color: 'var(--ink-soft)' }} />
         <div className="cp-label">LOADING</div>
       </div>
     )
@@ -712,9 +722,9 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
       {/* top bar */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8 }}>
-        <button className="kid-btn" aria-label="Back home" onClick={() => void flushSave().then(() => navigate({ name: 'home' }))}>🏠</button>
-        <button className="kid-btn" aria-label="Undo" disabled={!historyRef.current.canUndo} style={{ opacity: historyRef.current.canUndo ? 1 : 0.4 }} onClick={undo}>↩️</button>
-        <button className="kid-btn" aria-label="Redo" disabled={!historyRef.current.canRedo} style={{ opacity: historyRef.current.canRedo ? 1 : 0.4 }} onClick={redo}>↪️</button>
+        <button className="kid-btn" aria-label="Back home" onClick={() => void flushSave().then(() => navigate({ name: 'home' }))}><Icon name="home" /></button>
+        <button className="kid-btn" aria-label="Undo" disabled={!historyRef.current.canUndo} style={{ opacity: historyRef.current.canUndo ? 1 : 0.4 }} onClick={undo}><Icon name="undo" /></button>
+        <button className="kid-btn" aria-label="Redo" disabled={!historyRef.current.canRedo} style={{ opacity: historyRef.current.canRedo ? 1 : 0.4 }} onClick={redo}><Icon name="redo" /></button>
         {tracking && (
           <div aria-label={`${progress.matched} of ${progress.total} shapes done`} style={{ flex: 1, height: 24, borderRadius: 12, background: 'var(--paper)', border: 'var(--line-w) solid var(--ink)', overflow: 'hidden' }}>
             <div style={{ width: `${(progress.matched / Math.max(1, progress.total)) * 100}%`, height: '100%', background: 'var(--accent)', transition: 'width 0.3s ease' }} />
@@ -722,23 +732,25 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
         )}
         {!tracking && <div style={{ flex: 1 }} />}
         {zoom > 1 && (
-          <button className="kid-btn" aria-label="Fit page" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }) }}>🔍</button>
+          <button className="kid-btn" aria-label="Fit page" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }) }}><FitIcon /></button>
         )}
-        <button className="kid-btn" aria-label="Done" style={{ background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={() => void finishAndExit()}>✓</button>
+        <button className="kid-btn" aria-label="Done" style={{ background: 'var(--accent)', color: 'var(--accent-text)' }} onClick={() => void finishAndExit()}>
+          <Icon name="check" />
+        </button>
       </div>
 
       <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
         {/* tools */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 8, justifyContent: 'center' }}>
           {([
-            ['fill', '🪣', 'Fill'],
-            ['marker', '🖊️', 'Marker'],
-            ['crayon', '🖍️', 'Crayon'],
-            ['sparkle', '✨', 'Sparkle'],
-            ['eraser', '🧽', 'Eraser'],
-          ] as [Tool, string, string][]).map(([t, icon, label]) => (
+            ['fill', 'fill', 'Fill'],
+            ['marker', 'marker', 'Marker'],
+            ['crayon', 'crayon', 'Crayon'],
+            ['sparkle', 'sparkle', 'Sparkle'],
+            ['eraser', 'eraser', 'Eraser'],
+          ] as [Tool, IconName, string][]).map(([t, icon, label]) => (
             <button key={t} className={`kid-btn ${tool === t ? 'selected' : ''}`} aria-label={label} onClick={() => { setTool(t); play('pop') }}>
-              {icon}
+              <Icon name={icon} />
             </button>
           ))}
           {tool !== 'fill' && (
@@ -778,7 +790,20 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
             <canvas ref={numbersRef} style={{ width: '100%', height: '100%' }} />
             {complete && (
               <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-                <div style={{ fontSize: 90, animation: 'pop-in 0.6s ease' }}>🎉</div>
+                {[0, 0.15, 0.3].map((delay, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      position: 'absolute',
+                      width: 90 + i * 50,
+                      height: 90 + i * 50,
+                      borderRadius: '50%',
+                      border: `3px solid ${i === 1 ? 'var(--ink)' : 'var(--accent)'}`,
+                      animation: `starburst 0.9s ease-out ${delay}s forwards`,
+                      opacity: 0,
+                    }}
+                  />
+                ))}
               </div>
             )}
           </div>
@@ -812,7 +837,7 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
                   animation: pulseSwatch === i ? 'wiggle 0.5s ease 2' : undefined,
                 }}
               >
-                {doneColor ? '✓' : i + 1}
+                {doneColor ? <Icon name="check" size={26} strokeWidth={3} /> : i + 1}
               </button>
             )
           })}
@@ -827,7 +852,7 @@ export default function PbnScreen({ photoPageId, artworkId, free = false }: Prop
               />
             ))}
             <button className="kid-btn" aria-label="More colors" onClick={() => setShowMore((m) => !m)} style={{ minWidth: 64 }}>
-              {showMore ? '➖' : '🌈'}
+              <Icon name={showMore ? 'close' : 'palette'} />
             </button>
           </>
         )}

@@ -4,6 +4,7 @@ import { themeAssetUrl } from '../themes/loader'
 import { latestArtworkForPage, listFavorites, toggleFavorite } from '../storage/artworks'
 import { play } from '../audio/sfx'
 import TopBar from '../ui/TopBar'
+import { Icon } from '../ui/icons'
 import { useLongPress } from '../ui/useLongPress'
 import type { PageDef } from '../types'
 
@@ -61,9 +62,19 @@ function PageCard({
         />
       </button>
       {inProgressId && (
-        <span aria-hidden="true" style={{ position: 'absolute', top: 8, left: 10, fontSize: 22 }}>
-          💧
-        </span>
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: 12,
+            left: 12,
+            width: 14,
+            height: 14,
+            borderRadius: '50%',
+            background: 'var(--accent)',
+            border: '2px solid var(--ink)',
+          }}
+        />
       )}
       <button
         aria-label={favorite ? `Remove ${page.alt} from favorites` : `Add ${page.alt} to favorites`}
@@ -72,11 +83,19 @@ function PageCard({
           play('pop')
           onToggleFavorite()
         }}
-        style={{ position: 'absolute', top: 4, right: 4, width: 44, height: 44, fontSize: 22 }}
+        style={{
+          position: 'absolute',
+          top: 6,
+          right: 6,
+          width: 44,
+          height: 44,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: favorite ? 'var(--accent)' : 'var(--ink-faint)',
+        }}
       >
-        <span aria-hidden="true" style={{ opacity: favorite ? 1 : 0.9 }}>
-          {favorite ? '❤️' : '🤍'}
-        </span>
+        <Icon name="heart" size={24} filled={favorite} />
       </button>
       <span
         className="cp-label"
@@ -111,10 +130,10 @@ function PageCard({
           </button>
           <button
             aria-label="Cancel"
-            style={{ fontSize: 15, color: 'var(--ink-soft)', minHeight: 44 }}
+            style={{ minHeight: 44, minWidth: 44, color: 'var(--ink-soft)' }}
             onClick={() => setAskFresh(false)}
           >
-            ✕
+            <Icon name="close" size={20} />
           </button>
         </div>
       )}
@@ -164,13 +183,14 @@ export default function PagePicker({ themeId }: { themeId: string }) {
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
+          minHeight: 0,
           '--accent': theme.skin.accent,
           '--accent-text': theme.skin.accentText,
         } as React.CSSProperties
       }
     >
-      <TopBar title={theme.name} emoji={theme.skin.icon} />
-      <div style={{ display: 'flex', gap: 10, padding: '0 20px 12px' }}>
+      <TopBar title={theme.name} />
+      <div style={{ display: 'flex', gap: 10, padding: '0 20px 14px' }}>
         {([1, 2, 3] as const).map((d) => (
           <button
             key={d}
@@ -178,7 +198,7 @@ export default function PagePicker({ themeId }: { themeId: string }) {
             aria-label={`Show ${DIFF_NAME[d]} pages`}
             aria-pressed={filter.has(d)}
             onClick={() => toggle(d)}
-            style={{ minHeight: 56, fontSize: 17 }}
+            style={{ minHeight: 56, fontSize: 16, letterSpacing: '0.1em' }}
           >
             {STARS[d]}
           </button>
@@ -189,8 +209,8 @@ export default function PagePicker({ themeId }: { themeId: string }) {
         style={{
           flex: 1,
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
-          gap: 18,
+          gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+          gap: 20,
           padding: '6px 20px 28px',
           alignContent: 'start',
         }}

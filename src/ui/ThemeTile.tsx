@@ -1,4 +1,5 @@
 import type { ThemeManifest } from '../types'
+import { themeAssetUrl } from '../themes/loader'
 
 interface Props {
   theme: ThemeManifest
@@ -7,9 +8,13 @@ interface Props {
   badge?: string
 }
 
-/** Theme/collection tile: theme color field inside an ink-outlined card. */
+/**
+ * Theme tile: the collection's own line art on a paper card, name in a bottom
+ * bar with a single accent edge — monochrome art + one accent color.
+ */
 export default function ThemeTile({ theme, size = 'small', onTap, badge }: Props) {
   const large = size === 'large'
+  const cover = theme.pages[0]
   return (
     <button
       className="kid-btn"
@@ -17,51 +22,70 @@ export default function ThemeTile({ theme, size = 'small', onTap, badge }: Props
       onClick={onTap}
       style={{
         position: 'relative',
-        width: large ? '100%' : 156,
-        minWidth: large ? undefined : 156,
-        height: large ? 200 : 156,
+        width: '100%',
+        height: large ? 300 : 230,
         borderRadius: 'var(--radius-lg)',
         boxShadow: large ? 'var(--shadow-pop-lg)' : 'var(--shadow-pop)',
-        padding: 7,
-        flexShrink: 0,
+        padding: 0,
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'stretch',
       }}
     >
+      <span style={{ flex: 1, overflow: 'hidden', background: 'var(--paper)', display: 'block' }}>
+        {cover && (
+          <img
+            src={themeAssetUrl(theme.id, cover.file)}
+            alt=""
+            loading="lazy"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 22%',
+              transform: 'scale(1.05)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
+      </span>
       <span
         style={{
-          width: '100%',
-          height: '100%',
-          borderRadius: 'calc(var(--radius-lg) - 9px)',
-          background: theme.skin.tileBg,
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'center',
-          gap: 6,
-          color: theme.skin.accentText,
+          gap: 12,
+          padding: large ? '12px 16px' : '10px 14px',
+          borderTop: 'var(--line-w) solid var(--ink)',
+          background: 'var(--paper)',
         }}
       >
-        <span aria-hidden="true" style={{ fontSize: large ? 72 : 48, lineHeight: 1 }}>
-          {theme.skin.icon}
-        </span>
         <span
-          className="cp-display"
+          aria-hidden="true"
           style={{
-            fontSize: large ? 28 : 17,
-            textShadow: '0 1px 4px rgba(38,32,59,0.3)',
+            width: 4,
+            alignSelf: 'stretch',
+            borderRadius: 2,
+            background: theme.skin.accent,
           }}
-        >
+        />
+        <span className="cp-display" style={{ fontSize: large ? 21 : 17 }}>
           {theme.name}
         </span>
       </span>
       {badge && (
         <span
-          aria-hidden="true"
+          className="cp-label"
           style={{
             position: 'absolute',
-            top: -8,
-            right: -6,
-            fontSize: large ? 28 : 22,
-            filter: 'drop-shadow(0 1px 2px rgba(38,32,59,0.3))',
+            top: 10,
+            right: 10,
+            padding: '3px 10px',
+            background: 'var(--paper)',
+            border: 'var(--line-w) solid var(--ink)',
+            borderRadius: 'var(--radius-sm)',
+            fontSize: 11,
+            color: 'var(--ink)',
           }}
         >
           {badge}

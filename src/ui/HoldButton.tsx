@@ -56,7 +56,6 @@ export default function HoldButton({ label, onComplete, duration = 1500, size = 
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontSize: size * 0.45,
         touchAction: 'none',
       }}
       onPointerDown={(e) => {
